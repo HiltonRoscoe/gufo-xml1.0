@@ -49,7 +49,8 @@ xml1:CharacterData a owl:Class , gufo:Kind ;
     cov:clauseNumber "2.4" ;
     xml1:tokenName "CharData" ;
     rdfs:seeAlso xml1:ForCompatibility ;
-    owl:disjointWith xml1:Comment .
+    owl:disjointWith xml1:Comment ;
+    rdfs:comment "No finer gUFO class applies. Character data is one span of text. Its characters are abstract individuals, not functional parts, so it is not a functional complex. It is not a collection of member objects and not a quantity of matter."@en .
 
 xml1:Comment a owl:Class , gufo:SubKind ;
     rdfs:subClassOf xml1:Markup ;
@@ -126,14 +127,14 @@ xml1:DocumentTypeDeclaration a owl:Class , gufo:SubKind ;
     cov:clauseNumber "2.8" ;
     xml1:tokenName "doctypedecl" .
 
-xml1:InternalSubset a owl:Class ;
+xml1:InternalSubset a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:FunctionalComplex ;
     rdfs:label "Internal subset"@en ;
     skos:definition "The markup declarations written between the brackets of the document type declaration."@en ;
     cov:clauseNumber "2.8" ;
     xml1:tokenName "intSubset" .
 
-xml1:ExternalSubset a owl:Class ;
+xml1:ExternalSubset a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:FunctionalComplex ;
     owl:disjointWith xml1:InternalSubset ;
     rdfs:label "External subset"@en ;
@@ -148,7 +149,7 @@ xml1:StandaloneDocumentDeclaration a owl:Class , gufo:SubKind ;
     cov:clauseNumber "2.9" ;
     xml1:tokenName "SDDecl" .
 
-xml1:StandaloneValue a owl:Class ;
+xml1:StandaloneValue a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [
         a owl:Class ;
         owl:oneOf ( xml1:standaloneYes xml1:standaloneNo )

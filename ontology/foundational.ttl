@@ -42,7 +42,8 @@
         gufo:categorizes excludes first-order concrete-individual types.
 
         gUFO 1.0.0 has no UFO-C categories. Processor and application
-        specialize gufo:Object in this ontology.
+        specialize gufo:Object. Each class comment says why no finer
+        gUFO class applies.
 
         Definitions are original wording. Clause numbers and token names
         are factual references. No verbatim recommendation text.
@@ -248,6 +249,14 @@ xml1:isValueOf a owl:ObjectProperty ;
     rdfs:range xml1:Attribute ;
     cov:clauseNumber "3.1" .
 
+xml1:hasLiteralValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:label "has literal value"@en ;
+    skos:definition "The character string of one attribute quality. The attribute mode that the quality inheres in is not this value."@en ;
+    rdfs:domain xml1:AttributeValue ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "3.1" .
+
 xml1:AttributeValue a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:Quality ;
     rdfs:subClassOf [
@@ -259,7 +268,7 @@ xml1:AttributeValue a owl:Class , gufo:Kind ;
     rdfs:label "Attribute value"@en ;
     skos:definition "The measurable value of one attribute. One value class covers every attribute name."@en ;
     cov:clauseNumber "3.1" ;
-    rdfs:comment "A Kind of quality. It inheres in the attribute mode, and the attribute inheres in the element."@en .
+    rdfs:comment "A Kind of quality. It inheres in the attribute mode, and the attribute inheres in the element. The character string is xml1:hasLiteralValue."@en .
 
 # Generic candidate.
 xml1:Entity a owl:Class , gufo:Kind ;
@@ -267,7 +276,7 @@ xml1:Entity a owl:Class , gufo:Kind ;
     rdfs:label "Entity"@en ;
     skos:definition "A storage unit of an XML document. It has content and, except for the document entity, a name."@en ;
     cov:clauseNumber "4.0" ;
-    rdfs:comment "Generic candidate. XML entity kinds (parsed, unparsed, general, parameter) are not the SGML entity taxonomy."@en .
+    rdfs:comment "Generic candidate. XML entity kinds (parsed, unparsed, general, parameter) are not the SGML entity taxonomy. No finer gUFO class applies: an entity is one storage unit. Its content is replacement text or a notation payload, not functional parts, so it is not a functional complex, a collection, or a quantity."@en .
 
 # Generic candidate.
 xml1:MarkupDeclaration a owl:Class , gufo:Kind ;
@@ -293,14 +302,14 @@ xml1:XMLProcessor a owl:Class , gufo:Kind ;
     skos:definition "A software module that reads XML documents and provides access to their content and structure on behalf of an application."@en ;
     cov:clauseNumber "1.0" ;
     owl:disjointWith xml1:Application ;
-    rdfs:comment "XML-specific. gUFO has no UFO-C social categories; this Kind specializes gufo:Object."@en .
+    rdfs:comment "XML-specific. No finer gUFO class applies: the recommendation names one software module and does not divide it into functional parts, member objects, or an amount of matter, so it is not a functional complex, a collection, or a quantity. Validating and non-validating are roles of this Kind."@en .
 
 xml1:Application a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:Object ;
     rdfs:label "Application"@en ;
     skos:definition "The module on whose behalf an XML processor reads a document."@en ;
     cov:clauseNumber "1.0" ;
-    rdfs:comment "XML-specific. gUFO has no UFO-C social categories; this Kind specializes gufo:Object."@en .
+    rdfs:comment "XML-specific. No finer gUFO class applies: the module that receives a processor's report has no functional parts, is not a collection of member objects, and is not a quantity of matter."@en .
 
 # ---------------------------------------------------------------------------
 # Abstract individuals
