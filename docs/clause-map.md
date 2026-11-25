@@ -18,7 +18,7 @@ Decided before any axiom. The core modules do not import `https://hiltonroscoe.c
 
 | Construct | Relation | Where it is written |
 |---|---|---|
-| Document, element, attribute, entity, notation, content model, document type, markup declaration, DTD, parse, conformance | Related, different identity. New IRI in `https://hiltonroscoe.com/ns/gufo/xml#`. No subclass of the SGML class. | Core modules. `xml1:alignsWith` only in `ontology/alignment-sgml.ttl` |
+| Document, element, attribute, entity, notation, content model, document type, markup declaration, DTD, parse, conformance | Related, different identity. New IRI in `https://hiltonroscoe.com/ns/gufo/xml#`. No subclass of the SGML class. | Core modules. `markup:alignsWith` only in `ontology/alignment-sgml.ttl` |
 | ISO 8879, WebSGML (TC2), Clark's comparison note | Citation. Individuals of `xml1:ReferencedDocument`. | `ontology/conformance.ttl` and `ontology/appendices.ttl` |
 | Appendix C "should also be a conforming SGML document" | Citation of a non-normative design claim. Not a subclass axiom. | `xml1:SgmlDesignClaim` |
 | gUFO | Import | Every core module |

@@ -30,17 +30,19 @@ class AlignmentGateTest {
                 new CqSpec("memo-is-xml-and-aligned", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
+                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
                         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
                         ASK WHERE {
                             xml1:memoDoc a xml1:memoDocType .
                             xml1:memoDocType rdfs:subClassOf xml1:Document .
-                            xml1:Document xml1:alignsWith sgml:SGMLDocument .
+                            xml1:Document markup:alignsWith sgml:SGMLDocument .
                         }
                         """, 1),
                 new CqSpec("element-aligns-with-element", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
-                        ASK WHERE { xml1:Element xml1:alignsWith sgml:Element }
+                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+                        ASK WHERE { xml1:Element markup:alignsWith sgml:Element }
                         """, 1),
                 new CqSpec("memo-is-not-an-sgml-document", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
