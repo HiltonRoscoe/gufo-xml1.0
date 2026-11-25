@@ -17,7 +17,7 @@ Core modules import gUFO only. They do not import `https://hiltonroscoe.com/ns/g
 
 ISO 8879, WebSGML, and Clark's comparison note are individuals of `xml1:ReferencedDocument`. Appendix C is `xml1:SgmlDesignClaim`, a non-normative design claim, not a subclass axiom.
 
-`ontology/alignment-sgml.ttl` is the only file that imports both ontologies. It asserts `xml1:alignsWith` and nothing that would copy SGML constraints onto XML instances.
+`ontology/alignment-sgml.ttl` is the only file that imports both ontologies. It asserts `markup:alignsWith` and nothing that would copy SGML constraints onto XML instances.
 
 ## Gate
 

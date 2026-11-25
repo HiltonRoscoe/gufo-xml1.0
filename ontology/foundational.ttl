@@ -24,7 +24,7 @@
         so an XML class is not a subclass of the SGML class of the
         same idea. Each shared idea gets a new IRI here. The optional
         alignment module (ontology/alignment-sgml.ttl) is the only
-        file that imports both ontologies and asserts xml1:alignsWith.
+        file that imports both ontologies and asserts markup:alignsWith.
         ISO 8879 is a cited document, not a parent ontology. Appendix C's
         non-normative "should" is not encoded as a subclass.
 
