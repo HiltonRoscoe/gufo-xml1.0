@@ -1,0 +1,13 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/release.yml@v1
+    secrets:
+      gufo-token: ${{ secrets.GUFO_TOKEN }}

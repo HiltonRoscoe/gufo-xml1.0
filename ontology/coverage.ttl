@@ -1,0 +1,1160 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+
+<https://hiltonroscoe.com/ns/gufo/xml#coverage> a owl:Ontology ;
+    dc:title "gUFO-XML clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Definitions are not copied from the recommendation."@en .
+
+xml1:Coverage-1_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Document ;
+    rdfs:label "1.0 coverage"@en .
+
+xml1:Coverage-1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.1 states ten historical design goals. They are not language constructs. The goal of SGML compatibility is the alignment module and the Appendix C design claim, not a subclass." ;
+    rdfs:label "1.1 coverage"@en .
+
+xml1:Coverage-1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Error ;
+    rdfs:label "1.2 coverage"@en .
+
+xml1:Coverage-2_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Document ;
+    rdfs:label "2.0 coverage"@en .
+
+xml1:Coverage-2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Document ;
+    rdfs:label "2.1 coverage"@en .
+
+xml1:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Character ;
+    rdfs:label "2.2 coverage"@en .
+
+xml1:Coverage-2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Name ;
+    rdfs:label "2.3 coverage"@en .
+
+xml1:Coverage-2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Markup ;
+    rdfs:label "2.4 coverage"@en .
+
+xml1:Coverage-2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Comment ;
+    rdfs:label "2.5 coverage"@en .
+
+xml1:Coverage-2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ProcessingInstruction ;
+    rdfs:label "2.6 coverage"@en .
+
+xml1:Coverage-2_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:CDATASection ;
+    rdfs:label "2.7 coverage"@en .
+
+xml1:Coverage-2_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:DocumentTypeDeclaration ;
+    rdfs:label "2.8 coverage"@en .
+
+xml1:Coverage-2_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:StandaloneDocumentDeclaration ;
+    rdfs:label "2.9 coverage"@en .
+
+xml1:Coverage-2_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WhiteSpaceHandling ;
+    rdfs:label "2.10 coverage"@en .
+
+xml1:Coverage-2_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:EndOfLineHandling ;
+    rdfs:label "2.11 coverage"@en .
+
+xml1:Coverage-2_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.12" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:LanguageIdentification ;
+    rdfs:label "2.12 coverage"@en .
+
+xml1:Coverage-3_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Element ;
+    rdfs:label "3.0 coverage"@en .
+
+xml1:Coverage-3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:StartTag ;
+    rdfs:label "3.1 coverage"@en .
+
+xml1:Coverage-3_2_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ElementDeclaration ;
+    rdfs:label "3.2.0 coverage"@en .
+
+xml1:Coverage-3_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ElementContent ;
+    rdfs:label "3.2.1 coverage"@en .
+
+xml1:Coverage-3_2_1_det a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.1-det" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Determinism requires that each content particle of a model be unique in the element's follow set, a regular-language property. OWL 2 DL and SHACL do not decide follow-set uniqueness. The content-model tree is encoded on leaf 3.2.1. This leaf records the decision procedure that was not axiomatized." ;
+    rdfs:label "3.2.1-det coverage"@en .
+
+xml1:Coverage-3_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:MixedContent ;
+    rdfs:label "3.2.2 coverage"@en .
+
+xml1:Coverage-3_3_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:AttributeListDeclaration ;
+    rdfs:label "3.3.0 coverage"@en .
+
+xml1:Coverage-3_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:AttributeType ;
+    rdfs:label "3.3.1 coverage"@en .
+
+xml1:Coverage-3_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:AttributeDefault ;
+    rdfs:label "3.3.2 coverage"@en .
+
+xml1:Coverage-3_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:AttributeValueNormalization ;
+    rdfs:label "3.3.3 coverage"@en .
+
+xml1:Coverage-3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ConditionalSection ;
+    rdfs:label "3.4 coverage"@en .
+
+xml1:Coverage-4_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Entity ;
+    rdfs:label "4.0 coverage"@en .
+
+xml1:Coverage-4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:EntityReference ;
+    rdfs:label "4.1 coverage"@en .
+
+xml1:Coverage-4_2_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:EntityDeclaration ;
+    rdfs:label "4.2.0 coverage"@en .
+
+xml1:Coverage-4_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:InternalEntity ;
+    rdfs:label "4.2.1 coverage"@en .
+
+xml1:Coverage-4_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ExternalEntity ;
+    rdfs:label "4.2.2 coverage"@en .
+
+xml1:Coverage-4_3_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ParsedEntity ;
+    rdfs:label "4.3.0 coverage"@en .
+
+xml1:Coverage-4_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TextDeclaration ;
+    rdfs:label "4.3.1 coverage"@en .
+
+xml1:Coverage-4_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WellFormedParsedEntity ;
+    rdfs:label "4.3.2 coverage"@en .
+
+xml1:Coverage-4_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:EncodingDeclaration ;
+    rdfs:label "4.3.3 coverage"@en .
+
+xml1:Coverage-4_4_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TreatmentRule ;
+    rdfs:label "4.4.0 coverage"@en .
+
+xml1:Coverage-4_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TreatmentNotRecognized ;
+    rdfs:label "4.4.1 coverage"@en .
+
+xml1:Coverage-4_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TreatmentIncluded ;
+    rdfs:label "4.4.2 coverage"@en .
+
+xml1:Coverage-4_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TreatmentIncludedIfValidating ;
+    rdfs:label "4.4.3 coverage"@en .
+
+xml1:Coverage-4_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TreatmentForbidden ;
+    rdfs:label "4.4.4 coverage"@en .
+
+xml1:Coverage-4_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TreatmentIncludedInLiteral ;
+    rdfs:label "4.4.5 coverage"@en .
+
+xml1:Coverage-4_4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TreatmentNotify ;
+    rdfs:label "4.4.6 coverage"@en .
+
+xml1:Coverage-4_4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TreatmentBypassed ;
+    rdfs:label "4.4.7 coverage"@en .
+
+xml1:Coverage-4_4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TreatmentIncludedAsPE ;
+    rdfs:label "4.4.8 coverage"@en .
+
+xml1:Coverage-4_4_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:TreatmentError ;
+    rdfs:label "4.4.9 coverage"@en .
+
+xml1:Coverage-4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:EntityReplacementText ;
+    rdfs:label "4.5 coverage"@en .
+
+xml1:Coverage-4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:PredefinedEntity ;
+    rdfs:label "4.6 coverage"@en .
+
+xml1:Coverage-4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:Notation ;
+    rdfs:label "4.7 coverage"@en .
+
+xml1:Coverage-4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:DocumentEntity ;
+    rdfs:label "4.8 coverage"@en .
+
+xml1:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ValidatingProcessor ;
+    rdfs:label "5.1 coverage"@en .
+
+xml1:Coverage-5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ProcessorUse ;
+    rdfs:label "5.2 coverage"@en .
+
+xml1:Coverage-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GrammarSymbol ;
+    rdfs:label "6 coverage"@en .
+
+xml1:Coverage-A_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ReferencedDocument ;
+    rdfs:label "A.1 coverage"@en .
+
+xml1:Coverage-A_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ReferencedDocument ;
+    rdfs:label "A.2 coverage"@en .
+
+xml1:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:OrphanedNameCharacterClass ;
+    rdfs:label "B coverage"@en .
+
+xml1:Coverage-C a cov:ClauseCoverage ;
+    cov:clauseNumber "C" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:SgmlDesignClaim ;
+    rdfs:label "C coverage"@en .
+
+xml1:Coverage-D a cov:ClauseCoverage ;
+    cov:clauseNumber "D" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix D is a non-normative set of expansion examples for the treatment rules encoded in sections 4.4 and 4.5. The examples add no constraint beyond those rules." ;
+    rdfs:label "D coverage"@en .
+
+xml1:Coverage-E a cov:ClauseCoverage ;
+    cov:clauseNumber "E" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E is a non-normative explanation of the determinism requirement recorded on leaf 3.2.1-det. It does not add a second decision procedure." ;
+    rdfs:label "E coverage"@en .
+
+xml1:Coverage-F_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:EncodingAutodetection ;
+    rdfs:label "F.0 coverage"@en .
+
+xml1:Coverage-F_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:EncodingAutodetection ;
+    rdfs:label "F.1 coverage"@en .
+
+xml1:Coverage-F_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ExternalEncodingInformation ;
+    rdfs:label "F.2 coverage"@en .
+
+xml1:Coverage-G a cov:ClauseCoverage ;
+    cov:clauseNumber "G" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix G is the roster of the W3C XML Working Group. It names people and affiliations. It states no language construct." ;
+    rdfs:label "G coverage"@en .
+
+xml1:Coverage-H a cov:ClauseCoverage ;
+    cov:clauseNumber "H" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix H is the roster of the W3C XML Core Working Group for this edition. It states no language construct." ;
+    rdfs:label "H coverage"@en .
+
+xml1:Coverage-I a cov:ClauseCoverage ;
+    cov:clauseNumber "I" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix I records editorial production notes about how the recommendation text was prepared. It states no language construct." ;
+    rdfs:label "I coverage"@en .
+
+xml1:Coverage-J a cov:ClauseCoverage ;
+    cov:clauseNumber "J" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:SuggestedNamePractice ;
+    rdfs:label "J coverage"@en .
+
+xml1:Coverage-ERR_S01 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-S01" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ErratumS01 ;
+    rdfs:label "ERR-S01 coverage"@en .
+
+xml1:Coverage-ERR_E01 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-E01" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:ErratumE01 ;
+    rdfs:label "ERR-E01 coverage"@en .
+
+xml1:Coverage-WFC_wfc_PEinInternalSubset a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-wfc-PEinInternalSubset" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_PEsInInternalSubset ;
+    rdfs:label "WFC-wfc-PEinInternalSubset coverage"@en .
+
+xml1:Coverage-WFC_ExtSubset a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-ExtSubset" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_ExternalSubset ;
+    rdfs:label "WFC-ExtSubset coverage"@en .
+
+xml1:Coverage-WFC_PE_between_Decls a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-PE-between-Decls" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_PEBetweenDeclarations ;
+    rdfs:label "WFC-PE-between-Decls coverage"@en .
+
+xml1:Coverage-VC_vc_roottype a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-vc-roottype" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_RootElementType ;
+    rdfs:label "VC-vc-roottype coverage"@en .
+
+xml1:Coverage-VC_vc_PEinMarkupDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-vc-PEinMarkupDecl" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_ProperDeclarationPENesting ;
+    rdfs:label "VC-vc-PEinMarkupDecl coverage"@en .
+
+xml1:Coverage-VC_vc_check_rmd a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-vc-check-rmd" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_StandaloneDocumentDeclaration ;
+    rdfs:label "VC-vc-check-rmd coverage"@en .
+
+xml1:Coverage-WFC_GIMatch a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-GIMatch" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_ElementTypeMatch ;
+    rdfs:label "WFC-GIMatch coverage"@en .
+
+xml1:Coverage-VC_elementvalid a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-elementvalid" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_ElementValid ;
+    rdfs:label "VC-elementvalid coverage"@en .
+
+xml1:Coverage-WFC_uniqattspec a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-uniqattspec" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_UniqueAttSpec ;
+    rdfs:label "WFC-uniqattspec coverage"@en .
+
+xml1:Coverage-VC_ValueType a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-ValueType" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_AttributeValueType ;
+    rdfs:label "VC-ValueType coverage"@en .
+
+xml1:Coverage-WFC_NoExternalRefs a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-NoExternalRefs" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_NoExternalEntityReferences ;
+    rdfs:label "WFC-NoExternalRefs coverage"@en .
+
+xml1:Coverage-WFC_CleanAttrVals a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-CleanAttrVals" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_NoLtInAttributeValues ;
+    rdfs:label "WFC-CleanAttrVals coverage"@en .
+
+xml1:Coverage-VC_EDUnique a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-EDUnique" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_UniqueElementTypeDeclaration ;
+    rdfs:label "VC-EDUnique coverage"@en .
+
+xml1:Coverage-VC_vc_PEinGroup a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-vc-PEinGroup" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_ProperGroupPENesting ;
+    rdfs:label "VC-vc-PEinGroup coverage"@en .
+
+xml1:Coverage-VC_vc_MixedChildrenUnique a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-vc-MixedChildrenUnique" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_NoDuplicateTypes ;
+    rdfs:label "VC-vc-MixedChildrenUnique coverage"@en .
+
+xml1:Coverage-VC_id a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-id" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_ID ;
+    rdfs:label "VC-id coverage"@en .
+
+xml1:Coverage-VC_one_id_per_el a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-one-id-per-el" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_OneIDPerElementType ;
+    rdfs:label "VC-one-id-per-el coverage"@en .
+
+xml1:Coverage-VC_id_default a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-id-default" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_IDAttributeDefault ;
+    rdfs:label "VC-id-default coverage"@en .
+
+xml1:Coverage-VC_idref a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-idref" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_IDREF ;
+    rdfs:label "VC-idref coverage"@en .
+
+xml1:Coverage-VC_entname a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-entname" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_EntityName ;
+    rdfs:label "VC-entname coverage"@en .
+
+xml1:Coverage-VC_nmtok a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-nmtok" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_NameToken ;
+    rdfs:label "VC-nmtok coverage"@en .
+
+xml1:Coverage-VC_notatn a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-notatn" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_NotationAttributes ;
+    rdfs:label "VC-notatn coverage"@en .
+
+xml1:Coverage-VC_OneNotationPer a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-OneNotationPer" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_OneNotationPerElementType ;
+    rdfs:label "VC-OneNotationPer coverage"@en .
+
+xml1:Coverage-VC_NoNotationEmpty a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-NoNotationEmpty" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_NoNotationOnEmptyElement ;
+    rdfs:label "VC-NoNotationEmpty coverage"@en .
+
+xml1:Coverage-VC_NoDuplicateTokens a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-NoDuplicateTokens" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_NoDuplicateTokens ;
+    rdfs:label "VC-NoDuplicateTokens coverage"@en .
+
+xml1:Coverage-VC_enum a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-enum" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_Enumeration ;
+    rdfs:label "VC-enum coverage"@en .
+
+xml1:Coverage-VC_RequiredAttr a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-RequiredAttr" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_RequiredAttribute ;
+    rdfs:label "VC-RequiredAttr coverage"@en .
+
+xml1:Coverage-VC_defattrvalid a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-defattrvalid" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_AttributeDefaultLegal ;
+    rdfs:label "VC-defattrvalid coverage"@en .
+
+xml1:Coverage-VC_FixedAttr a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-FixedAttr" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_FixedAttributeDefault ;
+    rdfs:label "VC-FixedAttr coverage"@en .
+
+xml1:Coverage-VC_condsec_nesting a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-condsec-nesting" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_ProperConditionalPENesting ;
+    rdfs:label "VC-condsec-nesting coverage"@en .
+
+xml1:Coverage-WFC_wf_Legalchar a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-wf-Legalchar" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_LegalCharacter ;
+    rdfs:label "WFC-wf-Legalchar coverage"@en .
+
+xml1:Coverage-WFC_wf_entdeclared a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-wf-entdeclared" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_EntityDeclared ;
+    rdfs:label "WFC-wf-entdeclared coverage"@en .
+
+xml1:Coverage-VC_vc_entdeclared a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-vc-entdeclared" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_EntityDeclared ;
+    rdfs:label "VC-vc-entdeclared coverage"@en .
+
+xml1:Coverage-WFC_textent a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-textent" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_ParsedEntity ;
+    rdfs:label "WFC-textent coverage"@en .
+
+xml1:Coverage-WFC_norecursion a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-norecursion" ;
+    cov:status "shacl-encoded" ;
+    cov:shaclValidatedBy xml1:EntityReferenceAcyclicity ;
+    rdfs:label "WFC-norecursion coverage"@en .
+
+xml1:Coverage-WFC_indtd a cov:ClauseCoverage ;
+    cov:clauseNumber "WFC-indtd" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:WFC_InDTD ;
+    rdfs:label "WFC-indtd coverage"@en .
+
+xml1:Coverage-VC_not_declared a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-not-declared" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_NotationDeclared ;
+    rdfs:label "VC-not-declared coverage"@en .
+
+xml1:Coverage-VC_UniqueNotationName a cov:ClauseCoverage ;
+    cov:clauseNumber "VC-UniqueNotationName" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:VC_UniqueNotationName ;
+    rdfs:label "VC-UniqueNotationName coverage"@en .
+
+xml1:Coverage-NT_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_document ;
+    rdfs:label "NT-1 coverage"@en .
+
+xml1:Coverage-NT_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Char ;
+    rdfs:label "NT-2 coverage"@en .
+
+xml1:Coverage-NT_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_S ;
+    rdfs:label "NT-3 coverage"@en .
+
+xml1:Coverage-NT_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_NameStartChar ;
+    rdfs:label "NT-4 coverage"@en .
+
+xml1:Coverage-NT_4a a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-4a" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_NameChar ;
+    rdfs:label "NT-4a coverage"@en .
+
+xml1:Coverage-NT_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Name ;
+    rdfs:label "NT-5 coverage"@en .
+
+xml1:Coverage-NT_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Names ;
+    rdfs:label "NT-6 coverage"@en .
+
+xml1:Coverage-NT_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Nmtoken ;
+    rdfs:label "NT-7 coverage"@en .
+
+xml1:Coverage-NT_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Nmtokens ;
+    rdfs:label "NT-8 coverage"@en .
+
+xml1:Coverage-NT_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-9" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_EntityValue ;
+    rdfs:label "NT-9 coverage"@en .
+
+xml1:Coverage-NT_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-10" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_AttValue ;
+    rdfs:label "NT-10 coverage"@en .
+
+xml1:Coverage-NT_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-11" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_SystemLiteral ;
+    rdfs:label "NT-11 coverage"@en .
+
+xml1:Coverage-NT_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-12" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_PubidLiteral ;
+    rdfs:label "NT-12 coverage"@en .
+
+xml1:Coverage-NT_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-13" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_PubidChar ;
+    rdfs:label "NT-13 coverage"@en .
+
+xml1:Coverage-NT_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-14" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_CharData ;
+    rdfs:label "NT-14 coverage"@en .
+
+xml1:Coverage-NT_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-15" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Comment ;
+    rdfs:label "NT-15 coverage"@en .
+
+xml1:Coverage-NT_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-16" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_PI ;
+    rdfs:label "NT-16 coverage"@en .
+
+xml1:Coverage-NT_17 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-17" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_PITarget ;
+    rdfs:label "NT-17 coverage"@en .
+
+xml1:Coverage-NT_18 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-18" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_CDSect ;
+    rdfs:label "NT-18 coverage"@en .
+
+xml1:Coverage-NT_19 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-19" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_CDStart ;
+    rdfs:label "NT-19 coverage"@en .
+
+xml1:Coverage-NT_20 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-20" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_CData ;
+    rdfs:label "NT-20 coverage"@en .
+
+xml1:Coverage-NT_21 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-21" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_CDEnd ;
+    rdfs:label "NT-21 coverage"@en .
+
+xml1:Coverage-NT_22 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-22" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_prolog ;
+    rdfs:label "NT-22 coverage"@en .
+
+xml1:Coverage-NT_23 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-23" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_XMLDecl ;
+    rdfs:label "NT-23 coverage"@en .
+
+xml1:Coverage-NT_24 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-24" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_VersionInfo ;
+    rdfs:label "NT-24 coverage"@en .
+
+xml1:Coverage-NT_25 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-25" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Eq ;
+    rdfs:label "NT-25 coverage"@en .
+
+xml1:Coverage-NT_26 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-26" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_VersionNum ;
+    rdfs:label "NT-26 coverage"@en .
+
+xml1:Coverage-NT_27 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-27" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Misc ;
+    rdfs:label "NT-27 coverage"@en .
+
+xml1:Coverage-NT_28 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-28" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_doctypedecl ;
+    rdfs:label "NT-28 coverage"@en .
+
+xml1:Coverage-NT_28a a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-28a" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_DeclSep ;
+    rdfs:label "NT-28a coverage"@en .
+
+xml1:Coverage-NT_28b a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-28b" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_intSubset ;
+    rdfs:label "NT-28b coverage"@en .
+
+xml1:Coverage-NT_29 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-29" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_markupdecl ;
+    rdfs:label "NT-29 coverage"@en .
+
+xml1:Coverage-NT_30 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-30" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_extSubset ;
+    rdfs:label "NT-30 coverage"@en .
+
+xml1:Coverage-NT_31 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-31" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_extSubsetDecl ;
+    rdfs:label "NT-31 coverage"@en .
+
+xml1:Coverage-NT_32 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-32" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_SDDecl ;
+    rdfs:label "NT-32 coverage"@en .
+
+xml1:Coverage-NT_39 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-39" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_element ;
+    rdfs:label "NT-39 coverage"@en .
+
+xml1:Coverage-NT_40 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-40" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_STag ;
+    rdfs:label "NT-40 coverage"@en .
+
+xml1:Coverage-NT_41 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-41" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Attribute ;
+    rdfs:label "NT-41 coverage"@en .
+
+xml1:Coverage-NT_42 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-42" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_ETag ;
+    rdfs:label "NT-42 coverage"@en .
+
+xml1:Coverage-NT_43 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-43" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_content ;
+    rdfs:label "NT-43 coverage"@en .
+
+xml1:Coverage-NT_44 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-44" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_EmptyElemTag ;
+    rdfs:label "NT-44 coverage"@en .
+
+xml1:Coverage-NT_45 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-45" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_elementdecl ;
+    rdfs:label "NT-45 coverage"@en .
+
+xml1:Coverage-NT_46 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-46" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_contentspec ;
+    rdfs:label "NT-46 coverage"@en .
+
+xml1:Coverage-NT_47 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-47" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_children ;
+    rdfs:label "NT-47 coverage"@en .
+
+xml1:Coverage-NT_48 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-48" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_cp ;
+    rdfs:label "NT-48 coverage"@en .
+
+xml1:Coverage-NT_49 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-49" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_choice ;
+    rdfs:label "NT-49 coverage"@en .
+
+xml1:Coverage-NT_50 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-50" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_seq ;
+    rdfs:label "NT-50 coverage"@en .
+
+xml1:Coverage-NT_51 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-51" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Mixed ;
+    rdfs:label "NT-51 coverage"@en .
+
+xml1:Coverage-NT_52 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-52" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_AttlistDecl ;
+    rdfs:label "NT-52 coverage"@en .
+
+xml1:Coverage-NT_53 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-53" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_AttDef ;
+    rdfs:label "NT-53 coverage"@en .
+
+xml1:Coverage-NT_54 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-54" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_AttType ;
+    rdfs:label "NT-54 coverage"@en .
+
+xml1:Coverage-NT_55 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-55" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_StringType ;
+    rdfs:label "NT-55 coverage"@en .
+
+xml1:Coverage-NT_56 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-56" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_TokenizedType ;
+    rdfs:label "NT-56 coverage"@en .
+
+xml1:Coverage-NT_57 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-57" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_EnumeratedType ;
+    rdfs:label "NT-57 coverage"@en .
+
+xml1:Coverage-NT_58 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-58" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_NotationType ;
+    rdfs:label "NT-58 coverage"@en .
+
+xml1:Coverage-NT_59 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-59" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Enumeration ;
+    rdfs:label "NT-59 coverage"@en .
+
+xml1:Coverage-NT_60 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-60" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_DefaultDecl ;
+    rdfs:label "NT-60 coverage"@en .
+
+xml1:Coverage-NT_61 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-61" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_conditionalSect ;
+    rdfs:label "NT-61 coverage"@en .
+
+xml1:Coverage-NT_62 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-62" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_includeSect ;
+    rdfs:label "NT-62 coverage"@en .
+
+xml1:Coverage-NT_63 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-63" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_ignoreSect ;
+    rdfs:label "NT-63 coverage"@en .
+
+xml1:Coverage-NT_64 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-64" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_ignoreSectContents ;
+    rdfs:label "NT-64 coverage"@en .
+
+xml1:Coverage-NT_65 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-65" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Ignore ;
+    rdfs:label "NT-65 coverage"@en .
+
+xml1:Coverage-NT_66 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-66" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_CharRef ;
+    rdfs:label "NT-66 coverage"@en .
+
+xml1:Coverage-NT_67 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-67" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Reference ;
+    rdfs:label "NT-67 coverage"@en .
+
+xml1:Coverage-NT_68 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-68" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_EntityRef ;
+    rdfs:label "NT-68 coverage"@en .
+
+xml1:Coverage-NT_69 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-69" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_PEReference ;
+    rdfs:label "NT-69 coverage"@en .
+
+xml1:Coverage-NT_70 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-70" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_EntityDecl ;
+    rdfs:label "NT-70 coverage"@en .
+
+xml1:Coverage-NT_71 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-71" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_GEDecl ;
+    rdfs:label "NT-71 coverage"@en .
+
+xml1:Coverage-NT_72 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-72" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_PEDecl ;
+    rdfs:label "NT-72 coverage"@en .
+
+xml1:Coverage-NT_73 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-73" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_EntityDef ;
+    rdfs:label "NT-73 coverage"@en .
+
+xml1:Coverage-NT_74 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-74" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_PEDef ;
+    rdfs:label "NT-74 coverage"@en .
+
+xml1:Coverage-NT_75 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-75" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_ExternalID ;
+    rdfs:label "NT-75 coverage"@en .
+
+xml1:Coverage-NT_76 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-76" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_NDataDecl ;
+    rdfs:label "NT-76 coverage"@en .
+
+xml1:Coverage-NT_77 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-77" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_TextDecl ;
+    rdfs:label "NT-77 coverage"@en .
+
+xml1:Coverage-NT_78 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-78" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_extParsedEnt ;
+    rdfs:label "NT-78 coverage"@en .
+
+xml1:Coverage-NT_80 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-80" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_EncodingDecl ;
+    rdfs:label "NT-80 coverage"@en .
+
+xml1:Coverage-NT_81 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-81" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_EncName ;
+    rdfs:label "NT-81 coverage"@en .
+
+xml1:Coverage-NT_82 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-82" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_NotationDecl ;
+    rdfs:label "NT-82 coverage"@en .
+
+xml1:Coverage-NT_83 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-83" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_PublicID ;
+    rdfs:label "NT-83 coverage"@en .
+
+xml1:Coverage-NT_84 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-84" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Letter ;
+    rdfs:label "NT-84 coverage"@en .
+
+xml1:Coverage-NT_85 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-85" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_BaseChar ;
+    rdfs:label "NT-85 coverage"@en .
+
+xml1:Coverage-NT_86 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-86" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Ideographic ;
+    rdfs:label "NT-86 coverage"@en .
+
+xml1:Coverage-NT_87 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-87" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_CombiningChar ;
+    rdfs:label "NT-87 coverage"@en .
+
+xml1:Coverage-NT_88 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-88" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Digit ;
+    rdfs:label "NT-88 coverage"@en .
+
+xml1:Coverage-NT_89 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-89" ;
+    cov:status "encoded" ;
+    cov:addressedBy xml1:GS_Extender ;
+    rdfs:label "NT-89 coverage"@en .

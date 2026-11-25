@@ -1,0 +1,20 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# A parsed entity must not refer to itself. OWL 2 DL cannot state the cycle.
+# The leaf is WFC-norecursion. Section 4.1 stays encoded as xml1:EntityReference.
+xml1:EntityReferenceAcyclicity a sh:NodeShape ;
+    sh:targetClass xml1:Entity ;
+    xml1:clauseNumber "4.1" ;
+    xml1:clauseNumber "WFC-norecursion" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A parsed entity must not contain a reference to itself." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xml1" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xml#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this WHERE { $this xml1:referencesEntity+ $this . }
+        """ ;
+    ] .

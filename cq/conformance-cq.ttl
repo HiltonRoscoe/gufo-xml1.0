@@ -1,0 +1,198 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Human- and machine-readable competency-question catalog for Phase 5. The
+# executable form of these questions (CqSpec records) lives in
+# ConformanceGateTest; this file is the authoritative catalog (question,
+# SPARQL, expected answer) for review and the LLM ground-truth use case. It is
+# a documentation artifact, not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xml#conformance-cq> a owl:Ontology ;
+    dc:title "gUFO-XML Phase 5 Competency Questions"@en ;
+    dct:created "2026-11-18"^^xsd:date .
+
+# CQ-catalog support constructs (plain OWL; not gUFO-mapped — see policy).
+xml1:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xml1:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xml1:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xml1:CQ-s01-amends-the-recommendation a xml1:CompetencyQuestion ;
+    rdfs:label "s01-amends-the-recommendation"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xml1:ErratumS01 xml1:amends xml1:XML10FifthEdition }
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-s01-is-not-in-force a xml1:CompetencyQuestion ;
+    rdfs:label "s01-is-not-in-force"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xml1:ErratumS01 xml1:inForce true }
+""" ;
+    xml1:expectedAnswer "0" .
+
+xml1:CQ-erratum-is-not-the-recommendation a xml1:CompetencyQuestion ;
+    rdfs:label "erratum-is-not-the-recommendation"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xml1:ErratumS01 a xml1:Recommendation }
+""" ;
+    xml1:expectedAnswer "0" .
+
+xml1:CQ-validating-is-not-non-validating a xml1:CompetencyQuestion ;
+    rdfs:label "validating-is-not-non-validating"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xml1:ValidatingProcessor rdfs:subClassOf xml1:NonValidatingProcessor }
+""" ;
+    xml1:expectedAnswer "0" .
+
+xml1:CQ-iso-8879-is-cited a xml1:CompetencyQuestion ;
+    rdfs:label "iso-8879-is-cited"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xml1:refISO8879 a xml1:ReferencedDocument }
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-letter-production-is-orphaned a xml1:CompetencyQuestion ;
+    rdfs:label "letter-production-is-orphaned"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xml1:GS_Letter a xml1:OrphanedNameCharacterClass }
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-specification-document-is-not-a-kind a xml1:CompetencyQuestion ;
+    rdfs:label "specification-document-is-not-a-kind"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+ASK WHERE { xml1:SpecificationDocument a gufo:Kind }
+""" ;
+    xml1:expectedAnswer "0" .
+
+xml1:CQ-recommendation-specializes-markup a xml1:CompetencyQuestion ;
+    rdfs:label "recommendation-specializes-markup"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xml1:SpecificationDocument a gufo:SubKind .
+    xml1:SpecificationDocument rdfs:subClassOf markup:NormativePublication .
+    xml1:Recommendation rdfs:subClassOf markup:Recommendation .
+    xml1:Erratum rdfs:subClassOf markup:Erratum .
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-fifth-edition-is-shared-individual a xml1:CompetencyQuestion ;
+    rdfs:label "fifth-edition-is-shared-individual"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+ASK WHERE {
+    {
+        xml1:XML10FifthEdition owl:sameAs markup:xml10FifthEdition
+    } UNION {
+        markup:xml10FifthEdition owl:sameAs xml1:XML10FifthEdition
+    }
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-referenced-document-is-a-role a xml1:CompetencyQuestion ;
+    rdfs:label "referenced-document-is-a-role"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xml1:ReferencedDocument a gufo:Role .
+    xml1:ReferencedDocument rdfs:subClassOf markup:NormativePublication .
+    FILTER NOT EXISTS { xml1:ReferencedDocument a gufo:Kind }
+    {
+        xml1:ReferencedDocument owl:equivalentClass markup:ReferencedPublication
+    } UNION {
+        markup:ReferencedPublication owl:equivalentClass xml1:ReferencedDocument
+    }
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-validating-processor-is-a-role a xml1:CompetencyQuestion ;
+    rdfs:label "validating-processor-is-a-role"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xml1:ValidatingProcessor a gufo:Role .
+    xml1:NonValidatingProcessor a gufo:Role .
+    xml1:ValidatingProcessor rdfs:subClassOf xml1:XMLProcessor .
+    xml1:NonValidatingProcessor rdfs:subClassOf xml1:XMLProcessor .
+    FILTER NOT EXISTS { xml1:ValidatingProcessor a gufo:SubKind }
+    FILTER NOT EXISTS { xml1:NonValidatingProcessor a gufo:SubKind }
+    FILTER NOT EXISTS { xml1:ValidatingProcessor rdfs:subClassOf xml1:NonValidatingProcessor }
+    FILTER NOT EXISTS { xml1:NonValidatingProcessor rdfs:subClassOf xml1:ValidatingProcessor }
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-document-without-dtd-is-not-valid a xml1:CompetencyQuestion ;
+    rdfs:label "document-without-dtd-is-not-valid"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xml1:noDtdDoc a xml1:Document .
+    xml1:ValidDocument a gufo:Role .
+    xml1:ValidDocument rdfs:subClassOf xml1:Document .
+    FILTER NOT EXISTS { xml1:noDtdDoc a xml1:ValidDocument }
+    FILTER NOT EXISTS { xml1:ValidDocument a gufo:SubKind }
+    FILTER NOT EXISTS { xml1:Document rdfs:subClassOf xml1:ValidDocument }
+    FILTER NOT EXISTS { ?dtd a xml1:DTD . ?dtd xml1:declares xml1:noDtdDocType }
+}
+""" ;
+    xml1:expectedAnswer "1. A document with no DTD is an XML document. Validity is a role, and the document is not inferred to be valid." .
+
+xml1:CQ-iso-8879-is-shared-individual a xml1:CompetencyQuestion ;
+    rdfs:label "iso-8879-is-shared-individual"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+ASK WHERE {
+    {
+        xml1:refISO8879 owl:sameAs markup:iso8879
+    } UNION {
+        markup:iso8879 owl:sameAs xml1:refISO8879
+    }
+    {
+        xml1:refISO10744 owl:sameAs markup:iso10744
+    } UNION {
+        markup:iso10744 owl:sameAs xml1:refISO10744
+    }
+}
+""" ;
+    xml1:expectedAnswer "1" .

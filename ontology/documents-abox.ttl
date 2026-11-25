@@ -1,0 +1,35 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#documents-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#documents> ,
+                <https://hiltonroscoe.com/ns/gufo/xml#foundational-abox> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML documents example"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """The memo document's XML declaration, a legal processing instruction, a comment, and the forbidden PI target left unused."""@en .
+
+
+xml1:memoXmlDecl a xml1:StandaloneDocumentDeclaration ;
+    xml1:hasVersion xml1:version1_0 ;
+    xml1:hasStandalone xml1:standaloneYes ;
+    rdfs:label "XML declaration of the memo document"@en .
+
+xml1:styleTarget a xml1:PITarget ;
+    rdfs:label "xml-stylesheet"@en ;
+    skos:definition "A processing-instruction target that is not the reserved spelling xml."@en .
+
+xml1:memoPi a xml1:ProcessingInstruction ;
+    xml1:hasTarget xml1:styleTarget ;
+    rdfs:label "stylesheet processing instruction"@en .
+
+xml1:memoComment a xml1:Comment ;
+    rdfs:label "comment in the memo prolog"@en .
+

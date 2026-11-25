@@ -1,0 +1,686 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#logical> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#documents> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML logical structure"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """
+        Phase 3. Section 3 of XML 1.0 Fifth Edition: elements, tags,
+        element declarations, content models, attribute lists, and
+        conditional sections. Does not import the SGML ontology.
+        Determinism of content models is not axiomatized; leaf 3.2.1-det
+        records that limit. The particle tree is encoded here.
+        An attribute in a start-tag does not require a declaration.
+    """@en .
+
+xml1:StartTag a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    rdfs:label "Start-tag"@en ;
+    skos:definition "The tag that opens a non-empty element and carries its attribute specifications."@en ;
+    cov:clauseNumber "3.1" ;
+    xml1:tokenName "STag" .
+
+xml1:EndTag a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    rdfs:label "End-tag"@en ;
+    skos:definition "The tag that closes the element opened by a matching start-tag. XML does not omit end-tags."@en ;
+    cov:clauseNumber "3.1" ;
+    xml1:tokenName "ETag" .
+
+xml1:EmptyElemTag a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    rdfs:label "Empty-element tag"@en ;
+    skos:definition "A tag that represents an element with no content. For interoperability it should be used for, and only for, elements declared EMPTY."@en ;
+    cov:clauseNumber "3.1" ;
+    xml1:tokenName "EmptyElemTag" ;
+    rdfs:seeAlso xml1:ForInteroperability .
+
+xml1:ContentParticle a owl:Class ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Content particle"@en ;
+    skos:definition "A node of a content-model tree: an element-type name or a model group, with an occurrence."@en ;
+    cov:clauseNumber "3.2.1" ;
+    xml1:tokenName "cp" .
+
+xml1:ModelGroup a owl:Class ;
+    rdfs:subClassOf xml1:ContentParticle ;
+    rdfs:label "Model group"@en ;
+    skos:definition "A choice or a sequence of content particles. Positions in one group are pairwise distinct; that index constraint is checked by SHACL."@en ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:Choice a owl:Class ;
+    rdfs:subClassOf xml1:ModelGroup ;
+    rdfs:label "Choice group"@en ;
+    skos:definition "A model group in which one of the member particles occurs."@en ;
+    cov:clauseNumber "3.2.1" ;
+    xml1:tokenName "choice" .
+
+xml1:Sequence a owl:Class ;
+    rdfs:subClassOf xml1:ModelGroup ;
+    owl:disjointWith xml1:Choice ;
+    rdfs:label "Sequence group"@en ;
+    skos:definition "A model group whose member particles occur in order."@en ;
+    cov:clauseNumber "3.2.1" ;
+    xml1:tokenName "seq" ;
+    rdfs:seeAlso xml1:ForInteroperability .
+
+xml1:ElementToken a owl:Class ;
+    rdfs:subClassOf xml1:ContentParticle ;
+    owl:disjointWith xml1:ModelGroup ;
+    rdfs:label "Element token"@en ;
+    skos:definition "A content particle that names an element type."@en ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:partOf a owl:ObjectProperty ;
+    rdfs:label "part of"@en ;
+    skos:definition "Relates a content particle to the model group that contains it."@en ;
+    rdfs:domain xml1:ContentParticle ;
+    rdfs:range xml1:ModelGroup ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:position a owl:DatatypeProperty ;
+    rdfs:label "position"@en ;
+    skos:definition "The index of a content particle among the particles of one model group. Indexes in one group are distinct."@en ;
+    rdfs:domain xml1:ContentParticle ;
+    rdfs:range xsd:positiveInteger ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:OccurrenceIndicator a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xml1:occExactlyOne xml1:occOptional xml1:occZeroOrMore xml1:occOneOrMore ) ] ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Occurrence indicator"@en ;
+    skos:definition "The closed set of occurrence markers on a content particle: exactly one, optional, zero or more, and one or more."@en ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:occExactlyOne a xml1:OccurrenceIndicator ; rdfs:label "exactly one"@en .
+xml1:occOptional a xml1:OccurrenceIndicator ; rdfs:label "optional"@en .
+xml1:occZeroOrMore a xml1:OccurrenceIndicator ; rdfs:label "zero or more"@en .
+xml1:occOneOrMore a xml1:OccurrenceIndicator ; rdfs:label "one or more"@en .
+
+xml1:hasOccurrence a owl:ObjectProperty ;
+    rdfs:label "has occurrence"@en ;
+    rdfs:range xml1:OccurrenceIndicator ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:EmptyContent a owl:Class ;
+    rdfs:subClassOf xml1:ContentModel ;
+    rdfs:label "EMPTY"@en ;
+    skos:definition "The content specification that admits no content."@en ;
+    cov:clauseNumber "3.2.0" .
+
+xml1:AnyContent a owl:Class ;
+    rdfs:subClassOf xml1:ContentModel ;
+    rdfs:label "ANY"@en ;
+    skos:definition "The content specification that admits any mixture of character data and declared element types."@en ;
+    cov:clauseNumber "3.2.0" .
+
+xml1:ElementContent a owl:Class ;
+    rdfs:subClassOf xml1:ContentModel ;
+    rdfs:label "Element content"@en ;
+    skos:definition "A content specification whose root is a choice or a sequence of element particles. White space in element content may be reported as insignificant by a validating processor."@en ;
+    cov:clauseNumber "3.2.1" ;
+    rdfs:seeAlso xml1:ForCompatibility ;
+    rdfs:comment "Follow-set uniqueness is not expressed here. It is recorded on leaf 3.2.1-det."@en .
+
+xml1:MixedContent a owl:Class ;
+    rdfs:subClassOf xml1:ContentModel , xml1:ModelGroup ;
+    rdfs:label "Mixed content"@en ;
+    skos:definition "A content specification that admits character data and a set of named element types."@en ;
+    cov:clauseNumber "3.2.2" ;
+    xml1:tokenName "Mixed" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xml1:EmptyContent xml1:AnyContent xml1:ElementContent xml1:MixedContent ) .
+
+xml1:hasRootGroup a owl:ObjectProperty ;
+    rdfs:label "has root group"@en ;
+    skos:definition "Relates an element-content specification to the choice or sequence at its root."@en ;
+    rdfs:domain xml1:ElementContent ;
+    rdfs:range xml1:ModelGroup ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:namesElementType a owl:ObjectProperty ;
+    rdfs:label "names element type"@en ;
+    skos:definition "Relates an element token in a content model to the element type it names."@en ;
+    rdfs:domain xml1:ElementToken ;
+    rdfs:range xml1:ElementType ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:ElementDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:MarkupDeclaration ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:declaresElementType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:ElementType
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasContentSpec ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:ContentModel
+    ] ;
+    rdfs:label "Element declaration"@en ;
+    skos:definition "A markup declaration that assigns one content specification to one element type."@en ;
+    cov:clauseNumber "3.2.0" ;
+    xml1:tokenName "elementdecl" .
+
+xml1:declaresElementType a owl:ObjectProperty ;
+    rdfs:label "declares element type"@en ;
+    rdfs:domain xml1:ElementDeclaration ;
+    rdfs:range xml1:ElementType ;
+    cov:clauseNumber "3.2.0" .
+
+xml1:hasContentSpec a owl:ObjectProperty ;
+    rdfs:label "has content specification"@en ;
+    rdfs:domain xml1:ElementDeclaration ;
+    rdfs:range xml1:ContentModel ;
+    cov:clauseNumber "3.2.0" .
+
+xml1:AttributeListDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:MarkupDeclaration ;
+    rdfs:label "Attribute-list declaration"@en ;
+    skos:definition "A markup declaration that supplies attribute definitions for one element type. For interoperability there is at most one such declaration per element type."@en ;
+    cov:clauseNumber "3.3.0" ;
+    xml1:tokenName "AttlistDecl" ;
+    rdfs:seeAlso xml1:ForInteroperability .
+
+xml1:forElementType a owl:ObjectProperty ;
+    rdfs:label "for element type"@en ;
+    skos:definition "Relates an attribute-list declaration to the element type whose attributes it declares."@en ;
+    rdfs:domain xml1:AttributeListDeclaration ;
+    rdfs:range xml1:ElementType ;
+    cov:clauseNumber "3.3.0" .
+
+xml1:AttributeDefinition a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:MarkupDeclaration ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasDeclaredKind ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:AttributeType
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasDefaultKind ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:AttributeDefault
+    ] ;
+    rdfs:label "Attribute definition"@en ;
+    skos:definition "A declaration of one attribute name, its declared kind, and its default. It is not the attribute that inheres in an element."@en ;
+    cov:clauseNumber "3.3.0" ;
+    xml1:tokenName "AttDef" .
+
+xml1:hasDeclaredKind a owl:ObjectProperty ;
+    rdfs:label "has declared kind"@en ;
+    rdfs:domain xml1:AttributeDefinition ;
+    rdfs:range xml1:AttributeType ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:hasDefaultKind a owl:ObjectProperty ;
+    rdfs:label "has default kind"@en ;
+    rdfs:domain xml1:AttributeDefinition ;
+    rdfs:range xml1:AttributeDefault ;
+    cov:clauseNumber "3.3.2" .
+
+xml1:definesAttributeFor a owl:ObjectProperty ;
+    rdfs:label "defines attribute for"@en ;
+    skos:definition "Relates an attribute definition to the element type it applies to."@en ;
+    rdfs:domain xml1:AttributeDefinition ;
+    rdfs:range xml1:ElementType ;
+    cov:clauseNumber "3.3.0" .
+
+xml1:AttributeType a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            xml1:kindCDATA xml1:kindID xml1:kindIDREF xml1:kindIDREFS
+            xml1:kindENTITY xml1:kindENTITIES xml1:kindNMTOKEN xml1:kindNMTOKENS
+            xml1:kindNOTATION xml1:kindENUMERATION
+        )
+    ] ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Attribute type"@en ;
+    skos:definition "The closed set of declared attribute kinds. ID uniqueness is a validity constraint, not an OWL key."@en ;
+    cov:clauseNumber "3.3.1" ;
+    xml1:tokenName "AttType" .
+
+xml1:StringAttributeKind a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xml1:kindCDATA ) ] ;
+    rdfs:subClassOf xml1:AttributeType ;
+    rdfs:label "String attribute kind"@en ;
+    cov:clauseNumber "3.3.1" ;
+    xml1:tokenName "StringType" .
+
+xml1:TokenizedAttributeKind a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( xml1:kindID xml1:kindIDREF xml1:kindIDREFS xml1:kindENTITY xml1:kindENTITIES xml1:kindNMTOKEN xml1:kindNMTOKENS )
+    ] ;
+    rdfs:subClassOf xml1:AttributeType ;
+    rdfs:label "Tokenized attribute kind"@en ;
+    cov:clauseNumber "3.3.1" ;
+    xml1:tokenName "TokenizedType" .
+
+xml1:EnumeratedAttributeKind a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xml1:kindNOTATION xml1:kindENUMERATION ) ] ;
+    rdfs:subClassOf xml1:AttributeType ;
+    rdfs:label "Enumerated attribute kind"@en ;
+    cov:clauseNumber "3.3.1" ;
+    xml1:tokenName "EnumeratedType" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xml1:StringAttributeKind xml1:TokenizedAttributeKind xml1:EnumeratedAttributeKind ) .
+
+xml1:kindCDATA a xml1:StringAttributeKind ; rdfs:label "CDATA"@en .
+xml1:kindID a xml1:TokenizedAttributeKind ; rdfs:label "ID"@en .
+xml1:kindIDREF a xml1:TokenizedAttributeKind ; rdfs:label "IDREF"@en .
+xml1:kindIDREFS a xml1:TokenizedAttributeKind ; rdfs:label "IDREFS"@en .
+xml1:kindENTITY a xml1:TokenizedAttributeKind ; rdfs:label "ENTITY"@en .
+xml1:kindENTITIES a xml1:TokenizedAttributeKind ; rdfs:label "ENTITIES"@en .
+xml1:kindNMTOKEN a xml1:TokenizedAttributeKind ; rdfs:label "NMTOKEN"@en .
+xml1:kindNMTOKENS a xml1:TokenizedAttributeKind ; rdfs:label "NMTOKENS"@en .
+xml1:kindNOTATION a xml1:EnumeratedAttributeKind ; rdfs:label "NOTATION"@en .
+xml1:kindENUMERATION a xml1:EnumeratedAttributeKind ; rdfs:label "enumeration"@en .
+
+xml1:AttributeDefault a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( xml1:defaultRequired xml1:defaultImplied xml1:defaultFixed xml1:defaultValue )
+    ] ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Attribute default"@en ;
+    skos:definition "The closed set of attribute default kinds: required, implied, fixed, and a supplied default value."@en ;
+    cov:clauseNumber "3.3.2" ;
+    xml1:tokenName "DefaultDecl" .
+
+xml1:defaultRequired a xml1:AttributeDefault ; rdfs:label "REQUIRED"@en .
+xml1:defaultImplied a xml1:AttributeDefault ; rdfs:label "IMPLIED"@en .
+xml1:defaultFixed a xml1:AttributeDefault ; rdfs:label "FIXED"@en .
+xml1:defaultValue a xml1:AttributeDefault ; rdfs:label "default value"@en .
+
+xml1:AttributeValueNormalization a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Attribute-value normalization"@en ;
+    skos:definition "The rule by which a processor normalizes line endings, replaces character and entity references, and handles white space in an attribute value according to whether the declared type is CDATA."@en ;
+    cov:clauseNumber "3.3.3" .
+
+xml1:ConditionalSection a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:MarkupDeclaration ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:occursIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:ExternalSubset
+    ] ;
+    rdfs:label "Conditional section"@en ;
+    skos:definition "A marked section of the external subset that is included or ignored according to its keyword. Conditional sections do not occur in the internal subset."@en ;
+    cov:clauseNumber "3.4" ;
+    xml1:tokenName "conditionalSect" .
+
+xml1:occursIn a owl:ObjectProperty ;
+    rdfs:label "occurs in"@en ;
+    skos:definition "Relates a conditional section to the external subset that contains it."@en ;
+    rdfs:domain xml1:ConditionalSection ;
+    rdfs:range xml1:ExternalSubset ;
+    cov:clauseNumber "3.4" .
+
+xml1:IncludeSection a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:ConditionalSection ;
+    rdfs:label "Include section"@en ;
+    skos:definition "A conditional section whose keyword is INCLUDE and whose declarations are part of the DTD."@en ;
+    cov:clauseNumber "3.4" ;
+    xml1:tokenName "includeSect" .
+
+xml1:IgnoreSection a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:ConditionalSection ;
+    owl:disjointWith xml1:IncludeSection ;
+    rdfs:label "Ignore section"@en ;
+    skos:definition "A conditional section whose keyword is IGNORE and whose interior is not processed as declarations."@en ;
+    cov:clauseNumber "3.4" ;
+    xml1:tokenName "ignoreSect" .
+
+# Constraints whose home is section 3.
+xml1:WFC_ElementTypeMatch a xml1:WellFormednessConstraint ;
+    rdfs:label "Element type match"@en ;
+    skos:definition "The name in an element's end-tag matches the name in its start-tag."@en ;
+    cov:clauseNumber "WFC-GIMatch" ;
+    cov:clauseNumber "3.0" .
+
+xml1:VC_ElementValid a xml1:ValidityConstraint ;
+    rdfs:label "Element valid"@en ;
+    skos:definition "An element is valid when it has a declaration, its content matches that declaration, and mixed content does not contradict the declaration."@en ;
+    cov:clauseNumber "VC-elementvalid" ;
+    cov:clauseNumber "3.0" .
+
+xml1:WFC_UniqueAttSpec a xml1:WellFormednessConstraint ;
+    rdfs:label "Unique attribute specification"@en ;
+    skos:definition "An attribute name does not occur more than once in the same start-tag or empty-element tag."@en ;
+    cov:clauseNumber "WFC-uniqattspec" ;
+    cov:clauseNumber "3.1" .
+
+xml1:VC_AttributeValueType a xml1:ValidityConstraint ;
+    rdfs:label "Attribute value type"@en ;
+    skos:definition "An attribute value matches the declared type of that attribute."@en ;
+    cov:clauseNumber "VC-ValueType" ;
+    cov:clauseNumber "3.1" .
+
+xml1:WFC_NoExternalEntityReferences a xml1:WellFormednessConstraint ;
+    rdfs:label "No external entity references"@en ;
+    skos:definition "An attribute value does not contain a reference to an external entity, directly or indirectly."@en ;
+    cov:clauseNumber "WFC-NoExternalRefs" ;
+    cov:clauseNumber "3.1" .
+
+xml1:WFC_NoLtInAttributeValues a xml1:WellFormednessConstraint ;
+    rdfs:label "No less-than in attribute values"@en ;
+    skos:definition "The replacement text of an entity referred to from an attribute value does not contain a less-than character."@en ;
+    cov:clauseNumber "WFC-CleanAttrVals" ;
+    cov:clauseNumber "3.1" .
+
+xml1:VC_UniqueElementTypeDeclaration a xml1:ValidityConstraint ;
+    rdfs:label "Unique element type declaration"@en ;
+    skos:definition "An element type is not declared more than once."@en ;
+    cov:clauseNumber "VC-EDUnique" ;
+    cov:clauseNumber "3.2.0" .
+
+xml1:VC_ProperGroupPENesting a xml1:ValidityConstraint ;
+    rdfs:label "Proper group and parameter-entity nesting"@en ;
+    skos:definition "A parameter-entity replacement that contains an open or close parenthesis of a content group contains the matching parenthesis."@en ;
+    cov:clauseNumber "VC-vc-PEinGroup" ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:VC_NoDuplicateTypes a xml1:ValidityConstraint ;
+    rdfs:label "No duplicate types"@en ;
+    skos:definition "The same element-type name does not appear more than once in a single mixed-content declaration."@en ;
+    cov:clauseNumber "VC-vc-MixedChildrenUnique" ;
+    cov:clauseNumber "3.2.2" .
+
+xml1:VC_ID a xml1:ValidityConstraint ;
+    rdfs:label "ID"@en ;
+    skos:definition "An ID value matches the Name production and is unique among ID values in the document."@en ;
+    cov:clauseNumber "VC-id" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_OneIDPerElementType a xml1:ValidityConstraint ;
+    rdfs:label "One ID per element type"@en ;
+    skos:definition "An element type has at most one attribute declared as ID."@en ;
+    cov:clauseNumber "VC-one-id-per-el" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_IDAttributeDefault a xml1:ValidityConstraint ;
+    rdfs:label "ID attribute default"@en ;
+    skos:definition "An ID attribute is declared implied or required, not with a default value."@en ;
+    cov:clauseNumber "VC-id-default" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_IDREF a xml1:ValidityConstraint ;
+    rdfs:label "IDREF"@en ;
+    skos:definition "An IDREF or IDREFS value names an ID that exists in the document."@en ;
+    cov:clauseNumber "VC-idref" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_EntityName a xml1:ValidityConstraint ;
+    rdfs:label "Entity name"@en ;
+    skos:definition "An ENTITY or ENTITIES value names an unparsed entity declared in the DTD."@en ;
+    cov:clauseNumber "VC-entname" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_NameToken a xml1:ValidityConstraint ;
+    rdfs:label "Name token"@en ;
+    skos:definition "An NMTOKEN or NMTOKENS value matches the name-token grammar."@en ;
+    cov:clauseNumber "VC-nmtok" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_NotationAttributes a xml1:ValidityConstraint ;
+    rdfs:label "Notation attributes"@en ;
+    skos:definition "A notation attribute value names a notation declared in the DTD."@en ;
+    cov:clauseNumber "VC-notatn" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_OneNotationPerElementType a xml1:ValidityConstraint ;
+    rdfs:label "One notation per element type"@en ;
+    skos:definition "An element type has at most one attribute declared as a notation type."@en ;
+    cov:clauseNumber "VC-OneNotationPer" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_NoNotationOnEmptyElement a xml1:ValidityConstraint ;
+    rdfs:seeAlso xml1:ForCompatibility ;
+    rdfs:label "No notation on empty element"@en ;
+    skos:definition "For compatibility, an attribute of type NOTATION is not declared on an element type whose content is EMPTY."@en ;
+    cov:clauseNumber "VC-NoNotationEmpty" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_NoDuplicateTokens a xml1:ValidityConstraint ;
+    rdfs:label "No duplicate tokens"@en ;
+    skos:definition "A single notation list or enumeration does not repeat a token, and tokens are not repeated across the enumerated types of one element type."@en ;
+    cov:clauseNumber "VC-NoDuplicateTokens" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_Enumeration a xml1:ValidityConstraint ;
+    rdfs:label "Enumeration"@en ;
+    skos:definition "An enumeration value is one of the tokens listed in that attribute's declaration."@en ;
+    cov:clauseNumber "VC-enum" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:VC_RequiredAttribute a xml1:ValidityConstraint ;
+    rdfs:label "Required attribute"@en ;
+    skos:definition "A required attribute is present on every element of the type that declares it."@en ;
+    cov:clauseNumber "VC-RequiredAttr" ;
+    cov:clauseNumber "3.3.2" .
+
+xml1:VC_AttributeDefaultLegal a xml1:ValidityConstraint ;
+    rdfs:label "Attribute default value syntactically correct"@en ;
+    skos:definition "A declared default value satisfies the lexical constraints of the declared attribute type."@en ;
+    cov:clauseNumber "VC-defattrvalid" ;
+    cov:clauseNumber "3.3.2" .
+
+xml1:VC_FixedAttributeDefault a xml1:ValidityConstraint ;
+    rdfs:label "Fixed attribute default"@en ;
+    skos:definition "When an attribute is declared fixed, every instance of it equals the declared default."@en ;
+    cov:clauseNumber "VC-FixedAttr" ;
+    cov:clauseNumber "3.3.2" .
+
+xml1:VC_ProperConditionalPENesting a xml1:ValidityConstraint ;
+    rdfs:label "Proper conditional section and parameter-entity nesting"@en ;
+    skos:definition "If a parameter-entity reference occurs in a conditional section, its replacement contains the section's opening delimiter if and only if it contains the closing delimiter."@en ;
+    cov:clauseNumber "VC-condsec-nesting" ;
+    cov:clauseNumber "3.4" .
+
+# Grammar symbols whose home is section 3.
+xml1:GS_element a xml1:GrammarSymbol ;
+    rdfs:label "element"@en ;
+    skos:definition "An element is an empty-element tag, or a start-tag, content, and an end-tag of the same name."@en ;
+    xml1:tokenName "element" ;
+    cov:clauseNumber "NT-39" ;
+    cov:clauseNumber "3.0" .
+
+xml1:GS_STag a xml1:GrammarSymbol ;
+    rdfs:label "STag"@en ;
+    skos:definition "A start-tag names an element type and carries zero or more attributes."@en ;
+    xml1:tokenName "STag" ;
+    cov:clauseNumber "NT-40" ;
+    cov:clauseNumber "3.1" .
+
+xml1:GS_Attribute a xml1:GrammarSymbol ;
+    rdfs:label "Attribute"@en ;
+    skos:definition "An attribute specification is a name, an equals clause, and a quoted value. A well-formed start-tag does not require a declaration for that name."@en ;
+    xml1:tokenName "Attribute" ;
+    cov:clauseNumber "NT-41" ;
+    cov:clauseNumber "3.1" .
+
+xml1:GS_ETag a xml1:GrammarSymbol ;
+    rdfs:label "ETag"@en ;
+    skos:definition "An end-tag names the element type it closes."@en ;
+    xml1:tokenName "ETag" ;
+    cov:clauseNumber "NT-42" ;
+    cov:clauseNumber "3.1" .
+
+xml1:GS_content a xml1:GrammarSymbol ;
+    rdfs:label "content"@en ;
+    skos:definition "The content of an element is character data mixed with child elements, references, CDATA sections, processing instructions, and comments, as the content grammar allows."@en ;
+    xml1:tokenName "content" ;
+    cov:clauseNumber "NT-43" ;
+    cov:clauseNumber "3.1" .
+
+xml1:GS_EmptyElemTag a xml1:GrammarSymbol ;
+    rdfs:label "EmptyElemTag"@en ;
+    skos:definition "An empty-element tag names an element type, carries its attributes, and does not pair with an end-tag."@en ;
+    xml1:tokenName "EmptyElemTag" ;
+    cov:clauseNumber "NT-44" ;
+    cov:clauseNumber "3.1" .
+
+xml1:GS_elementdecl a xml1:GrammarSymbol ;
+    rdfs:label "elementdecl"@en ;
+    skos:definition "An element declaration binds an element-type name to one content specification."@en ;
+    xml1:tokenName "elementdecl" ;
+    cov:clauseNumber "NT-45" ;
+    cov:clauseNumber "3.2.0" .
+
+xml1:GS_contentspec a xml1:GrammarSymbol ;
+    rdfs:label "contentspec"@en ;
+    skos:definition "A content specification is EMPTY, ANY, an element-content model, or mixed content."@en ;
+    xml1:tokenName "contentspec" ;
+    cov:clauseNumber "NT-46" ;
+    cov:clauseNumber "3.2.0" .
+
+xml1:GS_children a xml1:GrammarSymbol ;
+    rdfs:label "children"@en ;
+    skos:definition "An element-content model is a choice or a sequence, with an optional occurrence indicator."@en ;
+    xml1:tokenName "children" ;
+    cov:clauseNumber "NT-47" ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:GS_cp a xml1:GrammarSymbol ;
+    rdfs:label "cp"@en ;
+    skos:definition "A content particle is an element-type name or a parenthesized group, with an optional occurrence indicator."@en ;
+    xml1:tokenName "cp" ;
+    cov:clauseNumber "NT-48" ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:GS_choice a xml1:GrammarSymbol ;
+    rdfs:label "choice"@en ;
+    skos:definition "A choice group is a parenthesized list of two or more particles separated by vertical bars."@en ;
+    xml1:tokenName "choice" ;
+    cov:clauseNumber "NT-49" ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:GS_seq a xml1:GrammarSymbol ;
+    rdfs:label "seq"@en ;
+    skos:definition "A sequence group is a parenthesized list of particles separated by commas."@en ;
+    xml1:tokenName "seq" ;
+    cov:clauseNumber "NT-50" ;
+    cov:clauseNumber "3.2.1" .
+
+xml1:GS_Mixed a xml1:GrammarSymbol ;
+    rdfs:label "Mixed"@en ;
+    skos:definition "Mixed content allows character data and a set of element types, with no duplicate names."@en ;
+    xml1:tokenName "Mixed" ;
+    cov:clauseNumber "NT-51" ;
+    cov:clauseNumber "3.2.2" .
+
+xml1:GS_AttlistDecl a xml1:GrammarSymbol ;
+    rdfs:label "AttlistDecl"@en ;
+    skos:definition "An attribute-list declaration attaches one or more attribute definitions to an element type."@en ;
+    xml1:tokenName "AttlistDecl" ;
+    cov:clauseNumber "NT-52" ;
+    cov:clauseNumber "3.3.0" .
+
+xml1:GS_AttDef a xml1:GrammarSymbol ;
+    rdfs:label "AttDef"@en ;
+    skos:definition "An attribute definition names an attribute, states its declared kind, and states its default."@en ;
+    xml1:tokenName "AttDef" ;
+    cov:clauseNumber "NT-53" ;
+    cov:clauseNumber "3.3.0" .
+
+xml1:GS_AttType a xml1:GrammarSymbol ;
+    rdfs:label "AttType"@en ;
+    skos:definition "An attribute type is a string type, a tokenized type, or an enumerated type."@en ;
+    xml1:tokenName "AttType" ;
+    cov:clauseNumber "NT-54" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:GS_StringType a xml1:GrammarSymbol ;
+    rdfs:label "StringType"@en ;
+    skos:definition "The string attribute type is CDATA."@en ;
+    xml1:tokenName "StringType" ;
+    cov:clauseNumber "NT-55" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:GS_TokenizedType a xml1:GrammarSymbol ;
+    rdfs:label "TokenizedType"@en ;
+    skos:definition "A tokenized attribute type is ID, IDREF, IDREFS, ENTITY, ENTITIES, NMTOKEN, or NMTOKENS."@en ;
+    xml1:tokenName "TokenizedType" ;
+    cov:clauseNumber "NT-56" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:GS_EnumeratedType a xml1:GrammarSymbol ;
+    rdfs:label "EnumeratedType"@en ;
+    skos:definition "An enumerated attribute type is a notation list or a name-token enumeration."@en ;
+    xml1:tokenName "EnumeratedType" ;
+    cov:clauseNumber "NT-57" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:GS_NotationType a xml1:GrammarSymbol ;
+    rdfs:label "NotationType"@en ;
+    skos:definition "A notation attribute type lists the notation names allowed as values."@en ;
+    xml1:tokenName "NotationType" ;
+    cov:clauseNumber "NT-58" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:GS_Enumeration a xml1:GrammarSymbol ;
+    rdfs:label "Enumeration"@en ;
+    skos:definition "An enumeration lists the name tokens allowed as values of one attribute."@en ;
+    xml1:tokenName "Enumeration" ;
+    cov:clauseNumber "NT-59" ;
+    cov:clauseNumber "3.3.1" .
+
+xml1:GS_DefaultDecl a xml1:GrammarSymbol ;
+    rdfs:label "DefaultDecl"@en ;
+    skos:definition "An attribute default is required, implied, a default value, or a fixed value."@en ;
+    xml1:tokenName "DefaultDecl" ;
+    cov:clauseNumber "NT-60" ;
+    cov:clauseNumber "3.3.2" .
+
+xml1:GS_conditionalSect a xml1:GrammarSymbol ;
+    rdfs:label "conditionalSect"@en ;
+    skos:definition "A conditional section is an include section or an ignore section in the external subset."@en ;
+    xml1:tokenName "conditionalSect" ;
+    cov:clauseNumber "NT-61" ;
+    cov:clauseNumber "3.4" .
+
+xml1:GS_includeSect a xml1:GrammarSymbol ;
+    rdfs:label "includeSect"@en ;
+    skos:definition "An include section contributes its declarations when the controlling keyword is INCLUDE."@en ;
+    xml1:tokenName "includeSect" ;
+    cov:clauseNumber "NT-62" ;
+    cov:clauseNumber "3.4" .
+
+xml1:GS_ignoreSect a xml1:GrammarSymbol ;
+    rdfs:label "ignoreSect"@en ;
+    skos:definition "An ignore section is skipped when the controlling keyword is IGNORE."@en ;
+    xml1:tokenName "ignoreSect" ;
+    cov:clauseNumber "NT-63" ;
+    cov:clauseNumber "3.4" .
+
+xml1:GS_ignoreSectContents a xml1:GrammarSymbol ;
+    rdfs:label "ignoreSectContents"@en ;
+    skos:definition "Ignore-section contents keep nested conditional sections balanced while the section is skipped."@en ;
+    xml1:tokenName "ignoreSectContents" ;
+    cov:clauseNumber "NT-64" ;
+    cov:clauseNumber "3.4" .
+
+xml1:GS_Ignore a xml1:GrammarSymbol ;
+    rdfs:label "Ignore"@en ;
+    skos:definition "Ignored text is the interior of an ignore section, excluding conditional-section delimiters."@en ;
+    xml1:tokenName "Ignore" ;
+    cov:clauseNumber "NT-65" ;
+    cov:clauseNumber "3.4" .

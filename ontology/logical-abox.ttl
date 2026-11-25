@@ -1,0 +1,90 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#logical-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#logical> ,
+                <https://hiltonroscoe.com/ns/gufo/xml#documents-abox> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML logical example"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """The memo element type has a sequence content model. A child element has one parent. An empty element type is a different content specification. The id attribute on the root is not the same individual as its declaration."""@en .
+
+
+xml1:p a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "p element type"@en .
+
+xml1:title a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "title element type"@en .
+
+xml1:br a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "br element type"@en .
+
+xml1:memoEl a xml1:Element .
+
+xml1:pEl a xml1:p , xml1:NonRootElement , xml1:Element ;
+    xml1:hasElementType xml1:p ;
+    xml1:hasParent xml1:memoEl ;
+    rdfs:label "paragraph in the memo"@en .
+
+xml1:memoSeq a xml1:Sequence , xml1:ModelGroup ;
+    xml1:hasOccurrence xml1:occExactlyOne ;
+    rdfs:label "memo content sequence"@en .
+
+xml1:memoTitleToken a xml1:ElementToken ;
+    xml1:partOf xml1:memoSeq ;
+    xml1:position "1"^^xsd:positiveInteger ;
+    xml1:namesElementType xml1:title ;
+    xml1:hasOccurrence xml1:occExactlyOne ;
+    rdfs:label "title particle"@en .
+
+xml1:memoPToken a xml1:ElementToken ;
+    xml1:partOf xml1:memoSeq ;
+    xml1:position "2"^^xsd:positiveInteger ;
+    xml1:namesElementType xml1:p ;
+    xml1:hasOccurrence xml1:occOneOrMore ;
+    rdfs:label "paragraph particle"@en .
+
+xml1:memoContent a xml1:ElementContent ;
+    xml1:hasRootGroup xml1:memoSeq ;
+    rdfs:label "memo element content"@en .
+
+xml1:memoElementDecl a xml1:ElementDeclaration ;
+    xml1:declaresElementType xml1:memo ;
+    xml1:hasContentSpec xml1:memoContent ;
+    rdfs:label "declaration of memo"@en .
+
+xml1:brEmpty a xml1:EmptyContent ;
+    rdfs:label "EMPTY content of br"@en .
+
+xml1:brDecl a xml1:ElementDeclaration ;
+    xml1:declaresElementType xml1:br ;
+    xml1:hasContentSpec xml1:brEmpty ;
+    rdfs:label "declaration of br"@en .
+
+xml1:memoIdDef a xml1:AttributeDefinition ;
+    xml1:hasDeclaredKind xml1:kindID ;
+    xml1:hasDefaultKind xml1:defaultImplied ;
+    xml1:definesAttributeFor xml1:memo ;
+    rdfs:label "declaration of the id attribute"@en .
+
+xml1:memoAttList a xml1:AttributeListDeclaration ;
+    xml1:forElementType xml1:memo ;
+    rdfs:label "attribute list of memo"@en .
+
+xml1:memoExt a xml1:ExternalSubset ;
+    rdfs:label "external subset of the memo DTD"@en .
+
+xml1:memoInclude a xml1:IncludeSection ;
+    xml1:occursIn xml1:memoExt ;
+    rdfs:label "include section in the external subset"@en .
+

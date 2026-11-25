@@ -1,0 +1,54 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#appendices> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#conformance> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML non-normative appendices"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """
+        Phase 6. Appendices C through J. Appendix C is a design claim,
+        not a subclass of an SGML document. Appendices D, E, G, H, and I
+        are recorded in the coverage registry rather than axiomatized.
+        This module does not import the SGML ontology.
+    """@en .
+
+xml1:cites a owl:ObjectProperty ;
+    rdfs:label "cites"@en ;
+    skos:definition "Relates a design claim in this recommendation to a referenced document it names."@en ;
+    rdfs:range xml1:ReferencedDocument ;
+    cov:clauseNumber "C" .
+
+xml1:SgmlDesignClaim a gufo:AbstractIndividual ;
+    rdfs:label "SGML design claim"@en ;
+    skos:definition "The non-normative statement that XML is designed so that every XML document should also be a conforming SGML document. The claim cites ISO 8879 and Clark's comparison. It is not a subclass axiom, and this ontology does not infer an SGML document."@en ;
+    xml1:cites xml1:refISO8879 ;
+    xml1:cites xml1:refClark ;
+    xml1:cites xml1:refWebSGML ;
+    cov:clauseNumber "C" .
+
+xml1:EncodingAutodetection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Encoding autodetection"@en ;
+    skos:definition "The non-normative procedure by which a processor may guess an entity's encoding from the first bytes when no external encoding information is supplied."@en ;
+    cov:clauseNumber "F.0" ;
+    cov:clauseNumber "F.1" .
+
+xml1:ExternalEncodingInformation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "External encoding information"@en ;
+    skos:definition "Encoding information that arrives from outside the entity, and the priority this appendix assigns it relative to the encoding declaration."@en ;
+    cov:clauseNumber "F.2" .
+
+xml1:SuggestedNamePractice a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Suggested name practice"@en ;
+    skos:definition "Non-normative advice on choosing names that will still be legal if the name-character rules are tightened. It does not change production Name."@en ;
+    cov:clauseNumber "J" .

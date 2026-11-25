@@ -1,0 +1,738 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#physical> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#logical> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML physical structure"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """
+        Phase 4. Section 4 of XML 1.0 Fifth Edition: entities, references,
+        the processor treatment table, replacement text, predefined
+        entities, notations, and the document entity. Does not import
+        the SGML ontology. The twenty-five treatment rows are individuals.
+        Recursion of entity references is rejected by a SHACL cycle check.
+    """@en .
+
+xml1:GeneralEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Entity ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasEntityName ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "General entity"@en ;
+    skos:definition "An entity that is referred to by a general-entity reference. It has a name."@en ;
+    cov:clauseNumber "4.2.0" ;
+    xml1:tokenName "GEDecl" .
+
+xml1:ParameterEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:ParsedEntity ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasEntityName ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    owl:disjointWith xml1:GeneralEntity ;
+    rdfs:label "Parameter entity"@en ;
+    skos:definition "An entity that is referred to by a parameter-entity reference and is used inside the DTD. It is parsed and it has a name."@en ;
+    cov:clauseNumber "4.2.0" ;
+    xml1:tokenName "PEDecl" .
+
+xml1:InternalEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Entity ;
+    rdfs:label "Internal entity"@en ;
+    skos:definition "An entity whose replacement text is given in its declaration."@en ;
+    cov:clauseNumber "4.2.1" .
+
+xml1:ExternalEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Entity ;
+    owl:disjointWith xml1:InternalEntity ;
+    rdfs:label "External entity"@en ;
+    skos:definition "An entity whose content is identified by an external identifier."@en ;
+    cov:clauseNumber "4.2.2" ;
+    xml1:tokenName "ExternalID" .
+
+xml1:ParsedEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Entity ;
+    rdfs:label "Parsed entity"@en ;
+    skos:definition "An entity whose contents are parsed as XML text. A reference to it is not a reference to an unparsed entity."@en ;
+    cov:clauseNumber "4.3.0" .
+
+xml1:UnparsedEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:ExternalEntity , xml1:GeneralEntity ;
+    owl:disjointWith xml1:ParsedEntity ;
+    rdfs:label "Unparsed entity"@en ;
+    skos:definition "A general entity whose declaration names a notation. Its content is not parsed as XML. A general-entity reference must not name it."@en ;
+    cov:clauseNumber "4.2.2" ;
+    xml1:tokenName "NDataDecl" .
+
+xml1:DocumentEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:ParsedEntity ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasEntityName ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "Document entity"@en ;
+    skos:definition "The entity that is the starting point of the processor. It has no name and it is not classified as internal or external."@en ;
+    cov:clauseNumber "4.8" .
+
+xml1:hasEntityName a owl:DatatypeProperty ;
+    rdfs:label "has entity name"@en ;
+    skos:definition "The name of an entity other than the document entity."@en ;
+    rdfs:domain xml1:Entity ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "4.2.0" .
+
+xml1:hasDocumentEntity a owl:ObjectProperty ;
+    rdfs:label "has document entity"@en ;
+    skos:definition "Relates a document to its single document entity."@en ;
+    rdfs:domain xml1:Document ;
+    rdfs:range xml1:DocumentEntity ;
+    cov:clauseNumber "4.8" .
+
+xml1:Document rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasDocumentEntity ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:DocumentEntity
+    ] .
+
+xml1:PredefinedEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:InternalEntity , xml1:GeneralEntity , xml1:ParsedEntity ;
+    rdfs:label "Predefined entity"@en ;
+    skos:definition "One of the five general entities amp, lt, gt, apos, and quot. They may be declared. amp and lt, if declared, are internal entities whose replacement text is a character reference written so that it survives a further expansion. Valid documents should declare all five."@en ;
+    cov:clauseNumber "4.6" ;
+    rdfs:seeAlso xml1:ForInteroperability .
+
+xml1:amp a xml1:PredefinedEntity ;
+    xml1:hasEntityName "amp" ;
+    rdfs:label "amp"@en ;
+    skos:definition "The predefined entity for the ampersand. A declaration of it uses a character reference as its replacement text."@en ;
+    cov:clauseNumber "4.6" .
+xml1:lt a xml1:PredefinedEntity ;
+    xml1:hasEntityName "lt" ;
+    rdfs:label "lt"@en ;
+    skos:definition "The predefined entity for the less-than character. A declaration of it uses a character reference as its replacement text."@en ;
+    cov:clauseNumber "4.6" .
+xml1:gt a xml1:PredefinedEntity ;
+    xml1:hasEntityName "gt" ;
+    rdfs:label "gt"@en ;
+    skos:definition "The predefined entity for the greater-than character."@en ;
+    cov:clauseNumber "4.6" .
+xml1:apos a xml1:PredefinedEntity ;
+    xml1:hasEntityName "apos" ;
+    rdfs:label "apos"@en ;
+    skos:definition "The predefined entity for the apostrophe."@en ;
+    cov:clauseNumber "4.6" .
+xml1:quot a xml1:PredefinedEntity ;
+    xml1:hasEntityName "quot" ;
+    rdfs:label "quot"@en ;
+    skos:definition "The predefined entity for the quotation mark."@en ;
+    cov:clauseNumber "4.6" .
+
+xml1:EntityReference a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    rdfs:label "Entity reference"@en ;
+    skos:definition "A reference to a general entity by name."@en ;
+    cov:clauseNumber "4.1" ;
+    xml1:tokenName "EntityRef" .
+
+xml1:ParameterEntityReference a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    owl:disjointWith xml1:EntityReference ;
+    rdfs:label "Parameter-entity reference"@en ;
+    skos:definition "A reference to a parameter entity by name. It is recognized in the DTD, not in element content."@en ;
+    cov:clauseNumber "4.1" ;
+    xml1:tokenName "PEReference" .
+
+xml1:CharacterReference a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    owl:disjointWith xml1:EntityReference , xml1:ParameterEntityReference ;
+    rdfs:label "Character reference"@en ;
+    skos:definition "A reference to one character by numeric code point."@en ;
+    cov:clauseNumber "4.1" ;
+    xml1:tokenName "CharRef" .
+
+xml1:referencesEntity a owl:ObjectProperty ;
+    rdfs:label "references entity"@en ;
+    skos:definition "Relates a parsed entity to an entity that its replacement text refers to. The reference graph has no cycle."@en ;
+    rdfs:domain xml1:Entity ;
+    rdfs:range xml1:Entity ;
+    cov:clauseNumber "4.1" .
+
+xml1:EntityDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:MarkupDeclaration ;
+    rdfs:label "Entity declaration"@en ;
+    skos:definition "A markup declaration that declares a general entity or a parameter entity."@en ;
+    cov:clauseNumber "4.2.0" ;
+    xml1:tokenName "EntityDecl" .
+
+xml1:TextDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    rdfs:label "Text declaration"@en ;
+    skos:definition "The optional declaration at the start of an external parsed entity. It is not an XML declaration: the version is optional and the encoding is required."@en ;
+    cov:clauseNumber "4.3.1" ;
+    xml1:tokenName "TextDecl" .
+
+xml1:WellFormedParsedEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:ParsedEntity ;
+    rdfs:label "Well-formed parsed entity"@en ;
+    skos:definition "A parsed entity that matches the production for a document entity or for an external parsed entity, and that meets the well-formedness constraints that apply to it."@en ;
+    cov:clauseNumber "4.3.2" ;
+    xml1:tokenName "extParsedEnt" .
+
+xml1:EncodingDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    rdfs:label "Encoding declaration"@en ;
+    skos:definition "The part of an XML declaration or a text declaration that names the encoding of that entity."@en ;
+    cov:clauseNumber "4.3.3" ;
+    xml1:tokenName "EncodingDecl" .
+
+xml1:EntityTreatment a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            xml1:TreatmentNotRecognized xml1:TreatmentIncluded xml1:TreatmentIncludedIfValidating
+            xml1:TreatmentForbidden xml1:TreatmentIncludedInLiteral xml1:TreatmentNotify
+            xml1:TreatmentBypassed xml1:TreatmentIncludedAsPE xml1:TreatmentError
+        )
+    ] ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Entity treatment"@en ;
+    skos:definition "One of the nine ways a processor handles a reference, as defined for the treatment table."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:ReferenceContext a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            xml1:ContextContent xml1:ContextAttributeValue xml1:ContextOccursAsAttributeValue
+            xml1:ContextEntityValue xml1:ContextDTD
+        )
+    ] ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Reference context"@en ;
+    skos:definition "A row of the entity-treatment table: content, attribute value, occurs as attribute value, entity value, or DTD."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:ReferenceKind a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            xml1:RefParameter xml1:RefInternalGeneral xml1:RefExternalParsedGeneral
+            xml1:RefUnparsed xml1:RefCharacter
+        )
+    ] ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Reference kind"@en ;
+    skos:definition "A column of the entity-treatment table: parameter, internal general, external parsed general, unparsed, or character."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:TreatmentRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:inContext ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:ReferenceContext
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:forReferenceKind ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:ReferenceKind
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:appliesTreatment ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:EntityTreatment
+    ] ;
+    rdfs:label "Treatment rule"@en ;
+    skos:definition "One cell of the normative table that says how a processor treats one kind of reference in one context."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:inContext a owl:ObjectProperty ;
+    rdfs:domain xml1:TreatmentRule ;
+    rdfs:range xml1:ReferenceContext ;
+    cov:clauseNumber "4.4.0" .
+xml1:forReferenceKind a owl:ObjectProperty ;
+    rdfs:domain xml1:TreatmentRule ;
+    rdfs:range xml1:ReferenceKind ;
+    cov:clauseNumber "4.4.0" .
+xml1:appliesTreatment a owl:ObjectProperty ;
+    rdfs:domain xml1:TreatmentRule ;
+    rdfs:range xml1:EntityTreatment ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:EntityReplacementText a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Entity replacement text"@en ;
+    skos:definition "The text substituted for an included reference, after the character and entity references that the construction rules say are expanded have been expanded."@en ;
+    cov:clauseNumber "4.5" .
+
+xml1:hasNotation a owl:ObjectProperty ;
+    rdfs:label "has notation"@en ;
+    skos:definition "Relates an unparsed entity to the notation that interprets it."@en ;
+    rdfs:domain xml1:UnparsedEntity ;
+    rdfs:range xml1:Notation ;
+    cov:clauseNumber "4.2.2" .
+
+xml1:NotationDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:MarkupDeclaration ;
+    rdfs:label "Notation declaration"@en ;
+    skos:definition "A markup declaration that names a notation and gives an external identifier for it."@en ;
+    cov:clauseNumber "4.7" ;
+    xml1:tokenName "NotationDecl" .
+
+xml1:declaresNotation a owl:ObjectProperty ;
+    rdfs:label "declares notation"@en ;
+    rdfs:domain xml1:NotationDeclaration ;
+    rdfs:range xml1:Notation ;
+    cov:clauseNumber "4.7" .
+
+xml1:TreatmentNotRecognized a xml1:EntityTreatment ;
+    rdfs:label "NotRecognized"@en ;
+    skos:definition "The processor does not recognize the reference as a reference and leaves the characters in place."@en ;
+    cov:clauseNumber "4.4.1" .
+
+xml1:TreatmentIncluded a xml1:EntityTreatment ;
+    rdfs:label "Included"@en ;
+    skos:definition "The processor includes the replacement text of the reference in the current context."@en ;
+    cov:clauseNumber "4.4.2" .
+
+xml1:TreatmentIncludedIfValidating a xml1:EntityTreatment ;
+    rdfs:label "IncludedIfValidating"@en ;
+    skos:definition "A validating processor includes the reference. A non-validating processor includes it when it has read the declaration."@en ;
+    cov:clauseNumber "4.4.3" .
+
+xml1:TreatmentForbidden a xml1:EntityTreatment ;
+    rdfs:label "Forbidden"@en ;
+    skos:definition "The reference is forbidden in this context. A processor reports a fatal error."@en ;
+    cov:clauseNumber "4.4.4" .
+
+xml1:TreatmentIncludedInLiteral a xml1:EntityTreatment ;
+    rdfs:label "IncludedInLiteral"@en ;
+    skos:definition "The reference is included as it is expanded inside a literal, with the quote and reference rules of that case."@en ;
+    cov:clauseNumber "4.4.5" .
+
+xml1:TreatmentNotify a xml1:EntityTreatment ;
+    rdfs:label "Notify"@en ;
+    skos:definition "The processor does not include the unparsed entity. It tells the application the entity name and its notation."@en ;
+    cov:clauseNumber "4.4.6" .
+
+xml1:TreatmentBypassed a xml1:EntityTreatment ;
+    rdfs:label "Bypassed"@en ;
+    skos:definition "The reference is left unrecognized while the literal that contains it is stored as a declaration value."@en ;
+    cov:clauseNumber "4.4.7" .
+
+xml1:TreatmentIncludedAsPE a xml1:EntityTreatment ;
+    rdfs:label "IncludedAsPE"@en ;
+    skos:definition "A parameter-entity reference in the DTD is expanded, with a leading and trailing space added to its replacement text."@en ;
+    cov:clauseNumber "4.4.8" .
+
+xml1:TreatmentError a xml1:EntityTreatment ;
+    rdfs:label "Error"@en ;
+    skos:definition "The reference is an error. A validating processor reports it, and a non-validating processor may report it."@en ;
+    cov:clauseNumber "4.4.9" .
+
+xml1:ContextContent a xml1:ReferenceContext ;
+    rdfs:label "Content"@en ;
+    skos:definition "Reference in element content."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:ContextAttributeValue a xml1:ReferenceContext ;
+    rdfs:label "AttributeValue"@en ;
+    skos:definition "Reference inside an attribute value, in a start-tag or in a default value that is being expanded."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:ContextOccursAsAttributeValue a xml1:ReferenceContext ;
+    rdfs:label "OccursAsAttributeValue"@en ;
+    skos:definition "The reference's entity occurs as an attribute value rather than being expanded as a reference in content."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:ContextEntityValue a xml1:ReferenceContext ;
+    rdfs:label "EntityValue"@en ;
+    skos:definition "Reference inside the literal of an entity declaration."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:ContextDTD a xml1:ReferenceContext ;
+    rdfs:label "DTD"@en ;
+    skos:definition "Reference in the internal or external subset, outside an entity-value literal."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:RefParameter a xml1:ReferenceKind ;
+    rdfs:label "Parameter"@en ;
+    skos:definition "A parameter-entity reference."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:RefInternalGeneral a xml1:ReferenceKind ;
+    rdfs:label "InternalGeneral"@en ;
+    skos:definition "A reference to an internal general entity."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:RefExternalParsedGeneral a xml1:ReferenceKind ;
+    rdfs:label "ExternalParsedGeneral"@en ;
+    skos:definition "A reference to an external parsed general entity."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:RefUnparsed a xml1:ReferenceKind ;
+    rdfs:label "Unparsed"@en ;
+    skos:definition "A reference to an unparsed entity."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:RefCharacter a xml1:ReferenceKind ;
+    rdfs:label "Character"@en ;
+    skos:definition "A character reference."@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_Content_Parameter a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextContent ;
+    xml1:forReferenceKind xml1:RefParameter ;
+    xml1:appliesTreatment xml1:TreatmentNotRecognized ;
+    rdfs:label "Content / Parameter"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_Content_InternalGeneral a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextContent ;
+    xml1:forReferenceKind xml1:RefInternalGeneral ;
+    xml1:appliesTreatment xml1:TreatmentIncluded ;
+    rdfs:label "Content / InternalGeneral"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_Content_ExternalParsedGeneral a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextContent ;
+    xml1:forReferenceKind xml1:RefExternalParsedGeneral ;
+    xml1:appliesTreatment xml1:TreatmentIncludedIfValidating ;
+    rdfs:label "Content / ExternalParsedGeneral"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_Content_Unparsed a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextContent ;
+    xml1:forReferenceKind xml1:RefUnparsed ;
+    xml1:appliesTreatment xml1:TreatmentForbidden ;
+    rdfs:label "Content / Unparsed"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_Content_Character a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextContent ;
+    xml1:forReferenceKind xml1:RefCharacter ;
+    xml1:appliesTreatment xml1:TreatmentIncluded ;
+    rdfs:label "Content / Character"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_AttributeValue_Parameter a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextAttributeValue ;
+    xml1:forReferenceKind xml1:RefParameter ;
+    xml1:appliesTreatment xml1:TreatmentNotRecognized ;
+    rdfs:label "AttributeValue / Parameter"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_AttributeValue_InternalGeneral a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextAttributeValue ;
+    xml1:forReferenceKind xml1:RefInternalGeneral ;
+    xml1:appliesTreatment xml1:TreatmentIncludedInLiteral ;
+    rdfs:label "AttributeValue / InternalGeneral"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_AttributeValue_ExternalParsedGeneral a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextAttributeValue ;
+    xml1:forReferenceKind xml1:RefExternalParsedGeneral ;
+    xml1:appliesTreatment xml1:TreatmentForbidden ;
+    rdfs:label "AttributeValue / ExternalParsedGeneral"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_AttributeValue_Unparsed a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextAttributeValue ;
+    xml1:forReferenceKind xml1:RefUnparsed ;
+    xml1:appliesTreatment xml1:TreatmentForbidden ;
+    rdfs:label "AttributeValue / Unparsed"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_AttributeValue_Character a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextAttributeValue ;
+    xml1:forReferenceKind xml1:RefCharacter ;
+    xml1:appliesTreatment xml1:TreatmentIncluded ;
+    rdfs:label "AttributeValue / Character"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_OccursAsAttributeValue_Parameter a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextOccursAsAttributeValue ;
+    xml1:forReferenceKind xml1:RefParameter ;
+    xml1:appliesTreatment xml1:TreatmentNotRecognized ;
+    rdfs:label "OccursAsAttributeValue / Parameter"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_OccursAsAttributeValue_InternalGeneral a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextOccursAsAttributeValue ;
+    xml1:forReferenceKind xml1:RefInternalGeneral ;
+    xml1:appliesTreatment xml1:TreatmentForbidden ;
+    rdfs:label "OccursAsAttributeValue / InternalGeneral"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_OccursAsAttributeValue_ExternalParsedGeneral a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextOccursAsAttributeValue ;
+    xml1:forReferenceKind xml1:RefExternalParsedGeneral ;
+    xml1:appliesTreatment xml1:TreatmentForbidden ;
+    rdfs:label "OccursAsAttributeValue / ExternalParsedGeneral"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_OccursAsAttributeValue_Unparsed a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextOccursAsAttributeValue ;
+    xml1:forReferenceKind xml1:RefUnparsed ;
+    xml1:appliesTreatment xml1:TreatmentNotify ;
+    rdfs:label "OccursAsAttributeValue / Unparsed"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_OccursAsAttributeValue_Character a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextOccursAsAttributeValue ;
+    xml1:forReferenceKind xml1:RefCharacter ;
+    xml1:appliesTreatment xml1:TreatmentNotRecognized ;
+    rdfs:label "OccursAsAttributeValue / Character"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_EntityValue_Parameter a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextEntityValue ;
+    xml1:forReferenceKind xml1:RefParameter ;
+    xml1:appliesTreatment xml1:TreatmentIncludedInLiteral ;
+    rdfs:label "EntityValue / Parameter"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_EntityValue_InternalGeneral a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextEntityValue ;
+    xml1:forReferenceKind xml1:RefInternalGeneral ;
+    xml1:appliesTreatment xml1:TreatmentBypassed ;
+    rdfs:label "EntityValue / InternalGeneral"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_EntityValue_ExternalParsedGeneral a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextEntityValue ;
+    xml1:forReferenceKind xml1:RefExternalParsedGeneral ;
+    xml1:appliesTreatment xml1:TreatmentBypassed ;
+    rdfs:label "EntityValue / ExternalParsedGeneral"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_EntityValue_Unparsed a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextEntityValue ;
+    xml1:forReferenceKind xml1:RefUnparsed ;
+    xml1:appliesTreatment xml1:TreatmentError ;
+    rdfs:label "EntityValue / Unparsed"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_EntityValue_Character a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextEntityValue ;
+    xml1:forReferenceKind xml1:RefCharacter ;
+    xml1:appliesTreatment xml1:TreatmentIncluded ;
+    rdfs:label "EntityValue / Character"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_DTD_Parameter a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextDTD ;
+    xml1:forReferenceKind xml1:RefParameter ;
+    xml1:appliesTreatment xml1:TreatmentIncludedAsPE ;
+    rdfs:label "DTD / Parameter"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_DTD_InternalGeneral a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextDTD ;
+    xml1:forReferenceKind xml1:RefInternalGeneral ;
+    xml1:appliesTreatment xml1:TreatmentForbidden ;
+    rdfs:label "DTD / InternalGeneral"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_DTD_ExternalParsedGeneral a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextDTD ;
+    xml1:forReferenceKind xml1:RefExternalParsedGeneral ;
+    xml1:appliesTreatment xml1:TreatmentForbidden ;
+    rdfs:label "DTD / ExternalParsedGeneral"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_DTD_Unparsed a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextDTD ;
+    xml1:forReferenceKind xml1:RefUnparsed ;
+    xml1:appliesTreatment xml1:TreatmentForbidden ;
+    rdfs:label "DTD / Unparsed"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:Rule_DTD_Character a xml1:TreatmentRule ;
+    xml1:inContext xml1:ContextDTD ;
+    xml1:forReferenceKind xml1:RefCharacter ;
+    xml1:appliesTreatment xml1:TreatmentForbidden ;
+    rdfs:label "DTD / Character"@en ;
+    cov:clauseNumber "4.4.0" .
+
+xml1:WFC_LegalCharacter a xml1:WellFormednessConstraint ;
+    rdfs:label "Legal character"@en ;
+    skos:definition "A character reference cites a character that matches the Char production."@en ;
+    cov:clauseNumber "WFC-wf-Legalchar" ;
+    cov:clauseNumber "4.1" .
+
+xml1:WFC_EntityDeclared a xml1:WellFormednessConstraint ;
+    rdfs:label "Entity declared"@en ;
+    skos:definition "An entity referred to in a context where well-formedness requires a declaration is declared, with the parameter-entity and standalone exceptions the constraint states."@en ;
+    cov:clauseNumber "WFC-wf-entdeclared" ;
+    cov:clauseNumber "4.1" .
+
+xml1:VC_EntityDeclared a xml1:ValidityConstraint ;
+    rdfs:label "Entity declared"@en ;
+    skos:definition "In a document with an external subset or an external parameter entity, an entity referred to from the document is declared."@en ;
+    cov:clauseNumber "VC-vc-entdeclared" ;
+    cov:clauseNumber "4.1" .
+
+xml1:WFC_ParsedEntity a xml1:WellFormednessConstraint ;
+    rdfs:label "Parsed entity"@en ;
+    skos:definition "An entity reference does not name an unparsed entity."@en ;
+    cov:clauseNumber "WFC-textent" ;
+    cov:clauseNumber "4.1" .
+
+xml1:WFC_NoRecursion a xml1:WellFormednessConstraint ;
+    rdfs:label "No recursion"@en ;
+    skos:definition "A parsed entity does not contain a reference to itself, directly or indirectly."@en ;
+    cov:clauseNumber "WFC-norecursion" ;
+    cov:clauseNumber "4.1" .
+
+xml1:WFC_InDTD a xml1:WellFormednessConstraint ;
+    rdfs:label "In DTD"@en ;
+    skos:definition "A parameter-entity reference in the internal subset occurs only where a markup declaration can occur, not inside a markup declaration."@en ;
+    cov:clauseNumber "WFC-indtd" ;
+    cov:clauseNumber "4.1" .
+
+xml1:VC_NotationDeclared a xml1:ValidityConstraint ;
+    rdfs:label "Notation declared"@en ;
+    skos:definition "The notation named on an unparsed entity is declared."@en ;
+    cov:clauseNumber "VC-not-declared" ;
+    cov:clauseNumber "4.2.2" .
+
+xml1:VC_UniqueNotationName a xml1:ValidityConstraint ;
+    rdfs:label "Unique notation name"@en ;
+    skos:definition "A notation name is not declared more than once."@en ;
+    cov:clauseNumber "VC-UniqueNotationName" ;
+    cov:clauseNumber "4.7" .
+
+xml1:GS_CharRef a xml1:GrammarSymbol ;
+    rdfs:label "CharRef"@en ;
+    skos:definition "A character reference cites one character by a decimal or hexadecimal code point."@en ;
+    xml1:tokenName "CharRef" ;
+    cov:clauseNumber "NT-66" ;
+    cov:clauseNumber "4.1" .
+
+xml1:GS_Reference a xml1:GrammarSymbol ;
+    rdfs:label "Reference"@en ;
+    skos:definition "A reference is a general-entity reference or a character reference."@en ;
+    xml1:tokenName "Reference" ;
+    cov:clauseNumber "NT-67" ;
+    cov:clauseNumber "4.1" .
+
+xml1:GS_EntityRef a xml1:GrammarSymbol ;
+    rdfs:label "EntityRef"@en ;
+    skos:definition "A general-entity reference is an ampersand, a name, and a semicolon."@en ;
+    xml1:tokenName "EntityRef" ;
+    cov:clauseNumber "NT-68" ;
+    cov:clauseNumber "4.1" .
+
+xml1:GS_PEReference a xml1:GrammarSymbol ;
+    rdfs:label "PEReference"@en ;
+    skos:definition "A parameter-entity reference is a percent sign, a name, and a semicolon."@en ;
+    xml1:tokenName "PEReference" ;
+    cov:clauseNumber "NT-69" ;
+    cov:clauseNumber "4.1" .
+
+xml1:GS_EntityDecl a xml1:GrammarSymbol ;
+    rdfs:label "EntityDecl"@en ;
+    skos:definition "An entity declaration declares either a general entity or a parameter entity."@en ;
+    xml1:tokenName "EntityDecl" ;
+    cov:clauseNumber "NT-70" ;
+    cov:clauseNumber "4.2.0" .
+
+xml1:GS_GEDecl a xml1:GrammarSymbol ;
+    rdfs:label "GEDecl"@en ;
+    skos:definition "A general-entity declaration names a general entity and gives its definition."@en ;
+    xml1:tokenName "GEDecl" ;
+    cov:clauseNumber "NT-71" ;
+    cov:clauseNumber "4.2.0" .
+
+xml1:GS_PEDecl a xml1:GrammarSymbol ;
+    rdfs:label "PEDecl"@en ;
+    skos:definition "A parameter-entity declaration names a parameter entity and gives its definition."@en ;
+    xml1:tokenName "PEDecl" ;
+    cov:clauseNumber "NT-72" ;
+    cov:clauseNumber "4.2.0" .
+
+xml1:GS_EntityDef a xml1:GrammarSymbol ;
+    rdfs:label "EntityDef"@en ;
+    skos:definition "A general-entity definition is a literal value, or an external identifier with an optional notation."@en ;
+    xml1:tokenName "EntityDef" ;
+    cov:clauseNumber "NT-73" ;
+    cov:clauseNumber "4.2.0" .
+
+xml1:GS_PEDef a xml1:GrammarSymbol ;
+    rdfs:label "PEDef"@en ;
+    skos:definition "A parameter-entity definition is a literal value or an external identifier."@en ;
+    xml1:tokenName "PEDef" ;
+    cov:clauseNumber "NT-74" ;
+    cov:clauseNumber "4.2.0" .
+
+xml1:GS_ExternalID a xml1:GrammarSymbol ;
+    rdfs:label "ExternalID"@en ;
+    skos:definition "An external identifier is a system identifier, or a public identifier paired with a system identifier."@en ;
+    xml1:tokenName "ExternalID" ;
+    cov:clauseNumber "NT-75" ;
+    cov:clauseNumber "4.2.2" .
+
+xml1:GS_NDataDecl a xml1:GrammarSymbol ;
+    rdfs:label "NDataDecl"@en ;
+    skos:definition "An unparsed-entity notation names the notation of that entity."@en ;
+    xml1:tokenName "NDataDecl" ;
+    cov:clauseNumber "NT-76" ;
+    cov:clauseNumber "4.2.2" .
+
+xml1:GS_TextDecl a xml1:GrammarSymbol ;
+    rdfs:label "TextDecl"@en ;
+    skos:definition "A text declaration may open an external parsed entity. When present, it states an encoding, and it may state version 1.0."@en ;
+    xml1:tokenName "TextDecl" ;
+    cov:clauseNumber "NT-77" ;
+    cov:clauseNumber "4.3.1" .
+
+xml1:GS_extParsedEnt a xml1:GrammarSymbol ;
+    rdfs:label "extParsedEnt"@en ;
+    skos:definition "A well-formed external parsed entity is an optional text declaration followed by content."@en ;
+    xml1:tokenName "extParsedEnt" ;
+    cov:clauseNumber "NT-78" ;
+    cov:clauseNumber "4.3.2" .
+
+xml1:GS_EncodingDecl a xml1:GrammarSymbol ;
+    rdfs:label "EncodingDecl"@en ;
+    skos:definition "An encoding declaration names the character encoding of the entity that contains it."@en ;
+    xml1:tokenName "EncodingDecl" ;
+    cov:clauseNumber "NT-80" ;
+    cov:clauseNumber "4.3.3" .
+
+xml1:GS_EncName a xml1:GrammarSymbol ;
+    rdfs:label "EncName"@en ;
+    skos:definition "An encoding name begins with a Latin letter and continues with characters the encoding-name grammar allows."@en ;
+    xml1:tokenName "EncName" ;
+    cov:clauseNumber "NT-81" ;
+    cov:clauseNumber "4.3.3" .
+
+xml1:GS_NotationDecl a xml1:GrammarSymbol ;
+    rdfs:label "NotationDecl"@en ;
+    skos:definition "A notation declaration names a notation and identifies it with an external identifier."@en ;
+    xml1:tokenName "NotationDecl" ;
+    cov:clauseNumber "NT-82" ;
+    cov:clauseNumber "4.7" .
+
+xml1:GS_PublicID a xml1:GrammarSymbol ;
+    rdfs:label "PublicID"@en ;
+    skos:definition "A public identifier in a notation declaration is a public-identifier literal."@en ;
+    xml1:tokenName "PublicID" ;
+    cov:clauseNumber "NT-83" ;
+    cov:clauseNumber "4.7" .

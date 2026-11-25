@@ -1,0 +1,190 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Human- and machine-readable competency-question catalog for Phase 1. The
+# executable form of these questions (CqSpec records) lives in
+# FoundationalGateTest; this file is the authoritative catalog (question,
+# SPARQL, expected answer) for review and the LLM ground-truth use case. It is
+# a documentation artifact, not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xml#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-XML Phase 1 Competency Questions"@en ;
+    dct:created "2026-11-18"^^xsd:date .
+
+# CQ-catalog support constructs (plain OWL; not gUFO-mapped — see policy).
+xml1:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xml1:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xml1:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xml1:CQ-document-is-object a xml1:CompetencyQuestion ;
+    rdfs:label "document-is-object"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xml1:Document rdfs:subClassOf* gufo:Object }
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-attribute-is-mode a xml1:CompetencyQuestion ;
+    rdfs:label "attribute-is-mode"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xml1:Attribute rdfs:subClassOf* gufo:IntrinsicMode }
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-element-type-categorizes a xml1:CompetencyQuestion ;
+    rdfs:label "element-type-categorizes"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+ASK WHERE { xml1:ElementType gufo:categorizes xml1:Element }
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-memo-both-facets a xml1:CompetencyQuestion ;
+    rdfs:label "memo-both-facets"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xml1:memo a xml1:ElementType .
+    xml1:memo rdfs:subClassOf xml1:Element .
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-dtd-declares-element-type a xml1:CompetencyQuestion ;
+    rdfs:label "dtd-declares-element-type"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+SELECT ?et WHERE {
+    xml1:memoDtd xml1:declares ?et .
+    ?et a xml1:ElementType .
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-memo-document a xml1:CompetencyQuestion ;
+    rdfs:label "memo-document"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+SELECT ?doc WHERE {
+    ?doc a xml1:memoDocType .
+    ?doc a xml1:Document .
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-parse-brings-conformance a xml1:CompetencyQuestion ;
+    rdfs:label "parse-brings-conformance"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+ASK WHERE {
+    ?p a xml1:Parse .
+    ?c a xml1:Conformance .
+    ?p gufo:broughtAbout ?c .
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-two-powertypes a xml1:CompetencyQuestion ;
+    rdfs:label "two-powertypes"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+SELECT ?c WHERE {
+    ?c gufo:categorizes ?base .
+    FILTER(STRSTARTS(STR(?c), "https://hiltonroscoe.com/ns/gufo/xml#"))
+}
+""" ;
+    xml1:expectedAnswer "2" .
+
+xml1:CQ-application-is-not-processor a xml1:CompetencyQuestion ;
+    rdfs:label "application-is-not-processor"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xml1:Application rdfs:subClassOf xml1:XMLProcessor }
+""" ;
+    xml1:expectedAnswer "0" .
+
+xml1:CQ-element-is-not-event a xml1:CompetencyQuestion ;
+    rdfs:label "element-is-not-event"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xml1:Element rdfs:subClassOf* gufo:Event }
+""" ;
+    xml1:expectedAnswer "0" .
+
+xml1:CQ-validity-constraint-is-markup-constraint a xml1:CompetencyQuestion ;
+    rdfs:label "validity-constraint-is-markup-constraint"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xml1:ValidityConstraint rdfs:subClassOf markup:Constraint .
+    xml1:WellFormednessConstraint rdfs:subClassOf markup:Constraint .
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-error-is-a-violation a xml1:CompetencyQuestion ;
+    rdfs:label "error-is-a-violation"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xml1:Error rdfs:subClassOf markup:Violation .
+    xml1:Error a gufo:SituationType .
+    xml1:FatalError rdfs:subClassOf xml1:Error .
+    xml1:FatalError a gufo:SituationType .
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-attribute-value-inheres-in-attribute a xml1:CompetencyQuestion ;
+    rdfs:label "attribute-value-inheres-in-attribute"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xml1:AttributeValue a gufo:Kind .
+    xml1:AttributeValue rdfs:subClassOf gufo:Quality .
+    xml1:memoIdValue xml1:isValueOf xml1:memoId .
+    xml1:memoId xml1:isAttributeOf xml1:memoEl .
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-has-parent-is-component a xml1:CompetencyQuestion ;
+    rdfs:label "has-parent-is-component"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xml1:hasParent rdfs:subPropertyOf gufo:isComponentOf }
+""" ;
+    xml1:expectedAnswer "1" .

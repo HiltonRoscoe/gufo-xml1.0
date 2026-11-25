@@ -1,0 +1,44 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#conformance-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#conformance> ,
+                <https://hiltonroscoe.com/ns/gufo/xml#physical-abox> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML conformance example"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """A validating processor reads the memo. The errata stay individuals that are not the recommendation."""@en .
+
+
+xml1:memoProcessor a xml1:ValidatingProcessor ;
+    rdfs:label "validating processor of the memo"@en .
+
+xml1:noDtdDocType a owl:Class , xml1:DocumentType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Document ;
+    rdfs:label "document type with no DTD"@en .
+
+xml1:noDtdElType a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "element type of a document with no DTD"@en .
+
+xml1:noDtdDoc a xml1:noDtdDocType ;
+    xml1:hasDocumentType xml1:noDtdDocType ;
+    xml1:hasDocumentElement xml1:noDtdRoot ;
+    xml1:hasDocumentEntity xml1:noDtdEntity ;
+    rdfs:label "document with no DTD"@en ;
+    rdfs:comment "An XML document. No DTD declares its document type, and it is not a valid document."@en .
+
+xml1:noDtdRoot a xml1:noDtdElType , xml1:RootElement ;
+    xml1:hasElementType xml1:noDtdElType ;
+    rdfs:label "root element of a document with no DTD"@en .
+
+xml1:noDtdEntity a xml1:DocumentEntity ;
+    rdfs:label "document entity of a document with no DTD"@en .
+

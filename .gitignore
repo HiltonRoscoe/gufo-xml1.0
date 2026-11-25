@@ -1,0 +1,14 @@
+target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+extracted/
+*.log
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+Thumbs.db
+.DS_Store

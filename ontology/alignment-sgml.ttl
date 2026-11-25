@@ -1,0 +1,42 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix sgml: <https://hiltonroscoe.com/ns/gufo/sgml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#alignment-sgml> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#> ,
+                <https://hiltonroscoe.com/ns/gufo/sgml#> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML alignment to gUFO-SGML"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """
+        The only module that imports both ontologies. xml1:alignsWith
+        relates an XML class to the SGML class of the same idea.
+        It has no domain or range that would copy SGML axioms onto XML
+        instances. Nothing here states that an XML document is an SGML
+        document. Omitted tags, CONCUR, rank, and the SGML declaration
+        are not introduced. Appendix C stays a design claim in the
+        appendices module.
+    """@en .
+
+xml1:alignsWith a owl:ObjectProperty ;
+    rdfs:label "aligns with"@en ;
+    skos:definition "Relates a class of this ontology to a class of the SGML ontology that names the same idea under different constraints. The property does not imply subclass."@en .
+
+xml1:Document xml1:alignsWith sgml:SGMLDocument .
+xml1:Element xml1:alignsWith sgml:Element .
+xml1:Attribute xml1:alignsWith sgml:Attribute .
+xml1:Entity xml1:alignsWith sgml:Entity .
+xml1:Notation xml1:alignsWith sgml:Notation .
+xml1:ContentModel xml1:alignsWith sgml:ContentModel .
+xml1:DocumentType xml1:alignsWith sgml:DocumentType .
+xml1:ElementType xml1:alignsWith sgml:ElementType .
+xml1:MarkupDeclaration xml1:alignsWith sgml:MarkupDeclaration .
+xml1:DTD xml1:alignsWith sgml:DTD .
+xml1:Parse xml1:alignsWith sgml:Parse .
+xml1:Conformance xml1:alignsWith sgml:Conformance .

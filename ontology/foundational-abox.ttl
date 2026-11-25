@@ -1,0 +1,59 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML foundational example"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """
+        A memo document with one element type, one root element, one attribute,
+        and a parse that brings about conformance. Both punning facets of the
+        memo document type and the memo element type are asserted.
+        The reporting application is not a processor.
+    """@en .
+
+xml1:memoDocType a owl:Class , xml1:DocumentType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Document ;
+    rdfs:label "memo document type"@en .
+
+xml1:memo a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "memo element type"@en .
+
+xml1:memoDtd a xml1:DTD ;
+    xml1:declares xml1:memo ;
+    xml1:declares xml1:memoDocType ;
+    rdfs:label "memo DTD"@en .
+
+xml1:memoDoc a xml1:memoDocType ;
+    xml1:hasDocumentType xml1:memoDocType ;
+    xml1:hasDocumentElement xml1:memoEl ;
+    rdfs:label "memo document"@en .
+
+xml1:memoEl a xml1:memo , xml1:RootElement ;
+    xml1:hasElementType xml1:memo ;
+    rdfs:label "memo root element"@en .
+
+xml1:memoId a xml1:Attribute ;
+    xml1:isAttributeOf xml1:memoEl ;
+    rdfs:label "id attribute of the memo element"@en .
+
+xml1:memoIdValue a xml1:AttributeValue ;
+    xml1:isValueOf xml1:memoId ;
+    rdfs:label "value of the memo id attribute"@en .
+
+xml1:memoParse a xml1:Parse ;
+    gufo:broughtAbout xml1:memoConformance ;
+    rdfs:label "parse of the memo document"@en .
+
+xml1:memoConformance a xml1:Conformance ;
+    rdfs:label "conformance situation of the memo parse"@en .
+
+xml1:reportingApp a xml1:Application ;
+    rdfs:label "application that receives the parse"@en .

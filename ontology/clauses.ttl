@@ -1,0 +1,1828 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+
+<https://hiltonroscoe.com/ns/gufo/xml#clauses> a owl:Ontology ;
+    dc:title "gUFO-XML clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of XML 1.0 Fifth Edition plus its two errata. Factual numbers and names only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xml1:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "1 Introduction"@en .
+
+xml1:Clause-2 a cov:Clause ;
+    cov:parentClause xml1:Clause-1 ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Documents"@en .
+
+xml1:Clause-3 a cov:Clause ;
+    cov:parentClause xml1:Clause-1 ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Logical Structures"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Logical Structures"@en .
+
+xml1:Clause-3_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Element Type Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "3.2 Element Type Declarations"@en .
+
+xml1:Clause-3_3 a cov:Clause ;
+    cov:parentClause xml1:Clause-3 ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Attribute-List Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "3.3 Attribute-List Declarations"@en .
+
+xml1:Clause-4 a cov:Clause ;
+    cov:parentClause xml1:Clause-1 ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Physical Structures"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "4 Physical Structures"@en .
+
+xml1:Clause-4_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-4 ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "Entity Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "4.2 Entity Declarations"@en .
+
+xml1:Clause-4_3 a cov:Clause ;
+    cov:parentClause xml1:Clause-4 ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Parsed Entities"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "4.3 Parsed Entities"@en .
+
+xml1:Clause-4_4 a cov:Clause ;
+    cov:parentClause xml1:Clause-4 ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "XML Processor Treatment of Entities and References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "4.4 XML Processor Treatment of Entities and References"@en .
+
+xml1:Clause-5 a cov:Clause ;
+    cov:parentClause xml1:Clause-1 ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    rdfs:label "5 Conformance"@en .
+
+xml1:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    rdfs:label "A References"@en .
+
+xml1:Clause-F a cov:Clause ;
+    cov:clauseNumber "F" ;
+    cov:clauseTitle "Autodetection of Character Encodings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf false ;
+    rdfs:label "F Autodetection of Character Encodings"@en .
+
+xml1:Clause-1_0 a cov:Clause ;
+    cov:parentClause xml1:Clause-1 ;
+    cov:clauseNumber "1.0" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.0 Introduction"@en .
+
+xml1:Clause-1_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-1 ;
+    cov:clauseNumber "1.1" ;
+    cov:clauseTitle "Origin and Goals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.1 Origin and Goals"@en .
+
+xml1:Clause-1_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-1 ;
+    cov:clauseNumber "1.2" ;
+    cov:clauseTitle "Terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.2 Terminology"@en .
+
+xml1:Clause-2_0 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.0" ;
+    cov:clauseTitle "Documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0 Documents"@en .
+
+xml1:Clause-2_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Well-Formed XML Documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 Well-Formed XML Documents"@en .
+
+xml1:Clause-2_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Characters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Characters"@en .
+
+xml1:Clause-2_3 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Common Syntactic Constructs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 Common Syntactic Constructs"@en .
+
+xml1:Clause-2_4 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "Character Data and Markup"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4 Character Data and Markup"@en .
+
+xml1:Clause-2_5 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.5" ;
+    cov:clauseTitle "Comments"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5 Comments"@en .
+
+xml1:Clause-2_6 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.6" ;
+    cov:clauseTitle "Processing Instructions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.6 Processing Instructions"@en .
+
+xml1:Clause-2_7 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.7" ;
+    cov:clauseTitle "CDATA Sections"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.7 CDATA Sections"@en .
+
+xml1:Clause-2_8 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.8" ;
+    cov:clauseTitle "Prolog and Document Type Declaration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.8 Prolog and Document Type Declaration"@en .
+
+xml1:Clause-2_9 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.9" ;
+    cov:clauseTitle "Standalone Document Declaration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.9 Standalone Document Declaration"@en .
+
+xml1:Clause-2_10 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.10" ;
+    cov:clauseTitle "White Space Handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.10 White Space Handling"@en .
+
+xml1:Clause-2_11 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.11" ;
+    cov:clauseTitle "End-of-Line Handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.11 End-of-Line Handling"@en .
+
+xml1:Clause-2_12 a cov:Clause ;
+    cov:parentClause xml1:Clause-2 ;
+    cov:clauseNumber "2.12" ;
+    cov:clauseTitle "Language Identification"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.12 Language Identification"@en .
+
+xml1:Clause-3_0 a cov:Clause ;
+    cov:parentClause xml1:Clause-3 ;
+    cov:clauseNumber "3.0" ;
+    cov:clauseTitle "Logical Structures"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.0 Logical Structures"@en .
+
+xml1:Clause-3_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Start-Tags, End-Tags, and Empty-Element Tags"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1 Start-Tags, End-Tags, and Empty-Element Tags"@en .
+
+xml1:Clause-3_2_0 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2 ;
+    cov:clauseNumber "3.2.0" ;
+    cov:clauseTitle "Element Type Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.0 Element Type Declarations"@en .
+
+xml1:Clause-3_2_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2 ;
+    cov:clauseNumber "3.2.1" ;
+    cov:clauseTitle "Element Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.1 Element Content"@en .
+
+xml1:Clause-3_2_1_det a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2 ;
+    cov:clauseNumber "3.2.1-det" ;
+    cov:clauseTitle "Deterministic content models"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.1-det Deterministic content models"@en .
+
+xml1:Clause-3_2_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2 ;
+    cov:clauseNumber "3.2.2" ;
+    cov:clauseTitle "Mixed Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.2 Mixed Content"@en .
+
+xml1:Clause-3_3_0 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3 ;
+    cov:clauseNumber "3.3.0" ;
+    cov:clauseTitle "Attribute-List Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3.0 Attribute-List Declarations"@en .
+
+xml1:Clause-3_3_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3 ;
+    cov:clauseNumber "3.3.1" ;
+    cov:clauseTitle "Attribute Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3.1 Attribute Types"@en .
+
+xml1:Clause-3_3_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3 ;
+    cov:clauseNumber "3.3.2" ;
+    cov:clauseTitle "Attribute Defaults"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3.2 Attribute Defaults"@en .
+
+xml1:Clause-3_3_3 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3 ;
+    cov:clauseNumber "3.3.3" ;
+    cov:clauseTitle "Attribute-Value Normalization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3.3 Attribute-Value Normalization"@en .
+
+xml1:Clause-3_4 a cov:Clause ;
+    cov:parentClause xml1:Clause-3 ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "Conditional Sections"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4 Conditional Sections"@en .
+
+xml1:Clause-4_0 a cov:Clause ;
+    cov:parentClause xml1:Clause-4 ;
+    cov:clauseNumber "4.0" ;
+    cov:clauseTitle "Physical Structures"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.0 Physical Structures"@en .
+
+xml1:Clause-4_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-4 ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "Character and Entity References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1 Character and Entity References"@en .
+
+xml1:Clause-4_2_0 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2 ;
+    cov:clauseNumber "4.2.0" ;
+    cov:clauseTitle "Entity Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.0 Entity Declarations"@en .
+
+xml1:Clause-4_2_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2 ;
+    cov:clauseNumber "4.2.1" ;
+    cov:clauseTitle "Internal Entities"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.1 Internal Entities"@en .
+
+xml1:Clause-4_2_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2 ;
+    cov:clauseNumber "4.2.2" ;
+    cov:clauseTitle "External Entities"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.2 External Entities"@en .
+
+xml1:Clause-4_3_0 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_3 ;
+    cov:clauseNumber "4.3.0" ;
+    cov:clauseTitle "Parsed Entities"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.0 Parsed Entities"@en .
+
+xml1:Clause-4_3_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_3 ;
+    cov:clauseNumber "4.3.1" ;
+    cov:clauseTitle "The Text Declaration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.1 The Text Declaration"@en .
+
+xml1:Clause-4_3_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_3 ;
+    cov:clauseNumber "4.3.2" ;
+    cov:clauseTitle "Well-Formed Parsed Entities"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.2 Well-Formed Parsed Entities"@en .
+
+xml1:Clause-4_3_3 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_3 ;
+    cov:clauseNumber "4.3.3" ;
+    cov:clauseTitle "Character Encoding in Entities"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.3 Character Encoding in Entities"@en .
+
+xml1:Clause-4_4_0 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_4 ;
+    cov:clauseNumber "4.4.0" ;
+    cov:clauseTitle "XML Processor Treatment of Entities and References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.0 XML Processor Treatment of Entities and References"@en .
+
+xml1:Clause-4_4_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_4 ;
+    cov:clauseNumber "4.4.1" ;
+    cov:clauseTitle "Not Recognized"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.1 Not Recognized"@en .
+
+xml1:Clause-4_4_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_4 ;
+    cov:clauseNumber "4.4.2" ;
+    cov:clauseTitle "Included"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.2 Included"@en .
+
+xml1:Clause-4_4_3 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_4 ;
+    cov:clauseNumber "4.4.3" ;
+    cov:clauseTitle "Included If Validating"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.3 Included If Validating"@en .
+
+xml1:Clause-4_4_4 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_4 ;
+    cov:clauseNumber "4.4.4" ;
+    cov:clauseTitle "Forbidden"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.4 Forbidden"@en .
+
+xml1:Clause-4_4_5 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_4 ;
+    cov:clauseNumber "4.4.5" ;
+    cov:clauseTitle "Included in Literal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.5 Included in Literal"@en .
+
+xml1:Clause-4_4_6 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_4 ;
+    cov:clauseNumber "4.4.6" ;
+    cov:clauseTitle "Notify"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.6 Notify"@en .
+
+xml1:Clause-4_4_7 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_4 ;
+    cov:clauseNumber "4.4.7" ;
+    cov:clauseTitle "Bypassed"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.7 Bypassed"@en .
+
+xml1:Clause-4_4_8 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_4 ;
+    cov:clauseNumber "4.4.8" ;
+    cov:clauseTitle "Included as PE"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.8 Included as PE"@en .
+
+xml1:Clause-4_4_9 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_4 ;
+    cov:clauseNumber "4.4.9" ;
+    cov:clauseTitle "Error"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.9 Error"@en .
+
+xml1:Clause-4_5 a cov:Clause ;
+    cov:parentClause xml1:Clause-4 ;
+    cov:clauseNumber "4.5" ;
+    cov:clauseTitle "Construction of Entity Replacement Text"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5 Construction of Entity Replacement Text"@en .
+
+xml1:Clause-4_6 a cov:Clause ;
+    cov:parentClause xml1:Clause-4 ;
+    cov:clauseNumber "4.6" ;
+    cov:clauseTitle "Predefined Entities"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.6 Predefined Entities"@en .
+
+xml1:Clause-4_7 a cov:Clause ;
+    cov:parentClause xml1:Clause-4 ;
+    cov:clauseNumber "4.7" ;
+    cov:clauseTitle "Notation Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7 Notation Declarations"@en .
+
+xml1:Clause-4_8 a cov:Clause ;
+    cov:parentClause xml1:Clause-4 ;
+    cov:clauseNumber "4.8" ;
+    cov:clauseTitle "Document Entity"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8 Document Entity"@en .
+
+xml1:Clause-5_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "Validating and Non-Validating Processors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 Validating and Non-Validating Processors"@en .
+
+xml1:Clause-5_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-5 ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "Using XML Processors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2 Using XML Processors"@en .
+
+xml1:Clause-6 a cov:Clause ;
+    cov:parentClause xml1:Clause-1 ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Notation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "6 Notation"@en .
+
+xml1:Clause-A_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-A ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "A.1 Normative References"@en .
+
+xml1:Clause-A_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-A ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "Other References"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "A.2 Other References"@en .
+
+xml1:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Character Classes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "B Character Classes"@en .
+
+xml1:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "XML and SGML"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "C XML and SGML"@en .
+
+xml1:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Expansion of Entity and Character References"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "D Expansion of Entity and Character References"@en .
+
+xml1:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ;
+    cov:clauseTitle "Deterministic Content Models"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "E Deterministic Content Models"@en .
+
+xml1:Clause-F_0 a cov:Clause ;
+    cov:parentClause xml1:Clause-F ;
+    cov:clauseNumber "F.0" ;
+    cov:clauseTitle "Autodetection of Character Encodings"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "F.0 Autodetection of Character Encodings"@en .
+
+xml1:Clause-F_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-F ;
+    cov:clauseNumber "F.1" ;
+    cov:clauseTitle "Detection Without External Encoding Information"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1 Detection Without External Encoding Information"@en .
+
+xml1:Clause-F_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-F ;
+    cov:clauseNumber "F.2" ;
+    cov:clauseTitle "Priorities in the Presence of External Encoding Information"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "F.2 Priorities in the Presence of External Encoding Information"@en .
+
+xml1:Clause-G a cov:Clause ;
+    cov:clauseNumber "G" ;
+    cov:clauseTitle "W3C XML Working Group"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "G W3C XML Working Group"@en .
+
+xml1:Clause-H a cov:Clause ;
+    cov:clauseNumber "H" ;
+    cov:clauseTitle "W3C XML Core Working Group"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "H W3C XML Core Working Group"@en .
+
+xml1:Clause-I a cov:Clause ;
+    cov:clauseNumber "I" ;
+    cov:clauseTitle "Production Notes"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "I Production Notes"@en .
+
+xml1:Clause-J a cov:Clause ;
+    cov:clauseNumber "J" ;
+    cov:clauseTitle "Suggestions for XML Names"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "J Suggestions for XML Names"@en .
+
+xml1:Clause-ERR_S01 a cov:Clause ;
+    cov:clauseNumber "ERR-S01" ;
+    cov:clauseTitle "Erratum S01"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-S01 Erratum S01"@en .
+
+xml1:Clause-ERR_E01 a cov:Clause ;
+    cov:clauseNumber "ERR-E01" ;
+    cov:clauseTitle "Erratum E01"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-E01 Erratum E01"@en .
+
+xml1:Clause-WFC_wfc_PEinInternalSubset a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "WFC-wfc-PEinInternalSubset" ;
+    cov:clauseTitle "PEs in Internal Subset"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-wfc-PEinInternalSubset PEs in Internal Subset"@en .
+
+xml1:Clause-WFC_ExtSubset a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "WFC-ExtSubset" ;
+    cov:clauseTitle "External Subset"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-ExtSubset External Subset"@en .
+
+xml1:Clause-WFC_PE_between_Decls a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "WFC-PE-between-Decls" ;
+    cov:clauseTitle "PE Between Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-PE-between-Decls PE Between Declarations"@en .
+
+xml1:Clause-VC_vc_roottype a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "VC-vc-roottype" ;
+    cov:clauseTitle "Root Element Type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-vc-roottype Root Element Type"@en .
+
+xml1:Clause-VC_vc_PEinMarkupDecl a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "VC-vc-PEinMarkupDecl" ;
+    cov:clauseTitle "Proper Declaration/PE Nesting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-vc-PEinMarkupDecl Proper Declaration/PE Nesting"@en .
+
+xml1:Clause-VC_vc_check_rmd a cov:Clause ;
+    cov:parentClause xml1:Clause-2_9 ;
+    cov:clauseNumber "VC-vc-check-rmd" ;
+    cov:clauseTitle "Standalone Document Declaration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-vc-check-rmd Standalone Document Declaration"@en .
+
+xml1:Clause-WFC_GIMatch a cov:Clause ;
+    cov:parentClause xml1:Clause-3_0 ;
+    cov:clauseNumber "WFC-GIMatch" ;
+    cov:clauseTitle "Element type match"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-GIMatch Element type match"@en .
+
+xml1:Clause-VC_elementvalid a cov:Clause ;
+    cov:parentClause xml1:Clause-3_0 ;
+    cov:clauseNumber "VC-elementvalid" ;
+    cov:clauseTitle "Element valid"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-elementvalid Element valid"@en .
+
+xml1:Clause-WFC_uniqattspec a cov:Clause ;
+    cov:parentClause xml1:Clause-3_1 ;
+    cov:clauseNumber "WFC-uniqattspec" ;
+    cov:clauseTitle "Unique attribute specification"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-uniqattspec Unique attribute specification"@en .
+
+xml1:Clause-VC_ValueType a cov:Clause ;
+    cov:parentClause xml1:Clause-3_1 ;
+    cov:clauseNumber "VC-ValueType" ;
+    cov:clauseTitle "Attribute value type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-ValueType Attribute value type"@en .
+
+xml1:Clause-WFC_NoExternalRefs a cov:Clause ;
+    cov:parentClause xml1:Clause-3_1 ;
+    cov:clauseNumber "WFC-NoExternalRefs" ;
+    cov:clauseTitle "No external entity references"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-NoExternalRefs No external entity references"@en .
+
+xml1:Clause-WFC_CleanAttrVals a cov:Clause ;
+    cov:parentClause xml1:Clause-3_1 ;
+    cov:clauseNumber "WFC-CleanAttrVals" ;
+    cov:clauseTitle "No less-than in attribute values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-CleanAttrVals No less-than in attribute values"@en .
+
+xml1:Clause-VC_EDUnique a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2_0 ;
+    cov:clauseNumber "VC-EDUnique" ;
+    cov:clauseTitle "Unique element type declaration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-EDUnique Unique element type declaration"@en .
+
+xml1:Clause-VC_vc_PEinGroup a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2_1 ;
+    cov:clauseNumber "VC-vc-PEinGroup" ;
+    cov:clauseTitle "Proper group and parameter-entity nesting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-vc-PEinGroup Proper group and parameter-entity nesting"@en .
+
+xml1:Clause-VC_vc_MixedChildrenUnique a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2_2 ;
+    cov:clauseNumber "VC-vc-MixedChildrenUnique" ;
+    cov:clauseTitle "No duplicate types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-vc-MixedChildrenUnique No duplicate types"@en .
+
+xml1:Clause-VC_id a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-id" ;
+    cov:clauseTitle "ID"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-id ID"@en .
+
+xml1:Clause-VC_one_id_per_el a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-one-id-per-el" ;
+    cov:clauseTitle "One ID per element type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-one-id-per-el One ID per element type"@en .
+
+xml1:Clause-VC_id_default a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-id-default" ;
+    cov:clauseTitle "ID attribute default"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-id-default ID attribute default"@en .
+
+xml1:Clause-VC_idref a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-idref" ;
+    cov:clauseTitle "IDREF"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-idref IDREF"@en .
+
+xml1:Clause-VC_entname a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-entname" ;
+    cov:clauseTitle "Entity name"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-entname Entity name"@en .
+
+xml1:Clause-VC_nmtok a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-nmtok" ;
+    cov:clauseTitle "Name token"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-nmtok Name token"@en .
+
+xml1:Clause-VC_notatn a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-notatn" ;
+    cov:clauseTitle "Notation attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-notatn Notation attributes"@en .
+
+xml1:Clause-VC_OneNotationPer a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-OneNotationPer" ;
+    cov:clauseTitle "One notation per element type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-OneNotationPer One notation per element type"@en .
+
+xml1:Clause-VC_NoNotationEmpty a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-NoNotationEmpty" ;
+    cov:clauseTitle "No notation on empty element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-NoNotationEmpty No notation on empty element"@en .
+
+xml1:Clause-VC_NoDuplicateTokens a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-NoDuplicateTokens" ;
+    cov:clauseTitle "No duplicate tokens"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-NoDuplicateTokens No duplicate tokens"@en .
+
+xml1:Clause-VC_enum a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "VC-enum" ;
+    cov:clauseTitle "Enumeration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-enum Enumeration"@en .
+
+xml1:Clause-VC_RequiredAttr a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_2 ;
+    cov:clauseNumber "VC-RequiredAttr" ;
+    cov:clauseTitle "Required attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-RequiredAttr Required attribute"@en .
+
+xml1:Clause-VC_defattrvalid a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_2 ;
+    cov:clauseNumber "VC-defattrvalid" ;
+    cov:clauseTitle "Attribute default value syntactically correct"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-defattrvalid Attribute default value syntactically correct"@en .
+
+xml1:Clause-VC_FixedAttr a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_2 ;
+    cov:clauseNumber "VC-FixedAttr" ;
+    cov:clauseTitle "Fixed attribute default"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-FixedAttr Fixed attribute default"@en .
+
+xml1:Clause-VC_condsec_nesting a cov:Clause ;
+    cov:parentClause xml1:Clause-3_4 ;
+    cov:clauseNumber "VC-condsec-nesting" ;
+    cov:clauseTitle "Proper conditional section and parameter-entity nesting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-condsec-nesting Proper conditional section and parameter-entity nesting"@en .
+
+xml1:Clause-WFC_wf_Legalchar a cov:Clause ;
+    cov:parentClause xml1:Clause-4_1 ;
+    cov:clauseNumber "WFC-wf-Legalchar" ;
+    cov:clauseTitle "Legal character"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-wf-Legalchar Legal character"@en .
+
+xml1:Clause-WFC_wf_entdeclared a cov:Clause ;
+    cov:parentClause xml1:Clause-4_1 ;
+    cov:clauseNumber "WFC-wf-entdeclared" ;
+    cov:clauseTitle "Entity declared"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-wf-entdeclared Entity declared"@en .
+
+xml1:Clause-VC_vc_entdeclared a cov:Clause ;
+    cov:parentClause xml1:Clause-4_1 ;
+    cov:clauseNumber "VC-vc-entdeclared" ;
+    cov:clauseTitle "Entity declared"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-vc-entdeclared Entity declared"@en .
+
+xml1:Clause-WFC_textent a cov:Clause ;
+    cov:parentClause xml1:Clause-4_1 ;
+    cov:clauseNumber "WFC-textent" ;
+    cov:clauseTitle "Parsed entity"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-textent Parsed entity"@en .
+
+xml1:Clause-WFC_norecursion a cov:Clause ;
+    cov:parentClause xml1:Clause-4_1 ;
+    cov:clauseNumber "WFC-norecursion" ;
+    cov:clauseTitle "No recursion"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-norecursion No recursion"@en .
+
+xml1:Clause-WFC_indtd a cov:Clause ;
+    cov:parentClause xml1:Clause-4_1 ;
+    cov:clauseNumber "WFC-indtd" ;
+    cov:clauseTitle "In DTD"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "WFC-indtd In DTD"@en .
+
+xml1:Clause-VC_not_declared a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2_2 ;
+    cov:clauseNumber "VC-not-declared" ;
+    cov:clauseTitle "Notation declared"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-not-declared Notation declared"@en .
+
+xml1:Clause-VC_UniqueNotationName a cov:Clause ;
+    cov:parentClause xml1:Clause-4_7 ;
+    cov:clauseNumber "VC-UniqueNotationName" ;
+    cov:clauseTitle "Unique notation name"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "VC-UniqueNotationName Unique notation name"@en .
+
+xml1:Clause-NT_1 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_1 ;
+    cov:clauseNumber "NT-1" ;
+    cov:clauseTitle "document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-1 document"@en .
+
+xml1:Clause-NT_2 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_2 ;
+    cov:clauseNumber "NT-2" ;
+    cov:clauseTitle "Char"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-2 Char"@en .
+
+xml1:Clause-NT_3 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-3" ;
+    cov:clauseTitle "S"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-3 S"@en .
+
+xml1:Clause-NT_4 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-4" ;
+    cov:clauseTitle "NameStartChar"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-4 NameStartChar"@en .
+
+xml1:Clause-NT_4a a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-4a" ;
+    cov:clauseTitle "NameChar"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-4a NameChar"@en .
+
+xml1:Clause-NT_5 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-5" ;
+    cov:clauseTitle "Name"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-5 Name"@en .
+
+xml1:Clause-NT_6 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-6" ;
+    cov:clauseTitle "Names"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-6 Names"@en .
+
+xml1:Clause-NT_7 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-7" ;
+    cov:clauseTitle "Nmtoken"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-7 Nmtoken"@en .
+
+xml1:Clause-NT_8 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-8" ;
+    cov:clauseTitle "Nmtokens"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-8 Nmtokens"@en .
+
+xml1:Clause-NT_9 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-9" ;
+    cov:clauseTitle "EntityValue"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-9 EntityValue"@en .
+
+xml1:Clause-NT_10 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-10" ;
+    cov:clauseTitle "AttValue"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-10 AttValue"@en .
+
+xml1:Clause-NT_11 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-11" ;
+    cov:clauseTitle "SystemLiteral"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-11 SystemLiteral"@en .
+
+xml1:Clause-NT_12 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-12" ;
+    cov:clauseTitle "PubidLiteral"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-12 PubidLiteral"@en .
+
+xml1:Clause-NT_13 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_3 ;
+    cov:clauseNumber "NT-13" ;
+    cov:clauseTitle "PubidChar"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-13 PubidChar"@en .
+
+xml1:Clause-NT_14 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_4 ;
+    cov:clauseNumber "NT-14" ;
+    cov:clauseTitle "CharData"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-14 CharData"@en .
+
+xml1:Clause-NT_15 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_5 ;
+    cov:clauseNumber "NT-15" ;
+    cov:clauseTitle "Comment"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-15 Comment"@en .
+
+xml1:Clause-NT_16 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_6 ;
+    cov:clauseNumber "NT-16" ;
+    cov:clauseTitle "PI"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-16 PI"@en .
+
+xml1:Clause-NT_17 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_6 ;
+    cov:clauseNumber "NT-17" ;
+    cov:clauseTitle "PITarget"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-17 PITarget"@en .
+
+xml1:Clause-NT_18 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_7 ;
+    cov:clauseNumber "NT-18" ;
+    cov:clauseTitle "CDSect"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-18 CDSect"@en .
+
+xml1:Clause-NT_19 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_7 ;
+    cov:clauseNumber "NT-19" ;
+    cov:clauseTitle "CDStart"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-19 CDStart"@en .
+
+xml1:Clause-NT_20 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_7 ;
+    cov:clauseNumber "NT-20" ;
+    cov:clauseTitle "CData"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-20 CData"@en .
+
+xml1:Clause-NT_21 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_7 ;
+    cov:clauseNumber "NT-21" ;
+    cov:clauseTitle "CDEnd"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-21 CDEnd"@en .
+
+xml1:Clause-NT_22 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-22" ;
+    cov:clauseTitle "prolog"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-22 prolog"@en .
+
+xml1:Clause-NT_23 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-23" ;
+    cov:clauseTitle "XMLDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-23 XMLDecl"@en .
+
+xml1:Clause-NT_24 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-24" ;
+    cov:clauseTitle "VersionInfo"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-24 VersionInfo"@en .
+
+xml1:Clause-NT_25 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-25" ;
+    cov:clauseTitle "Eq"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-25 Eq"@en .
+
+xml1:Clause-NT_26 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-26" ;
+    cov:clauseTitle "VersionNum"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-26 VersionNum"@en .
+
+xml1:Clause-NT_27 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-27" ;
+    cov:clauseTitle "Misc"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-27 Misc"@en .
+
+xml1:Clause-NT_28 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-28" ;
+    cov:clauseTitle "doctypedecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-28 doctypedecl"@en .
+
+xml1:Clause-NT_28a a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-28a" ;
+    cov:clauseTitle "DeclSep"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-28a DeclSep"@en .
+
+xml1:Clause-NT_28b a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-28b" ;
+    cov:clauseTitle "intSubset"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-28b intSubset"@en .
+
+xml1:Clause-NT_29 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-29" ;
+    cov:clauseTitle "markupdecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-29 markupdecl"@en .
+
+xml1:Clause-NT_30 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-30" ;
+    cov:clauseTitle "extSubset"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-30 extSubset"@en .
+
+xml1:Clause-NT_31 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_8 ;
+    cov:clauseNumber "NT-31" ;
+    cov:clauseTitle "extSubsetDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-31 extSubsetDecl"@en .
+
+xml1:Clause-NT_32 a cov:Clause ;
+    cov:parentClause xml1:Clause-2_9 ;
+    cov:clauseNumber "NT-32" ;
+    cov:clauseTitle "SDDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-32 SDDecl"@en .
+
+xml1:Clause-NT_39 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_0 ;
+    cov:clauseNumber "NT-39" ;
+    cov:clauseTitle "element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-39 element"@en .
+
+xml1:Clause-NT_40 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_1 ;
+    cov:clauseNumber "NT-40" ;
+    cov:clauseTitle "STag"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-40 STag"@en .
+
+xml1:Clause-NT_41 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_1 ;
+    cov:clauseNumber "NT-41" ;
+    cov:clauseTitle "Attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-41 Attribute"@en .
+
+xml1:Clause-NT_42 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_1 ;
+    cov:clauseNumber "NT-42" ;
+    cov:clauseTitle "ETag"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-42 ETag"@en .
+
+xml1:Clause-NT_43 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_1 ;
+    cov:clauseNumber "NT-43" ;
+    cov:clauseTitle "content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-43 content"@en .
+
+xml1:Clause-NT_44 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_1 ;
+    cov:clauseNumber "NT-44" ;
+    cov:clauseTitle "EmptyElemTag"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-44 EmptyElemTag"@en .
+
+xml1:Clause-NT_45 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2_0 ;
+    cov:clauseNumber "NT-45" ;
+    cov:clauseTitle "elementdecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-45 elementdecl"@en .
+
+xml1:Clause-NT_46 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2_0 ;
+    cov:clauseNumber "NT-46" ;
+    cov:clauseTitle "contentspec"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-46 contentspec"@en .
+
+xml1:Clause-NT_47 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2_1 ;
+    cov:clauseNumber "NT-47" ;
+    cov:clauseTitle "children"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-47 children"@en .
+
+xml1:Clause-NT_48 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2_1 ;
+    cov:clauseNumber "NT-48" ;
+    cov:clauseTitle "cp"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-48 cp"@en .
+
+xml1:Clause-NT_49 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2_1 ;
+    cov:clauseNumber "NT-49" ;
+    cov:clauseTitle "choice"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-49 choice"@en .
+
+xml1:Clause-NT_50 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2_1 ;
+    cov:clauseNumber "NT-50" ;
+    cov:clauseTitle "seq"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-50 seq"@en .
+
+xml1:Clause-NT_51 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_2_2 ;
+    cov:clauseNumber "NT-51" ;
+    cov:clauseTitle "Mixed"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-51 Mixed"@en .
+
+xml1:Clause-NT_52 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_0 ;
+    cov:clauseNumber "NT-52" ;
+    cov:clauseTitle "AttlistDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-52 AttlistDecl"@en .
+
+xml1:Clause-NT_53 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_0 ;
+    cov:clauseNumber "NT-53" ;
+    cov:clauseTitle "AttDef"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-53 AttDef"@en .
+
+xml1:Clause-NT_54 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "NT-54" ;
+    cov:clauseTitle "AttType"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-54 AttType"@en .
+
+xml1:Clause-NT_55 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "NT-55" ;
+    cov:clauseTitle "StringType"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-55 StringType"@en .
+
+xml1:Clause-NT_56 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "NT-56" ;
+    cov:clauseTitle "TokenizedType"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-56 TokenizedType"@en .
+
+xml1:Clause-NT_57 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "NT-57" ;
+    cov:clauseTitle "EnumeratedType"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-57 EnumeratedType"@en .
+
+xml1:Clause-NT_58 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "NT-58" ;
+    cov:clauseTitle "NotationType"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-58 NotationType"@en .
+
+xml1:Clause-NT_59 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_1 ;
+    cov:clauseNumber "NT-59" ;
+    cov:clauseTitle "Enumeration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-59 Enumeration"@en .
+
+xml1:Clause-NT_60 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_3_2 ;
+    cov:clauseNumber "NT-60" ;
+    cov:clauseTitle "DefaultDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-60 DefaultDecl"@en .
+
+xml1:Clause-NT_61 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_4 ;
+    cov:clauseNumber "NT-61" ;
+    cov:clauseTitle "conditionalSect"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-61 conditionalSect"@en .
+
+xml1:Clause-NT_62 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_4 ;
+    cov:clauseNumber "NT-62" ;
+    cov:clauseTitle "includeSect"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-62 includeSect"@en .
+
+xml1:Clause-NT_63 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_4 ;
+    cov:clauseNumber "NT-63" ;
+    cov:clauseTitle "ignoreSect"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-63 ignoreSect"@en .
+
+xml1:Clause-NT_64 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_4 ;
+    cov:clauseNumber "NT-64" ;
+    cov:clauseTitle "ignoreSectContents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-64 ignoreSectContents"@en .
+
+xml1:Clause-NT_65 a cov:Clause ;
+    cov:parentClause xml1:Clause-3_4 ;
+    cov:clauseNumber "NT-65" ;
+    cov:clauseTitle "Ignore"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-65 Ignore"@en .
+
+xml1:Clause-NT_66 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_1 ;
+    cov:clauseNumber "NT-66" ;
+    cov:clauseTitle "CharRef"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-66 CharRef"@en .
+
+xml1:Clause-NT_67 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_1 ;
+    cov:clauseNumber "NT-67" ;
+    cov:clauseTitle "Reference"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-67 Reference"@en .
+
+xml1:Clause-NT_68 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_1 ;
+    cov:clauseNumber "NT-68" ;
+    cov:clauseTitle "EntityRef"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-68 EntityRef"@en .
+
+xml1:Clause-NT_69 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_1 ;
+    cov:clauseNumber "NT-69" ;
+    cov:clauseTitle "PEReference"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-69 PEReference"@en .
+
+xml1:Clause-NT_70 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2_0 ;
+    cov:clauseNumber "NT-70" ;
+    cov:clauseTitle "EntityDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-70 EntityDecl"@en .
+
+xml1:Clause-NT_71 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2_0 ;
+    cov:clauseNumber "NT-71" ;
+    cov:clauseTitle "GEDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-71 GEDecl"@en .
+
+xml1:Clause-NT_72 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2_0 ;
+    cov:clauseNumber "NT-72" ;
+    cov:clauseTitle "PEDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-72 PEDecl"@en .
+
+xml1:Clause-NT_73 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2_0 ;
+    cov:clauseNumber "NT-73" ;
+    cov:clauseTitle "EntityDef"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-73 EntityDef"@en .
+
+xml1:Clause-NT_74 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2_0 ;
+    cov:clauseNumber "NT-74" ;
+    cov:clauseTitle "PEDef"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-74 PEDef"@en .
+
+xml1:Clause-NT_75 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2_2 ;
+    cov:clauseNumber "NT-75" ;
+    cov:clauseTitle "ExternalID"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-75 ExternalID"@en .
+
+xml1:Clause-NT_76 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_2_2 ;
+    cov:clauseNumber "NT-76" ;
+    cov:clauseTitle "NDataDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-76 NDataDecl"@en .
+
+xml1:Clause-NT_77 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_3_1 ;
+    cov:clauseNumber "NT-77" ;
+    cov:clauseTitle "TextDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-77 TextDecl"@en .
+
+xml1:Clause-NT_78 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_3_2 ;
+    cov:clauseNumber "NT-78" ;
+    cov:clauseTitle "extParsedEnt"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-78 extParsedEnt"@en .
+
+xml1:Clause-NT_80 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_3_3 ;
+    cov:clauseNumber "NT-80" ;
+    cov:clauseTitle "EncodingDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-80 EncodingDecl"@en .
+
+xml1:Clause-NT_81 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_3_3 ;
+    cov:clauseNumber "NT-81" ;
+    cov:clauseTitle "EncName"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-81 EncName"@en .
+
+xml1:Clause-NT_82 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_7 ;
+    cov:clauseNumber "NT-82" ;
+    cov:clauseTitle "NotationDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-82 NotationDecl"@en .
+
+xml1:Clause-NT_83 a cov:Clause ;
+    cov:parentClause xml1:Clause-4_7 ;
+    cov:clauseNumber "NT-83" ;
+    cov:clauseTitle "PublicID"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-83 PublicID"@en .
+
+xml1:Clause-NT_84 a cov:Clause ;
+    cov:parentClause xml1:Clause-B ;
+    cov:clauseNumber "NT-84" ;
+    cov:clauseTitle "Letter"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-84 Letter"@en .
+
+xml1:Clause-NT_85 a cov:Clause ;
+    cov:parentClause xml1:Clause-B ;
+    cov:clauseNumber "NT-85" ;
+    cov:clauseTitle "BaseChar"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-85 BaseChar"@en .
+
+xml1:Clause-NT_86 a cov:Clause ;
+    cov:parentClause xml1:Clause-B ;
+    cov:clauseNumber "NT-86" ;
+    cov:clauseTitle "Ideographic"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-86 Ideographic"@en .
+
+xml1:Clause-NT_87 a cov:Clause ;
+    cov:parentClause xml1:Clause-B ;
+    cov:clauseNumber "NT-87" ;
+    cov:clauseTitle "CombiningChar"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-87 CombiningChar"@en .
+
+xml1:Clause-NT_88 a cov:Clause ;
+    cov:parentClause xml1:Clause-B ;
+    cov:clauseNumber "NT-88" ;
+    cov:clauseTitle "Digit"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-88 Digit"@en .
+
+xml1:Clause-NT_89 a cov:Clause ;
+    cov:parentClause xml1:Clause-B ;
+    cov:clauseNumber "NT-89" ;
+    cov:clauseTitle "Extender"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-89 Extender"@en .

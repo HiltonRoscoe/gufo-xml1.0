@@ -1,0 +1,45 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#physical-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#physical> ,
+                <https://hiltonroscoe.com/ns/gufo/xml#logical-abox> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML physical example"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """The memo document has one unnamed document entity. An external parsed entity refers to amp and does not refer to itself. An unparsed entity has a notation."""@en .
+
+
+xml1:memoEntity a xml1:DocumentEntity ;
+    rdfs:label "document entity of the memo"@en .
+
+xml1:memoDoc xml1:hasDocumentEntity xml1:memoEntity .
+
+xml1:chapter a xml1:Entity , xml1:ExternalEntity , xml1:ParsedEntity , xml1:GeneralEntity ;
+    xml1:hasEntityName "chapter" ;
+    xml1:referencesEntity xml1:amp ;
+    rdfs:label "external parsed entity chapter"@en .
+
+xml1:gif a xml1:Notation ;
+    rdfs:label "gif notation"@en .
+
+xml1:gifDecl a xml1:NotationDeclaration ;
+    xml1:declaresNotation xml1:gif ;
+    rdfs:label "declaration of the gif notation"@en .
+
+xml1:pic a xml1:UnparsedEntity ;
+    xml1:hasEntityName "pic" ;
+    xml1:hasNotation xml1:gif ;
+    rdfs:label "unparsed entity pic"@en .
+
+xml1:paraPE a xml1:ParameterEntity , xml1:InternalEntity ;
+    xml1:hasEntityName "para" ;
+    rdfs:label "internal parameter entity para"@en .
+

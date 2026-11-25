@@ -1,0 +1,495 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#documents> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XML documents and common syntax"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """
+        Phase 2. Section 2 of XML 1.0 Fifth Edition: characters, names,
+        markup, comments, processing instructions, CDATA sections, the
+        prolog, the standalone declaration, white space, line ends, and
+        language identification. Does not import the SGML ontology.
+        Reference choices are the ones stated in foundational.ttl.
+    """@en .
+
+xml1:Character a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Character"@en ;
+    skos:definition "An atomic unit of parsed-entity text. The legal repertoire is the Unicode scalar values that production Char admits: tab, line feed, carriage return, and the three non-surrogate ranges that exclude U+FFFE and U+FFFF."@en ;
+    cov:clauseNumber "2.2" ;
+    xml1:tokenName "Char" .
+
+xml1:Name a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Name"@en ;
+    skos:definition "A token whose first character is a name-start character and whose remaining characters are name characters. Names that begin with the letter sequence x-m-l, in any case mixture, are reserved by this edition."@en ;
+    cov:clauseNumber "2.3" ;
+    xml1:tokenName "Name" ;
+    rdfs:comment "The Fifth Edition reservation is the text in force. Erratum S01 proposes a narrower reservation and is not applied here."@en .
+
+xml1:Markup a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "Markup"@en ;
+    skos:definition "The tags, references, comments, CDATA delimiters, document type declaration, processing instructions, XML declaration, text declaration, and top-level white space that describe storage and structure."@en ;
+    cov:clauseNumber "2.4" .
+
+xml1:CharacterData a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "Character data"@en ;
+    skos:definition "Text that is not markup. In element content it excludes the start of any markup and the CDATA-section closer. A literal greater-than that would complete that closer is escaped for SGML compatibility; the class is not an SGML character-data class."@en ;
+    cov:clauseNumber "2.4" ;
+    xml1:tokenName "CharData" ;
+    rdfs:seeAlso xml1:ForCompatibility ;
+    owl:disjointWith xml1:Comment .
+
+xml1:Comment a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    rdfs:label "Comment"@en ;
+    skos:definition "Markup that a processor may ignore. It is not character data. For SGML compatibility it does not contain two consecutive hyphens. Parameter-entity references are not recognized inside it."@en ;
+    cov:clauseNumber "2.5" ;
+    xml1:tokenName "Comment" ;
+    rdfs:seeAlso xml1:ForCompatibility ;
+    rdfs:comment "XML-specific syntax. SubKind of Markup, which supplies the identity principle."@en .
+
+xml1:ProcessingInstruction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    rdfs:label "Processing instruction"@en ;
+    skos:definition "Markup that carries an instruction for an application, opened by a target name. The processor passes it to the application. It is not character data."@en ;
+    cov:clauseNumber "2.6" ;
+    xml1:tokenName "PI" ;
+    owl:disjointWith xml1:CharacterData .
+
+xml1:PITarget a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "PI target"@en ;
+    skos:definition "The name that identifies the application a processing instruction is aimed at. The target whose spelling is xml in any case mixture is forbidden, because that spelling introduces the XML declaration."@en ;
+    cov:clauseNumber "2.6" ;
+    xml1:tokenName "PITarget" ;
+    owl:disjointWith xml1:ReservedXmlTarget .
+
+xml1:ReservedXmlTarget a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Reserved xml PI target"@en ;
+    skos:definition "The processing-instruction target spelled xml in any mixture of case. This edition forbids it."@en ;
+    cov:clauseNumber "2.6" .
+
+xml1:CDATASection a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    rdfs:label "CDATA section"@en ;
+    skos:definition "A span of character data in which markup is not recognized, ended by the three-character closer. The closer does not occur inside the span."@en ;
+    cov:clauseNumber "2.7" ;
+    xml1:tokenName "CDSect" .
+
+xml1:Prolog a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "Prolog"@en ;
+    skos:definition "The optional XML declaration, miscellaneous markup, and optional document type declaration that precede the document element."@en ;
+    cov:clauseNumber "2.8" ;
+    xml1:tokenName "prolog" .
+
+xml1:XMLDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Markup ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasVersion ;
+        owl:hasValue xml1:version1_0
+    ] ;
+    rdfs:label "XML declaration"@en ;
+    skos:definition "The optional declaration at the start of the document entity. This edition's version number is 1.0."@en ;
+    cov:clauseNumber "2.8" ;
+    xml1:tokenName "XMLDecl" .
+
+xml1:hasVersion a owl:ObjectProperty ;
+    rdfs:label "has version"@en ;
+    skos:definition "Relates an XML declaration or a text declaration to the version token it states."@en ;
+    cov:clauseNumber "2.8" .
+
+xml1:version1_0 a gufo:AbstractIndividual ;
+    rdfs:label "version 1.0"@en ;
+    skos:definition "The only version token this edition accepts in an XML declaration."@en ;
+    cov:clauseNumber "2.8" ;
+    xml1:tokenName "VersionNum" .
+
+xml1:DocumentTypeDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:MarkupDeclaration ;
+    rdfs:label "Document type declaration"@en ;
+    skos:definition "The declaration that names the root element type and may contain or point at the markup declarations of the DTD. The name matches the root element type."@en ;
+    cov:clauseNumber "2.8" ;
+    xml1:tokenName "doctypedecl" .
+
+xml1:InternalSubset a owl:Class ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "Internal subset"@en ;
+    skos:definition "The markup declarations written between the brackets of the document type declaration."@en ;
+    cov:clauseNumber "2.8" ;
+    xml1:tokenName "intSubset" .
+
+xml1:ExternalSubset a owl:Class ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xml1:InternalSubset ;
+    rdfs:label "External subset"@en ;
+    skos:definition "The markup declarations obtained through the external identifier of the document type declaration."@en ;
+    cov:clauseNumber "2.8" ;
+    xml1:tokenName "extSubset" .
+
+xml1:StandaloneDocumentDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:XMLDeclaration ;
+    rdfs:label "Standalone document declaration"@en ;
+    skos:definition "The optional standalone flag of an XML declaration. The value yes means the document claims no external markup declarations affect the information passed to the application."@en ;
+    cov:clauseNumber "2.9" ;
+    xml1:tokenName "SDDecl" .
+
+xml1:StandaloneValue a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( xml1:standaloneYes xml1:standaloneNo )
+    ] ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Standalone value"@en ;
+    skos:definition "The closed pair of standalone flags, yes and no."@en ;
+    cov:clauseNumber "2.9" .
+
+xml1:standaloneYes a xml1:StandaloneValue ;
+    rdfs:label "standalone yes"@en .
+xml1:standaloneNo a xml1:StandaloneValue ;
+    rdfs:label "standalone no"@en .
+
+xml1:hasStandalone a owl:ObjectProperty ;
+    rdfs:label "has standalone value"@en ;
+    rdfs:range xml1:StandaloneValue ;
+    cov:clauseNumber "2.9" .
+
+xml1:WhiteSpaceHandling a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "White space handling"@en ;
+    skos:definition "The rule that a validating processor reports which white space in element content is insignificant, and that an application receives the white space the processor preserved."@en ;
+    cov:clauseNumber "2.10" .
+
+xml1:EndOfLineHandling a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "End-of-line handling"@en ;
+    skos:definition "The rule that a processor normalizes line boundaries to a single line feed before other processing: a carriage return followed by a line feed becomes one line feed, and a bare carriage return becomes a line feed."@en ;
+    cov:clauseNumber "2.11" .
+
+xml1:LanguageIdentification a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Language identification"@en ;
+    skos:definition "The special attribute whose local name is lang in the XML namespace, used to identify the language of an element's content and attribute values. The value is a language tag as defined by BCP 47."@en ;
+    cov:clauseNumber "2.12" .
+
+# Constraints whose home is section 2.
+xml1:VC_RootElementType a xml1:ValidityConstraint ;
+    rdfs:label "Root Element Type"@en ;
+    skos:definition "The name in the document type declaration matches the element type of the root element."@en ;
+    cov:clauseNumber "VC-vc-roottype" ;
+    cov:clauseNumber "2.8" .
+
+xml1:VC_ProperDeclarationPENesting a xml1:ValidityConstraint ;
+    rdfs:label "Proper Declaration/PE Nesting"@en ;
+    skos:definition "If a parameter-entity replacement contains the first or last character of a markup declaration, it contains both."@en ;
+    cov:clauseNumber "VC-vc-PEinMarkupDecl" ;
+    cov:clauseNumber "2.8" .
+
+xml1:VC_StandaloneDocumentDeclaration a xml1:ValidityConstraint ;
+    rdfs:label "Standalone Document Declaration"@en ;
+    skos:definition "A document marked standalone yes does not depend on external markup declarations for content, attribute normalization, or defaulted attributes that the application receives."@en ;
+    cov:clauseNumber "VC-vc-check-rmd" ;
+    cov:clauseNumber "2.9" .
+
+xml1:WFC_PEsInInternalSubset a xml1:WellFormednessConstraint ;
+    rdfs:label "PEs in Internal Subset"@en ;
+    skos:definition "In the internal subset, parameter-entity references occur only where a markup declaration may occur, not inside a markup declaration."@en ;
+    cov:clauseNumber "WFC-wfc-PEinInternalSubset" ;
+    cov:clauseNumber "2.8" .
+
+xml1:WFC_ExternalSubset a xml1:WellFormednessConstraint ;
+    rdfs:label "External Subset"@en ;
+    skos:definition "The external subset, when present, matches the external-subset production."@en ;
+    cov:clauseNumber "WFC-ExtSubset" ;
+    cov:clauseNumber "2.8" .
+
+xml1:WFC_PEBetweenDeclarations a xml1:WellFormednessConstraint ;
+    rdfs:label "PE Between Declarations"@en ;
+    skos:definition "Replacement text of a parameter entity used as a declaration separator matches the external-subset-declaration production."@en ;
+    cov:clauseNumber "WFC-PE-between-Decls" ;
+    cov:clauseNumber "2.8" .
+
+# --- Grammar symbols (productions whose home is section 2) ---
+
+xml1:hasTarget a owl:ObjectProperty ;
+    rdfs:label "has target"@en ;
+    skos:definition "Relates a processing instruction to the one target name that selects its application."@en ;
+    rdfs:domain xml1:ProcessingInstruction ;
+    rdfs:range xml1:PITarget ;
+    cov:clauseNumber "2.6" .
+
+xml1:ProcessingInstruction rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasTarget ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:PITarget
+    ] .
+
+xml1:xmlTarget a xml1:ReservedXmlTarget ;
+    rdfs:label "xml"@en ;
+    skos:definition "The processing-instruction target spelled with the letters x, m, and l. This edition forbids it. Erratum S01 does not change this prohibition."@en ;
+    cov:clauseNumber "2.6" .
+
+xml1:CharacterData owl:disjointWith xml1:Markup .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xml1:Comment xml1:ProcessingInstruction xml1:CDATASection xml1:XMLDeclaration ) .
+
+xml1:GS_document a xml1:GrammarSymbol ;
+    rdfs:label "document"@en ;
+    skos:definition "A well-formed document is a prolog, one root element, and optional trailing miscellaneous markup."@en ;
+    xml1:tokenName "document" ;
+    cov:clauseNumber "NT-1" ;
+    cov:clauseNumber "2.1" .
+
+xml1:GS_Char a xml1:GrammarSymbol ;
+    rdfs:label "Char"@en ;
+    skos:definition "A legal character is tab, line feed, carriage return, or a Unicode scalar value outside the surrogate blocks and other than U+FFFE and U+FFFF."@en ;
+    xml1:tokenName "Char" ;
+    cov:clauseNumber "NT-2" ;
+    cov:clauseNumber "2.2" .
+
+xml1:GS_S a xml1:GrammarSymbol ;
+    rdfs:label "S"@en ;
+    skos:definition "White space is one or more spaces, tabs, carriage returns, or line feeds."@en ;
+    xml1:tokenName "S" ;
+    cov:clauseNumber "NT-3" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_NameStartChar a xml1:GrammarSymbol ;
+    rdfs:label "NameStartChar"@en ;
+    skos:definition "A name-start character is a character that may begin a name: a letter, an ideograph, an underscore, or a colon."@en ;
+    xml1:tokenName "NameStartChar" ;
+    cov:clauseNumber "NT-4" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_NameChar a xml1:GrammarSymbol ;
+    rdfs:label "NameChar"@en ;
+    skos:definition "A name character is a name-start character or a digit, hyphen, period, or combining mark that may continue a name."@en ;
+    xml1:tokenName "NameChar" ;
+    cov:clauseNumber "NT-4a" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_Name a xml1:GrammarSymbol ;
+    rdfs:label "Name"@en ;
+    skos:definition "A name is a name-start character followed by zero or more name characters. Names that begin with the letters x-m-l, in any case mixture, are reserved."@en ;
+    xml1:tokenName "Name" ;
+    cov:clauseNumber "NT-5" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_Names a xml1:GrammarSymbol ;
+    rdfs:label "Names"@en ;
+    skos:definition "A names list is one or more names separated by white space."@en ;
+    xml1:tokenName "Names" ;
+    cov:clauseNumber "NT-6" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_Nmtoken a xml1:GrammarSymbol ;
+    rdfs:label "Nmtoken"@en ;
+    skos:definition "A name token is one or more name characters."@en ;
+    xml1:tokenName "Nmtoken" ;
+    cov:clauseNumber "NT-7" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_Nmtokens a xml1:GrammarSymbol ;
+    rdfs:label "Nmtokens"@en ;
+    skos:definition "A name-token list is one or more name tokens separated by white space."@en ;
+    xml1:tokenName "Nmtokens" ;
+    cov:clauseNumber "NT-8" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_EntityValue a xml1:GrammarSymbol ;
+    rdfs:label "EntityValue"@en ;
+    skos:definition "An entity value is a quoted literal that supplies the replacement text of an internal entity. Parameter-entity references in it are expanded; general-entity references are kept."@en ;
+    xml1:tokenName "EntityValue" ;
+    cov:clauseNumber "NT-9" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_AttValue a xml1:GrammarSymbol ;
+    rdfs:label "AttValue"@en ;
+    skos:definition "An attribute value is a quoted literal. It must not contain a less-than character, and references inside it are limited by the attribute-value well-formedness rules."@en ;
+    xml1:tokenName "AttValue" ;
+    cov:clauseNumber "NT-10" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_SystemLiteral a xml1:GrammarSymbol ;
+    rdfs:label "SystemLiteral"@en ;
+    skos:definition "A system literal is a quoted system identifier that does not contain the quotation mark used to delimit it."@en ;
+    xml1:tokenName "SystemLiteral" ;
+    cov:clauseNumber "NT-11" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_PubidLiteral a xml1:GrammarSymbol ;
+    rdfs:label "PubidLiteral"@en ;
+    skos:definition "A public-identifier literal is a quoted public identifier."@en ;
+    xml1:tokenName "PubidLiteral" ;
+    cov:clauseNumber "NT-12" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_PubidChar a xml1:GrammarSymbol ;
+    rdfs:label "PubidChar"@en ;
+    skos:definition "A public-identifier character is a character admitted in a public identifier."@en ;
+    xml1:tokenName "PubidChar" ;
+    cov:clauseNumber "NT-13" ;
+    cov:clauseNumber "2.3" .
+
+xml1:GS_CharData a xml1:GrammarSymbol ;
+    rdfs:label "CharData"@en ;
+    skos:definition "Character data is element text that is not markup and that does not contain the CDATA-section closer."@en ;
+    xml1:tokenName "CharData" ;
+    cov:clauseNumber "NT-14" ;
+    cov:clauseNumber "2.4" .
+
+xml1:GS_Comment a xml1:GrammarSymbol ;
+    rdfs:label "Comment"@en ;
+    skos:definition "A comment is markup between comment delimiters. For compatibility it does not contain two consecutive hyphens, and parameter-entity references are not recognized inside it."@en ;
+    xml1:tokenName "Comment" ;
+    cov:clauseNumber "NT-15" ;
+    cov:clauseNumber "2.5" .
+
+xml1:GS_PI a xml1:GrammarSymbol ;
+    rdfs:label "PI"@en ;
+    skos:definition "A processing instruction is markup that carries a target and optional data for an application."@en ;
+    xml1:tokenName "PI" ;
+    cov:clauseNumber "NT-16" ;
+    cov:clauseNumber "2.6" .
+
+xml1:GS_PITarget a xml1:GrammarSymbol ;
+    rdfs:label "PITarget"@en ;
+    skos:definition "A processing-instruction target is a name. The spelling xml, in any mixture of case, is not a legal target because that spelling introduces the XML declaration."@en ;
+    xml1:tokenName "PITarget" ;
+    cov:clauseNumber "NT-17" ;
+    cov:clauseNumber "2.6" .
+
+xml1:GS_CDSect a xml1:GrammarSymbol ;
+    rdfs:label "CDSect"@en ;
+    skos:definition "A CDATA section is a delimited span in which markup is not recognized."@en ;
+    xml1:tokenName "CDSect" ;
+    cov:clauseNumber "NT-18" ;
+    cov:clauseNumber "2.7" .
+
+xml1:GS_CDStart a xml1:GrammarSymbol ;
+    rdfs:label "CDStart"@en ;
+    skos:definition "The CDATA opener is the fixed delimiter that begins a CDATA section."@en ;
+    xml1:tokenName "CDStart" ;
+    cov:clauseNumber "NT-19" ;
+    cov:clauseNumber "2.7" .
+
+xml1:GS_CData a xml1:GrammarSymbol ;
+    rdfs:label "CData"@en ;
+    skos:definition "CDATA content is the text inside a CDATA section, excluding the closer."@en ;
+    xml1:tokenName "CData" ;
+    cov:clauseNumber "NT-20" ;
+    cov:clauseNumber "2.7" .
+
+xml1:GS_CDEnd a xml1:GrammarSymbol ;
+    rdfs:label "CDEnd"@en ;
+    skos:definition "The CDATA closer is the fixed delimiter that ends a CDATA section."@en ;
+    xml1:tokenName "CDEnd" ;
+    cov:clauseNumber "NT-21" ;
+    cov:clauseNumber "2.7" .
+
+xml1:GS_prolog a xml1:GrammarSymbol ;
+    rdfs:label "prolog"@en ;
+    skos:definition "A prolog is the optional XML declaration, miscellaneous markup, an optional document type declaration, and further miscellaneous markup."@en ;
+    xml1:tokenName "prolog" ;
+    cov:clauseNumber "NT-22" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_XMLDecl a xml1:GrammarSymbol ;
+    rdfs:label "XMLDecl"@en ;
+    skos:definition "An XML declaration opens the document entity. It states version 1.0 and may state an encoding and a standalone flag."@en ;
+    xml1:tokenName "XMLDecl" ;
+    cov:clauseNumber "NT-23" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_VersionInfo a xml1:GrammarSymbol ;
+    rdfs:label "VersionInfo"@en ;
+    skos:definition "Version information is the version equation in an XML declaration or a text declaration."@en ;
+    xml1:tokenName "VersionInfo" ;
+    cov:clauseNumber "NT-24" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_Eq a xml1:GrammarSymbol ;
+    rdfs:label "Eq"@en ;
+    skos:definition "An equals clause is optional white space around an equals sign."@en ;
+    xml1:tokenName "Eq" ;
+    cov:clauseNumber "NT-25" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_VersionNum a xml1:GrammarSymbol ;
+    rdfs:label "VersionNum"@en ;
+    skos:definition "The version token of this edition is the literal 1.0."@en ;
+    xml1:tokenName "VersionNum" ;
+    cov:clauseNumber "NT-26" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_Misc a xml1:GrammarSymbol ;
+    rdfs:label "Misc"@en ;
+    skos:definition "Miscellaneous markup is a comment, a processing instruction, or white space."@en ;
+    xml1:tokenName "Misc" ;
+    cov:clauseNumber "NT-27" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_doctypedecl a xml1:GrammarSymbol ;
+    rdfs:label "doctypedecl"@en ;
+    skos:definition "A document type declaration names the root element type and may identify an external subset and enclose an internal subset."@en ;
+    xml1:tokenName "doctypedecl" ;
+    cov:clauseNumber "NT-28" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_DeclSep a xml1:GrammarSymbol ;
+    rdfs:label "DeclSep"@en ;
+    skos:definition "A declaration separator in the internal subset is a parameter-entity reference or white space."@en ;
+    xml1:tokenName "DeclSep" ;
+    cov:clauseNumber "NT-28a" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_intSubset a xml1:GrammarSymbol ;
+    rdfs:label "intSubset"@en ;
+    skos:definition "An internal subset is the markup declarations and separators written inside the document type declaration."@en ;
+    xml1:tokenName "intSubset" ;
+    cov:clauseNumber "NT-28b" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_markupdecl a xml1:GrammarSymbol ;
+    rdfs:label "markupdecl"@en ;
+    skos:definition "A markup declaration is an element, attribute-list, entity, or notation declaration, a processing instruction, a comment, or a parameter-entity reference where the grammar allows one."@en ;
+    xml1:tokenName "markupdecl" ;
+    cov:clauseNumber "NT-29" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_extSubset a xml1:GrammarSymbol ;
+    rdfs:label "extSubset"@en ;
+    skos:definition "An external subset is an optional text declaration followed by declarations that match the external-subset grammar."@en ;
+    xml1:tokenName "extSubset" ;
+    cov:clauseNumber "NT-30" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_extSubsetDecl a xml1:GrammarSymbol ;
+    rdfs:label "extSubsetDecl"@en ;
+    skos:definition "An external-subset declaration is a markup declaration, a conditional section, or a declaration separator."@en ;
+    xml1:tokenName "extSubsetDecl" ;
+    cov:clauseNumber "NT-31" ;
+    cov:clauseNumber "2.8" .
+
+xml1:GS_SDDecl a xml1:GrammarSymbol ;
+    rdfs:label "SDDecl"@en ;
+    skos:definition "A standalone document declaration is the standalone equation, whose value is yes or no."@en ;
+    xml1:tokenName "SDDecl" ;
+    cov:clauseNumber "NT-32" ;
+    cov:clauseNumber "2.9" .

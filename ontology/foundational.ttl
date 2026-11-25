@@ -1,0 +1,369 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML Foundational Alignment"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """
+        Phase 1 spine for XML 1.0 (Fifth Edition, 26 November 2008).
+
+        REFERENCE DECISIONS, fixed before the axioms below.
+        This module imports gUFO and the markup middle ontology. It does
+        not import https://hiltonroscoe.com/ns/gufo/sgml#. XML rejects SGML constraints
+        (omitted tags, the SGML declaration, CONCUR, rank, DATATAG),
+        so an XML class is not a subclass of the SGML class of the
+        same idea. Each shared idea gets a new IRI here. The optional
+        alignment module (ontology/alignment-sgml.ttl) is the only
+        file that imports both ontologies and asserts xml1:alignsWith.
+        ISO 8879 is a cited document, not a parent ontology. Appendix C's
+        non-normative "should" is not encoded as a subclass.
+
+        Document, element, attribute, entity, notation, content model,
+        document type, markup declaration, DTD, parse, and conformance
+        stay in this namespace. The markup ontology owns the publication,
+        the constraint, and the violation. XML-only categories are marked
+        on the class.
+
+        TYPE/TOKEN. ElementType categorizes Element. DocumentType
+        categorizes Document. A specific type is a punned IRI: instance
+        of the powertype and subclass of the base. Both facets are
+        asserted. HermiT does not infer one from the other. Powertypes
+        are gufo:Type, not gufo:Kind, because the domain of
+        gufo:categorizes excludes first-order concrete-individual types.
+
+        gUFO 1.0.0 has no UFO-C categories. Processor and application
+        specialize gufo:Object in this ontology.
+
+        Definitions are original wording. Clause numbers and token names
+        are factual references. No verbatim recommendation text.
+    """@en .
+
+# ---------------------------------------------------------------------------
+# Annotation properties
+# ---------------------------------------------------------------------------
+
+cov:clauseNumber a owl:AnnotationProperty ;
+    rdfs:label "clause number"@en ;
+    rdfs:comment "Factual reference to a section, production id, constraint id, or erratum id of XML 1.0 Fifth Edition."@en .
+
+xml1:tokenName a owl:AnnotationProperty ;
+    rdfs:label "token name"@en ;
+    rdfs:comment "Factual grammar-symbol name, such as document, Char, or STag."@en .
+
+xml1:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quote"@en ;
+    rdfs:comment "Development-only quote slot. Never used in committed files. Stripped by the publication transform."@en .
+
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+
+xml1:isAttributeOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:label "is attribute of"@en ;
+    skos:definition "Relates an attribute to the element it qualifies."@en ;
+    rdfs:domain xml1:Attribute ;
+    rdfs:range xml1:Element ;
+    cov:clauseNumber "3.1" .
+
+xml1:declares a owl:ObjectProperty ;
+    rdfs:label "declares"@en ;
+    skos:definition "Relates a document type definition to a type-level construct it specifies."@en ;
+    rdfs:domain xml1:DTD ;
+    cov:clauseNumber "2.8" .
+
+xml1:hasDocumentType a owl:ObjectProperty ;
+    rdfs:label "has document type"@en ;
+    skos:definition "Relates a document to the one document type that classifies it. This is the powertype link. It does not require a document type declaration to be present in the prolog."@en ;
+    rdfs:domain xml1:Document ;
+    rdfs:range xml1:DocumentType ;
+    cov:clauseNumber "2.0" .
+
+xml1:hasElementType a owl:ObjectProperty ;
+    rdfs:label "has element type"@en ;
+    skos:definition "Relates an element to the one element type named by its tags."@en ;
+    rdfs:domain xml1:Element ;
+    rdfs:range xml1:ElementType ;
+    cov:clauseNumber "3.0" .
+
+xml1:hasDocumentElement a owl:ObjectProperty ;
+    rdfs:label "has document element"@en ;
+    skos:definition "Relates a document to its single root element."@en ;
+    rdfs:domain xml1:Document ;
+    rdfs:range xml1:RootElement ;
+    cov:clauseNumber "2.1" .
+
+# ---------------------------------------------------------------------------
+# Terminology (1.2) — XML-specific normative vocabulary
+# ---------------------------------------------------------------------------
+
+xml1:Error a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "Error"@en ;
+    skos:definition "A situation in which a rule of this recommendation is violated and the specification assigns no result. Conforming software may detect it and may recover."@en ;
+    cov:clauseNumber "1.2" .
+
+xml1:FatalError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xml1:Error ;
+    rdfs:label "Fatal error"@en ;
+    skos:definition "An error that a conforming processor must detect and report. After it, the processor must not continue normal delivery of character data and logical structure."@en ;
+    cov:clauseNumber "1.2" .
+
+xml1:AtUserOption a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "At user option"@en ;
+    skos:definition "A mode of a prescription: conforming software may or must behave as described, and if it does, it must let a user enable or disable that behavior."@en ;
+    cov:clauseNumber "1.2" .
+
+xml1:ValidityConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "Validity constraint"@en ;
+    skos:definition "A rule that applies to every valid XML document. A violation is an error. A validating processor must report it at user option."@en ;
+    cov:clauseNumber "1.2" .
+
+xml1:WellFormednessConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "Well-formedness constraint"@en ;
+    skos:definition "A rule that applies to every well-formed XML document. A violation is a fatal error."@en ;
+    cov:clauseNumber "1.2" ;
+    owl:disjointWith xml1:ValidityConstraint .
+
+xml1:Match a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Match"@en ;
+    skos:definition "Identity of two strings or names with no case folding; membership of a string in the language of a production; or conformity of an element to its declaration under the element-valid rule."@en ;
+    cov:clauseNumber "1.2" .
+
+xml1:ForCompatibility a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "For compatibility"@en ;
+    skos:definition "A marker on a feature included so that XML stays compatible with SGML. The marker does not import SGML classes."@en ;
+    cov:clauseNumber "1.2" .
+
+xml1:ForInteroperability a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "For interoperability"@en ;
+    skos:definition "A marker on a non-binding recommendation aimed at SGML processors that predate the WebSGML adaptations. It does not import SGML classes."@en ;
+    cov:clauseNumber "1.2" ;
+    owl:disjointWith xml1:ForCompatibility .
+
+# ---------------------------------------------------------------------------
+# Spine — instance level
+# ---------------------------------------------------------------------------
+
+# Generic candidate.
+xml1:Document a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasDocumentElement ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:RootElement
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasDocumentType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:DocumentType
+    ] ;
+    rdfs:label "Document"@en ;
+    skos:definition "A data object that is well-formed in the sense of this recommendation: it matches the document production, meets every well-formedness constraint, and every parsed entity it refers to is well-formed. Validity is a further, optional situation."@en ;
+    cov:clauseNumber "1.0" ;
+    cov:clauseNumber "2.0" ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Generic candidate. Not a subclass of an SGML document. Section 1 introduces the class of data objects; section 2 defines well-formedness."@en .
+
+# Generic candidate.
+xml1:Element a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasElementType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:ElementType
+    ] ;
+    rdfs:label "Element"@en ;
+    skos:definition "A node of the logical tree, delimited by a start-tag and an end-tag or by an empty-element tag, and classified by exactly one element type. Tags are not omitted."@en ;
+    cov:clauseNumber "3.0" ;
+    rdfs:comment "Generic candidate. Not a subclass of an SGML element. Omitted tags, CONCUR, and rank are not available."@en .
+
+xml1:RootElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasParent ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "Root element"@en ;
+    skos:definition "The one element of a document that is not in the content of any other element."@en ;
+    cov:clauseNumber "2.1" .
+
+xml1:NonRootElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:hasParent ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:Element
+    ] ;
+    owl:disjointWith xml1:RootElement ;
+    rdfs:label "Non-root element"@en ;
+    skos:definition "An element that has exactly one parent element."@en ;
+    cov:clauseNumber "2.1" .
+
+xml1:hasParent a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:isComponentOf ;
+    rdfs:label "has parent"@en ;
+    skos:definition "Relates a non-root element to the unique element in whose content it sits directly."@en ;
+    rdfs:domain xml1:NonRootElement ;
+    rdfs:range xml1:Element ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "The child is the component. The parent is the functional complex."@en .
+
+# Generic candidate. An attribute is a non-measurable aspect of an element.
+xml1:Attribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "Attribute"@en ;
+    skos:definition "A named quality of an element, other than its type and its content, that inheres in that element."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Generic candidate. The XML attribute grammar is not the SGML attribute grammar. The mode is not measurable. xml1:AttributeValue is the quality that inheres in it."@en .
+
+xml1:isValueOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:label "is value of"@en ;
+    skos:definition "Relates an attribute value to the one attribute it qualifies."@en ;
+    rdfs:domain xml1:AttributeValue ;
+    rdfs:range xml1:Attribute ;
+    cov:clauseNumber "3.1" .
+
+xml1:AttributeValue a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xml1:isValueOf ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xml1:Attribute
+    ] ;
+    rdfs:label "Attribute value"@en ;
+    skos:definition "The measurable value of one attribute. One value class covers every attribute name."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "A Kind of quality. It inheres in the attribute mode, and the attribute inheres in the element."@en .
+
+# Generic candidate.
+xml1:Entity a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "Entity"@en ;
+    skos:definition "A storage unit of an XML document. It has content and, except for the document entity, a name."@en ;
+    cov:clauseNumber "4.0" ;
+    rdfs:comment "Generic candidate. XML entity kinds (parsed, unparsed, general, parameter) are not the SGML entity taxonomy."@en .
+
+# Generic candidate.
+xml1:MarkupDeclaration a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xml1:Entity ;
+    rdfs:label "Markup declaration"@en ;
+    skos:definition "Markup that declares an element type, an attribute list, an entity, or a notation, or that is a document type declaration."@en ;
+    cov:clauseNumber "2.8" ;
+    rdfs:comment "Generic candidate. There is no SGML declaration in XML."@en .
+
+# Generic candidate.
+xml1:DTD a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "Document type definition"@en ;
+    skos:definition "The grammar assembled from a document type declaration: its internal subset, and its external subset when read."@en ;
+    cov:clauseNumber "2.8" ;
+    rdfs:comment "Generic candidate. The XML DTD vocabulary is smaller than the SGML DTD vocabulary."@en .
+
+# Spec-specific participants named in section 1.
+xml1:XMLProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "XML processor"@en ;
+    skos:definition "A software module that reads XML documents and provides access to their content and structure on behalf of an application."@en ;
+    cov:clauseNumber "1.0" ;
+    owl:disjointWith xml1:Application ;
+    rdfs:comment "XML-specific. gUFO has no UFO-C social categories; this Kind specializes gufo:Object."@en .
+
+xml1:Application a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "Application"@en ;
+    skos:definition "The module on whose behalf an XML processor reads a document."@en ;
+    cov:clauseNumber "1.0" ;
+    rdfs:comment "XML-specific. gUFO has no UFO-C social categories; this Kind specializes gufo:Object."@en .
+
+# ---------------------------------------------------------------------------
+# Abstract individuals
+# ---------------------------------------------------------------------------
+
+# Generic candidate.
+xml1:Notation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Notation"@en ;
+    skos:definition "A named interpretation of unparsed entity content or of an element's content, identified by a notation declaration."@en ;
+    cov:clauseNumber "4.7" ;
+    rdfs:comment "Generic candidate. The XML notation declaration does not carry SGML notation attribute lists."@en .
+
+# Generic candidate.
+xml1:ContentModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Content model"@en ;
+    skos:definition "The pattern of element content or mixed content associated with an element type. XML content models have no inclusions or exclusions."@en ;
+    cov:clauseNumber "3.2.1" ;
+    rdfs:comment "Generic candidate. Determinism of the model is a regular-language property recorded on leaf 3.2.1-det; the tree of particles is encoded in the logical module."@en .
+
+xml1:GrammarSymbol a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Grammar symbol"@en ;
+    skos:definition "A symbol of the XML grammar. Each production of the Fifth Edition is an individual of this class."@en ;
+    cov:clauseNumber "6" .
+
+# ---------------------------------------------------------------------------
+# Events and situations
+# ---------------------------------------------------------------------------
+
+# Generic candidate.
+xml1:Parse a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "Parse"@en ;
+    skos:definition "An event in which an XML processor reads a document and reports structure to an application, within the behavior this recommendation requires."@en ;
+    cov:clauseNumber "5.1" ;
+    rdfs:comment "Generic candidate. This is not an SGML parse: there is no delimiter-recognition mode and no SGML declaration to initialize."@en .
+
+# Generic candidate.
+xml1:Conformance a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "Conformance"@en ;
+    skos:definition "A situation that obtains when a document or a processor meets the provisions of this recommendation that apply to it."@en ;
+    cov:clauseNumber "5.1" ;
+    rdfs:comment "Generic candidate. XML conformance is well-formedness plus, for validating processors, validity. It is not SGML clause 15."@en .
+
+# ---------------------------------------------------------------------------
+# Powertypes
+# ---------------------------------------------------------------------------
+
+# Generic candidate. Higher-order type, not a Kind.
+xml1:DocumentType a owl:Class , gufo:Type ;
+    gufo:categorizes xml1:Document ;
+    rdfs:label "Document type"@en ;
+    skos:definition "A type of documents. A specific document type is an instance of this class and a subclass of Document."@en ;
+    cov:clauseNumber "2.8" ;
+    rdfs:comment "Powertype. Both punning facets are asserted on each specific type. Not an SGML document type."@en .
+
+# Generic candidate. Higher-order type, not a Kind.
+xml1:ElementType a owl:Class , gufo:Type ;
+    gufo:categorizes xml1:Element ;
+    rdfs:label "Element type"@en ;
+    skos:definition "A type of elements sharing a name and, when declared, a content specification and attribute definitions."@en ;
+    cov:clauseNumber "3.2.0" ;
+    rdfs:comment "Powertype. Both punning facets are asserted on each specific type. Not an SGML element type."@en .

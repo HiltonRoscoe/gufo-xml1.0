@@ -1,0 +1,261 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#conformance> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xml#physical> , <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML conformance, notation, references, and errata"@en ;
+    dct:created "2026-11-18"^^xsd:date ;
+    rdfs:comment """
+        Phase 5. Sections 5 and 6, Appendices A and B, and the Fifth Edition
+        errata. Does not import the SGML ontology. ISO 8879, WebSGML, and
+        Clark's note are individuals of ReferencedDocument. Erratum S01 is
+        not applied to the grammar. xml1:amends specializes markup:amends.
+        A recommendation is a SubKind of markup:Recommendation. A cited
+        document is a role of markup:NormativePublication, not a second Kind.
+    """@en .
+
+xml1:ValidatingProcessor a owl:Class , gufo:Role ;
+    rdfs:subClassOf xml1:XMLProcessor ;
+    rdfs:label "Validating processor"@en ;
+    skos:definition "A processor that reads the whole DTD and reports violations of the validity constraints as well as failures of well-formedness."@en ;
+    cov:clauseNumber "5.1" ;
+    rdfs:comment "A role of the processor Kind. Not a SubKind, and not a subclass of the non-validating role. There is no disjoint union over all processors."@en .
+
+xml1:NonValidatingProcessor a owl:Class , gufo:Role ;
+    rdfs:subClassOf xml1:XMLProcessor ;
+    owl:disjointWith xml1:ValidatingProcessor ;
+    rdfs:label "Non-validating processor"@en ;
+    skos:definition "A processor that checks well-formedness and reads the internal subset. It is not required to read external parameter entities or the external subset, and it must not report as valid a document that depends on what it did not read."@en ;
+    cov:clauseNumber "5.1" ;
+    rdfs:comment "A role of the processor Kind. Disjoint with the validating role, but not every processor is one or the other by a covering union."@en .
+
+xml1:ValidDocument a owl:Class , gufo:Role ;
+    rdfs:subClassOf xml1:Document ;
+    rdfs:label "Valid document"@en ;
+    skos:definition "An XML document that, in relation to a DTD, meets the validity constraints. A document with no DTD is still an XML document."@en ;
+    cov:clauseNumber "5.1" ;
+    rdfs:comment "A role of the document Kind. Validity depends on a DTD, so it is not a SubKind. Being a document does not imply this role."@en .
+
+xml1:ProcessorUse a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Processor behavior toward the application"@en ;
+    skos:definition "The information a processor passes to an application: character data, the logical structure, and, for a validating processor, which white space in element content is insignificant."@en ;
+    cov:clauseNumber "5.2" .
+
+xml1:SpecificationDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "Specification document"@en ;
+    skos:definition "A document that states this recommendation or an erratum to it. gUFO has no UFO-C social categories, so the class specializes gufo:Object."@en ;
+    cov:clauseNumber "1.0" ;
+    rdfs:comment "Not its own Kind. A SubKind of the one publication Kind."@en .
+
+xml1:Recommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:SpecificationDocument , markup:Recommendation ;
+    rdfs:label "Recommendation"@en ;
+    skos:definition "The in-force W3C Recommendation that this ontology models."@en ;
+    cov:clauseNumber "1.0" .
+
+xml1:Erratum a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:SpecificationDocument , markup:Erratum ;
+    owl:disjointWith xml1:Recommendation ;
+    rdfs:label "Erratum"@en ;
+    skos:definition "A published correction to the recommendation. A substantive erratum is not part of the in-force text until a Call for Review approves it."@en .
+
+xml1:amends a owl:ObjectProperty ;
+    rdfs:subPropertyOf markup:amends ;
+    rdfs:label "amends"@en ;
+    skos:definition "Relates an erratum of this recommendation to the recommendation it corrects. It is not an SGML corrigendum property."@en ;
+    rdfs:domain xml1:Erratum ;
+    rdfs:range xml1:Recommendation .
+
+xml1:inForce a owl:DatatypeProperty ;
+    rdfs:label "in force"@en ;
+    skos:definition "True when the erratum has been adopted into the normative text. Both Fifth Edition errata are false."@en ;
+    rdfs:domain xml1:Erratum ;
+    rdfs:range xsd:boolean .
+
+xml1:XML10FifthEdition a xml1:Recommendation ;
+    owl:sameAs markup:xml10FifthEdition ;
+    rdfs:label "XML 1.0 Fifth Edition"@en ;
+    skos:definition "The W3C Recommendation of 26 November 2008. The in-force text includes the 7 February 2013 replacement of two broken RFC links and does not include erratum S01 or the normalization note from erratum E01."@en ;
+    cov:clauseNumber "1.0" .
+
+xml1:ErratumS01 a xml1:Erratum ;
+    xml1:amends xml1:XML10FifthEdition ;
+    xml1:inForce false ;
+    rdfs:label "S01"@en ;
+    skos:definition "The substantive erratum of 9 January 2013 that would narrow which names beginning with the letters x-m-l are reserved. It is not in force, and the grammar in this ontology keeps the Fifth Edition reservation."@en ;
+    cov:clauseNumber "ERR-S01" .
+
+xml1:ErratumE01 a xml1:Erratum ;
+    xml1:amends xml1:XML10FifthEdition ;
+    xml1:inForce false ;
+    rdfs:label "E01"@en ;
+    skos:definition "The editorial erratum of 16 September 2009 that suggests a note on canonically equivalent Unicode sequences. It adds no well-formedness constraint, and it is not applied as one."@en ;
+    cov:clauseNumber "ERR-E01" .
+
+xml1:ReferencedDocument a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    owl:equivalentClass markup:ReferencedPublication ;
+    rdfs:label "Referenced document"@en ;
+    skos:definition "A document named in Appendix A. Citing it does not import its classes. gUFO has no UFO-C categories, so the class specializes gufo:Object."@en ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseNumber "A.2" ;
+    rdfs:comment "The cited-publication role. The asserted superclass is the publication Kind, not another role. Not a Kind."@en .
+
+xml1:refIANACharters a xml1:ReferencedDocument ;
+    rdfs:label "IANA character sets"@en ;
+    skos:definition "The normative registry of character-set names used by encoding declarations."@en ;
+    cov:clauseNumber "A.1" .
+xml1:refRFC2119 a xml1:ReferencedDocument ;
+    rdfs:label "IETF RFC 2119"@en ;
+    skos:definition "The normative definition of the requirement words this recommendation uses."@en ;
+    cov:clauseNumber "A.1" .
+xml1:refBCP47 a xml1:ReferencedDocument ;
+    rdfs:label "IETF BCP 47"@en ;
+    skos:definition "The normative language-tag rules cited for xml:lang, made of RFC 4646 and RFC 4647. The 2013 link repair points at these RFC texts."@en ;
+    cov:clauseNumber "A.1" .
+xml1:refRFC3986 a xml1:ReferencedDocument ;
+    rdfs:label "IETF RFC 3986"@en ;
+    skos:definition "The normative URI syntax cited for system identifiers."@en ;
+    cov:clauseNumber "A.1" .
+xml1:refISO10646 a xml1:ReferencedDocument ;
+    rdfs:label "ISO/IEC 10646"@en ;
+    skos:definition "The normative universal character-set standard, cited as amended."@en ;
+    cov:clauseNumber "A.1" .
+xml1:refISO10646_2000 a xml1:ReferencedDocument ;
+    rdfs:label "ISO/IEC 10646:2000"@en ;
+    skos:definition "The dated part of ISO/IEC 10646 cited alongside the amended reference."@en ;
+    cov:clauseNumber "A.1" .
+xml1:refUnicode a xml1:ReferencedDocument ;
+    rdfs:label "Unicode 5.0.0"@en ;
+    skos:definition "The normative Unicode version cited by this edition."@en ;
+    cov:clauseNumber "A.1" .
+xml1:refUnicodeNormalization a xml1:ReferencedDocument ;
+    rdfs:label "Unicode normalization forms"@en ;
+    skos:definition "The normative Unicode technical report on normalization forms."@en ;
+    cov:clauseNumber "A.1" .
+
+xml1:refISO8879 a xml1:ReferencedDocument ;
+    owl:sameAs markup:iso8879 ;
+    rdfs:label "ISO 8879"@en ;
+    skos:definition "The SGML standard named as a non-normative reference. This ontology cites it and does not import it. An XML document is not classified as an SGML document."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refWebSGML a xml1:ReferencedDocument ;
+    owl:sameAs markup:iso8879cor2 ;
+    rdfs:label "WebSGML"@en ;
+    skos:definition "ISO 8879:1986 technical corrigendum 2, named as a non-normative reference for the SGML adaptations that interoperability remarks allude to."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refClark a xml1:ReferencedDocument ;
+    rdfs:label "Clark comparison of SGML and XML"@en ;
+    skos:definition "The W3C note that compares SGML and XML. Appendix C points to it. This ontology does not encode that note as subclass axioms."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refAho a xml1:ReferencedDocument ;
+    rdfs:label "Aho, Sethi, and Ullman"@en ;
+    skos:definition "The compilers text cited as a non-normative reference for grammar terminology."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refBruggemannKlein a xml1:ReferencedDocument ;
+    rdfs:label "Brüggemann-Klein"@en ;
+    skos:definition "The habilitation cited as a non-normative reference for document-grammar models."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refBruggemannKleinWood a xml1:ReferencedDocument ;
+    rdfs:label "Brüggemann-Klein and Wood"@en ;
+    skos:definition "The paper on deterministic regular languages cited from the non-normative discussion of content-model determinism."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refIANALangcodes a xml1:ReferencedDocument ;
+    rdfs:label "IANA language tag registry"@en ;
+    skos:definition "The non-normative registry of language tags."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refRFC2141 a xml1:ReferencedDocument ;
+    rdfs:label "IETF RFC 2141"@en ;
+    skos:definition "The URN syntax cited as a non-normative reference."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refRFC3023 a xml1:ReferencedDocument ;
+    rdfs:label "IETF RFC 3023"@en ;
+    skos:definition "The XML media types cited as a non-normative reference."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refRFC2781 a xml1:ReferencedDocument ;
+    rdfs:label "IETF RFC 2781"@en ;
+    skos:definition "The UTF-16 encoding of ISO 10646 cited as a non-normative reference."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refISO639 a xml1:ReferencedDocument ;
+    rdfs:label "ISO 639"@en ;
+    skos:definition "The language-code standard cited as a non-normative reference."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refISO3166 a xml1:ReferencedDocument ;
+    rdfs:label "ISO 3166"@en ;
+    skos:definition "The country-code standard cited as a non-normative reference."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refISO10744 a xml1:ReferencedDocument ;
+    owl:sameAs markup:iso10744 ;
+    rdfs:label "ISO/IEC 10744"@en ;
+    skos:definition "HyTime, cited as a non-normative reference. This ontology does not import it."@en ;
+    cov:clauseNumber "A.2" .
+xml1:refXMLNames a xml1:ReferencedDocument ;
+    rdfs:label "Namespaces in XML"@en ;
+    skos:definition "The namespaces recommendation cited as a non-normative reference. Namespace constraints are not axioms of XML 1.0."@en ;
+    cov:clauseNumber "A.2" .
+
+xml1:OrphanedNameCharacterClass a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Orphaned name-character class"@en ;
+    skos:definition "A character-class production retained in Appendix B. The Fifth Edition no longer uses these productions to decide name characters, and a later edition may remove them."@en ;
+    cov:clauseNumber "B" .
+
+xml1:GS_Letter a xml1:GrammarSymbol ;
+    a xml1:OrphanedNameCharacterClass ;
+    rdfs:label "Letter"@en ;
+    skos:definition "An orphaned character-class production for a letter. Appendix B no longer decides which characters are name characters."@en ;
+    xml1:tokenName "Letter" ;
+    cov:clauseNumber "NT-84" ;
+    cov:clauseNumber "B" .
+
+xml1:GS_BaseChar a xml1:GrammarSymbol ;
+    a xml1:OrphanedNameCharacterClass ;
+    rdfs:label "BaseChar"@en ;
+    skos:definition "An orphaned character-class production for base characters. Appendix B no longer decides which characters are name characters."@en ;
+    xml1:tokenName "BaseChar" ;
+    cov:clauseNumber "NT-85" ;
+    cov:clauseNumber "B" .
+
+xml1:GS_Ideographic a xml1:GrammarSymbol ;
+    a xml1:OrphanedNameCharacterClass ;
+    rdfs:label "Ideographic"@en ;
+    skos:definition "An orphaned character-class production for ideographs. Appendix B no longer decides which characters are name characters."@en ;
+    xml1:tokenName "Ideographic" ;
+    cov:clauseNumber "NT-86" ;
+    cov:clauseNumber "B" .
+
+xml1:GS_CombiningChar a xml1:GrammarSymbol ;
+    a xml1:OrphanedNameCharacterClass ;
+    rdfs:label "CombiningChar"@en ;
+    skos:definition "An orphaned character-class production for combining marks. Appendix B no longer decides which characters are name characters."@en ;
+    xml1:tokenName "CombiningChar" ;
+    cov:clauseNumber "NT-87" ;
+    cov:clauseNumber "B" .
+
+xml1:GS_Digit a xml1:GrammarSymbol ;
+    a xml1:OrphanedNameCharacterClass ;
+    rdfs:label "Digit"@en ;
+    skos:definition "An orphaned character-class production for digits. Appendix B no longer decides which characters are name characters."@en ;
+    xml1:tokenName "Digit" ;
+    cov:clauseNumber "NT-88" ;
+    cov:clauseNumber "B" .
+
+xml1:GS_Extender a xml1:GrammarSymbol ;
+    a xml1:OrphanedNameCharacterClass ;
+    rdfs:label "Extender"@en ;
+    skos:definition "An orphaned character-class production for extender characters. Appendix B no longer decides which characters are name characters."@en ;
+    xml1:tokenName "Extender" ;
+    cov:clauseNumber "NT-89" ;
+    cov:clauseNumber "B" .

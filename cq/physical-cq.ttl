@@ -1,0 +1,79 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Human- and machine-readable competency-question catalog for Phase 4. The
+# executable form of these questions (CqSpec records) lives in
+# PhysicalGateTest; this file is the authoritative catalog (question,
+# SPARQL, expected answer) for review and the LLM ground-truth use case. It is
+# a documentation artifact, not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xml#physical-cq> a owl:Ontology ;
+    dc:title "gUFO-XML Phase 4 Competency Questions"@en ;
+    dct:created "2026-11-18"^^xsd:date .
+
+# CQ-catalog support constructs (plain OWL; not gUFO-mapped — see policy).
+xml1:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xml1:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xml1:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xml1:CQ-one-document-entity a xml1:CompetencyQuestion ;
+    rdfs:label "one-document-entity"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+SELECT ?e WHERE { xml1:memoDoc xml1:hasDocumentEntity ?e }
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-document-entity-has-no-name a xml1:CompetencyQuestion ;
+    rdfs:label "document-entity-has-no-name"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xml1:memoEntity xml1:hasEntityName ?n }
+""" ;
+    xml1:expectedAnswer "0" .
+
+xml1:CQ-five-predefined a xml1:CompetencyQuestion ;
+    rdfs:label "five-predefined"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+SELECT ?e WHERE { ?e a xml1:PredefinedEntity }
+""" ;
+    xml1:expectedAnswer "5" .
+
+xml1:CQ-unparsed-is-not-parsed a xml1:CompetencyQuestion ;
+    rdfs:label "unparsed-is-not-parsed"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xml1:pic a xml1:ParsedEntity }
+""" ;
+    xml1:expectedAnswer "0" .
+
+xml1:CQ-content-parameter-is-not-recognized a xml1:CompetencyQuestion ;
+    rdfs:label "content-parameter-is-not-recognized"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE {
+    xml1:Rule_Content_Parameter xml1:appliesTreatment xml1:TreatmentNotRecognized
+}
+""" ;
+    xml1:expectedAnswer "1" .
+
+xml1:CQ-twenty-five-rules a xml1:CompetencyQuestion ;
+    rdfs:label "twenty-five-rules"@en ;
+    xml1:sparqlQuery """
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+SELECT ?r WHERE { ?r a xml1:TreatmentRule }
+""" ;
+    xml1:expectedAnswer "25" .

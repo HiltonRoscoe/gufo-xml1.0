@@ -1,0 +1,41 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Tree and sequence constraints OWL 2 DL cannot state.
+# Element-parent acyclicity has no leaf of its own. Section 2.1 stays
+# encoded as xml1:Document. Distinct particle positions sit on section
+# 3.2.1, which stays encoded as xml1:ElementContent. Leaf 3.2.1-det
+# stays recorded: follow-set uniqueness is not this shape.
+
+xml1:ElementParentAcyclicity a sh:NodeShape ;
+    sh:targetClass xml1:Element ;
+    xml1:clauseNumber "2.1" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An element must not be an ancestor of itself." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xml1" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xml#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this WHERE { $this xml1:hasParent+ $this . }
+        """ ;
+    ] .
+
+xml1:DistinctParticlePositions a sh:NodeShape ;
+    sh:targetClass xml1:ModelGroup ;
+    xml1:clauseNumber "3.2.1" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Two content particles of one model group must not share a position." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xml1" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xml#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this ?p1 ?p2 WHERE {
+                ?p1 xml1:partOf $this ; xml1:position ?i .
+                ?p2 xml1:partOf $this ; xml1:position ?i .
+                FILTER(?p1 != ?p2)
+            }
+        """ ;
+    ] .

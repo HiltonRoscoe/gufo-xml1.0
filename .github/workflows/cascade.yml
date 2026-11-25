@@ -1,0 +1,20 @@
+name: cascade
+on:
+  repository_dispatch:
+    types: [dep-updated]
+
+concurrency:
+  group: cascade-${{ github.event.client_payload.repo }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/cascade.yml@v1
+    with:
+      dep: ${{ github.event.client_payload.repo }}
+      sha: ${{ github.event.client_payload.sha }}
+    secrets:
+      gufo-token: ${{ secrets.GUFO_TOKEN }}
