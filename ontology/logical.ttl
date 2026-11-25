@@ -44,27 +44,27 @@ xml1:EmptyElemTag a owl:Class , gufo:SubKind ;
     xml1:tokenName "EmptyElemTag" ;
     rdfs:seeAlso xml1:ForInteroperability .
 
-xml1:ContentParticle a owl:Class ;
+xml1:ContentParticle a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
     rdfs:label "Content particle"@en ;
     skos:definition "A node of a content-model tree: an element-type name or a model group, with an occurrence."@en ;
     cov:clauseNumber "3.2.1" ;
     xml1:tokenName "cp" .
 
-xml1:ModelGroup a owl:Class ;
+xml1:ModelGroup a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xml1:ContentParticle ;
     rdfs:label "Model group"@en ;
     skos:definition "A choice or a sequence of content particles. Positions in one group are pairwise distinct; that index constraint is checked by SHACL."@en ;
     cov:clauseNumber "3.2.1" .
 
-xml1:Choice a owl:Class ;
+xml1:Choice a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xml1:ModelGroup ;
     rdfs:label "Choice group"@en ;
     skos:definition "A model group in which one of the member particles occurs."@en ;
     cov:clauseNumber "3.2.1" ;
     xml1:tokenName "choice" .
 
-xml1:Sequence a owl:Class ;
+xml1:Sequence a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xml1:ModelGroup ;
     owl:disjointWith xml1:Choice ;
     rdfs:label "Sequence group"@en ;
@@ -73,7 +73,7 @@ xml1:Sequence a owl:Class ;
     xml1:tokenName "seq" ;
     rdfs:seeAlso xml1:ForInteroperability .
 
-xml1:ElementToken a owl:Class ;
+xml1:ElementToken a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xml1:ContentParticle ;
     owl:disjointWith xml1:ModelGroup ;
     rdfs:label "Element token"@en ;
@@ -94,7 +94,7 @@ xml1:position a owl:DatatypeProperty ;
     rdfs:range xsd:positiveInteger ;
     cov:clauseNumber "3.2.1" .
 
-xml1:OccurrenceIndicator a owl:Class ;
+xml1:OccurrenceIndicator a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [ a owl:Class ; owl:oneOf ( xml1:occExactlyOne xml1:occOptional xml1:occZeroOrMore xml1:occOneOrMore ) ] ;
     rdfs:subClassOf gufo:AbstractIndividual ;
     rdfs:label "Occurrence indicator"@en ;
@@ -111,19 +111,19 @@ xml1:hasOccurrence a owl:ObjectProperty ;
     rdfs:range xml1:OccurrenceIndicator ;
     cov:clauseNumber "3.2.1" .
 
-xml1:EmptyContent a owl:Class ;
+xml1:EmptyContent a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xml1:ContentModel ;
     rdfs:label "EMPTY"@en ;
     skos:definition "The content specification that admits no content."@en ;
     cov:clauseNumber "3.2.0" .
 
-xml1:AnyContent a owl:Class ;
+xml1:AnyContent a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xml1:ContentModel ;
     rdfs:label "ANY"@en ;
     skos:definition "The content specification that admits any mixture of character data and declared element types."@en ;
     cov:clauseNumber "3.2.0" .
 
-xml1:ElementContent a owl:Class ;
+xml1:ElementContent a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xml1:ContentModel ;
     rdfs:label "Element content"@en ;
     skos:definition "A content specification whose root is a choice or a sequence of element particles. White space in element content may be reported as insignificant by a validating processor."@en ;
@@ -131,7 +131,7 @@ xml1:ElementContent a owl:Class ;
     rdfs:seeAlso xml1:ForCompatibility ;
     rdfs:comment "Follow-set uniqueness is not expressed here. It is recorded on leaf 3.2.1-det."@en .
 
-xml1:MixedContent a owl:Class ;
+xml1:MixedContent a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xml1:ContentModel , xml1:ModelGroup ;
     rdfs:label "Mixed content"@en ;
     skos:definition "A content specification that admits character data and a set of named element types."@en ;
@@ -239,7 +239,7 @@ xml1:definesAttributeFor a owl:ObjectProperty ;
     rdfs:range xml1:ElementType ;
     cov:clauseNumber "3.3.0" .
 
-xml1:AttributeType a owl:Class ;
+xml1:AttributeType a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [
         a owl:Class ;
         owl:oneOf (
@@ -254,14 +254,14 @@ xml1:AttributeType a owl:Class ;
     cov:clauseNumber "3.3.1" ;
     xml1:tokenName "AttType" .
 
-xml1:StringAttributeKind a owl:Class ;
+xml1:StringAttributeKind a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [ a owl:Class ; owl:oneOf ( xml1:kindCDATA ) ] ;
     rdfs:subClassOf xml1:AttributeType ;
     rdfs:label "String attribute kind"@en ;
     cov:clauseNumber "3.3.1" ;
     xml1:tokenName "StringType" .
 
-xml1:TokenizedAttributeKind a owl:Class ;
+xml1:TokenizedAttributeKind a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [
         a owl:Class ;
         owl:oneOf ( xml1:kindID xml1:kindIDREF xml1:kindIDREFS xml1:kindENTITY xml1:kindENTITIES xml1:kindNMTOKEN xml1:kindNMTOKENS )
@@ -271,7 +271,7 @@ xml1:TokenizedAttributeKind a owl:Class ;
     cov:clauseNumber "3.3.1" ;
     xml1:tokenName "TokenizedType" .
 
-xml1:EnumeratedAttributeKind a owl:Class ;
+xml1:EnumeratedAttributeKind a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [ a owl:Class ; owl:oneOf ( xml1:kindNOTATION xml1:kindENUMERATION ) ] ;
     rdfs:subClassOf xml1:AttributeType ;
     rdfs:label "Enumerated attribute kind"@en ;
@@ -292,7 +292,7 @@ xml1:kindNMTOKENS a xml1:TokenizedAttributeKind ; rdfs:label "NMTOKENS"@en .
 xml1:kindNOTATION a xml1:EnumeratedAttributeKind ; rdfs:label "NOTATION"@en .
 xml1:kindENUMERATION a xml1:EnumeratedAttributeKind ; rdfs:label "enumeration"@en .
 
-xml1:AttributeDefault a owl:Class ;
+xml1:AttributeDefault a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [
         a owl:Class ;
         owl:oneOf ( xml1:defaultRequired xml1:defaultImplied xml1:defaultFixed xml1:defaultValue )

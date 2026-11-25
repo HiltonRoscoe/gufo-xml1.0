@@ -197,7 +197,7 @@ xml1:EncodingDeclaration a owl:Class , gufo:SubKind ;
     cov:clauseNumber "4.3.3" ;
     xml1:tokenName "EncodingDecl" .
 
-xml1:EntityTreatment a owl:Class ;
+xml1:EntityTreatment a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [
         a owl:Class ;
         owl:oneOf (
@@ -211,7 +211,7 @@ xml1:EntityTreatment a owl:Class ;
     skos:definition "One of the nine ways a processor handles a reference, as defined for the treatment table."@en ;
     cov:clauseNumber "4.4.0" .
 
-xml1:ReferenceContext a owl:Class ;
+xml1:ReferenceContext a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [
         a owl:Class ;
         owl:oneOf (
@@ -224,7 +224,7 @@ xml1:ReferenceContext a owl:Class ;
     skos:definition "A row of the entity-treatment table: content, attribute value, occurs as attribute value, entity value, or DTD."@en ;
     cov:clauseNumber "4.4.0" .
 
-xml1:ReferenceKind a owl:Class ;
+xml1:ReferenceKind a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [
         a owl:Class ;
         owl:oneOf (
