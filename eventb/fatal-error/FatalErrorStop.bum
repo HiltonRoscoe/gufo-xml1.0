@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.eventb.core.machineFile
+    version="5"
+    org.eventb.core.configuration="org.eventb.core.fwd"
+    alt="FatalErrorStop">
+  <org.eventb.core.comment name="comment"
+      org.eventb.core.comment="Abstract machine for XML 1.0 clause 1.2. report brings about a fatal error during xml1:Parse and leaves the processor stopped. deliver is normal delivery of character data and logical structure. Delivery is enabled only while phase = normal."/>
+  <org.eventb.core.seesContext
+      name="sees_XmlFatalError"
+      org.eventb.core.target="XmlFatalError"/>
+  <org.eventb.core.variable
+      name="phase"
+      org.eventb.core.identifier="phase"
+      org.eventb.core.comment="Current processing phase."/>
+  <org.eventb.core.invariant
+      name="typing_phase"
+      org.eventb.core.label="typing_phase"
+      org.eventb.core.predicate="phase∈Phase"
+      org.eventb.core.theorem="false"/>
+  <org.eventb.core.event
+      name="INITIALISATION"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="INITIALISATION">
+    <org.eventb.core.action
+        name="init_phase"
+        org.eventb.core.assignment="phase ≔ normal"
+        org.eventb.core.label="init_phase"/>
+  </org.eventb.core.event>
+  <org.eventb.core.event
+      name="report"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="report"
+      org.eventb.core.comment="Detect and report xml1:FatalError during xml1:Parse. Clause 1.2. The situation class stays on the spine.">
+    <org.eventb.core.parameter name="report_d" org.eventb.core.identifier="d"/>
+    <org.eventb.core.parameter name="report_p" org.eventb.core.identifier="p"/>
+    <org.eventb.core.guard
+        name="report_grd_phase"
+        org.eventb.core.label="grd_phase"
+        org.eventb.core.predicate="phase=normal"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="report_grd_d"
+        org.eventb.core.label="grd_d"
+        org.eventb.core.predicate="d∈Document"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="report_grd_p"
+        org.eventb.core.label="grd_p"
+        org.eventb.core.predicate="p∈Processor"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.action
+        name="report_act_phase"
+        org.eventb.core.assignment="phase ≔ stopped"
+        org.eventb.core.label="act_phase"/>
+  </org.eventb.core.event>
+  <org.eventb.core.event
+      name="deliver"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="deliver"
+      org.eventb.core.comment="Normal delivery to the application. Disabled after report because that leaves phase = stopped. Not an OWL class.">
+    <org.eventb.core.parameter name="deliver_d" org.eventb.core.identifier="d"/>
+    <org.eventb.core.parameter name="deliver_p" org.eventb.core.identifier="p"/>
+    <org.eventb.core.parameter name="deliver_a" org.eventb.core.identifier="a"/>
+    <org.eventb.core.guard
+        name="deliver_grd_phase"
+        org.eventb.core.label="grd_phase"
+        org.eventb.core.predicate="phase=normal"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="deliver_grd_d"
+        org.eventb.core.label="grd_d"
+        org.eventb.core.predicate="d∈Document"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="deliver_grd_p"
+        org.eventb.core.label="grd_p"
+        org.eventb.core.predicate="p∈Processor"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="deliver_grd_a"
+        org.eventb.core.label="grd_a"
+        org.eventb.core.predicate="a∈Application"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.action
+        name="deliver_act_phase"
+        org.eventb.core.assignment="phase ≔ normal"
+        org.eventb.core.label="act_phase"/>
+  </org.eventb.core.event>
+</org.eventb.core.machineFile>

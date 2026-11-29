@@ -1,0 +1,177 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Which parts of XML 1.0 this Event-B development formalizes.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. Rows name OWL IRIs. They do not owl:imports the spine,
+# so a consumer of xml# does not load them.
+# The vocabulary on disk is eventb/eventb-coverage.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/xml#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 Event-B coverage"@en ;
+    rdfs:comment "Sentences of the XML 1.0 fatal-error development considered for Rodin. The development is eventb/fatal-error/."@en .
+
+xml1:EventB-1_0-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlFatalError.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "Carrier set of processor individuals. The kind stays on the spine. Validating and non-validating stay roles."@en ;
+    rdfs:label "clause 1.0 processor Event-B coverage"@en .
+
+xml1:EventB-1_0-application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "XmlFatalError.buc" ;
+    ebcov:rodinElement "Application" ;
+    ebcov:rationale "Carrier set of the module that receives normal delivery. The kind stays on the spine."@en ;
+    rdfs:label "clause 1.0 application Event-B coverage"@en .
+
+xml1:EventB-2_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Document ;
+    ebcov:rodinComponent "XmlFatalError.buc" ;
+    ebcov:rodinElement "Document" ;
+    ebcov:rationale "Carrier set of document individuals. Well-formedness stays an OWL definition of the class."@en ;
+    rdfs:label "clause 2.1 Event-B coverage"@en .
+
+xml1:EventB-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlFatalError.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "Enumerated machine state normal and stopped. Not a gUFO class and not a carrier set of an OWL class."@en ;
+    rdfs:label "phase Event-B coverage"@en .
+
+xml1:EventB-1_2-report a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:FatalError ;
+    ebcov:subject xml1:Parse ;
+    ebcov:rodinComponent "FatalErrorStop.bum" ;
+    ebcov:rodinElement "report" ;
+    ebcov:guard "phase=normal" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:rationale "Reporting a fatal error during a parse leaves the processor stopped. The situation type and the parse event type stay on the spine."@en ;
+    rdfs:label "1.2 report Event-B coverage"@en .
+
+xml1:EventB-1_2-deliver a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Parse ;
+    ebcov:rodinComponent "FatalErrorStop.bum" ;
+    ebcov:rodinElement "deliver" ;
+    ebcov:guard "phase=normal" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:action "phase ≔ normal" ;
+    ebcov:rationale "Normal delivery of character data and logical structure. It has no gUFO class. The assignment leaves the phase normal. The law is the guard: delivery is enabled only while the processor has not stopped."@en ;
+    rdfs:label "1.2 delivery Event-B coverage"@en .
+
+xml1:EventB-1_2-report-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:FatalError ;
+    ebcov:rodinComponent "FatalErrorStop_flag.bum" ;
+    ebcov:rodinElement "report" ;
+    ebcov:refines "report" ;
+    ebcov:guard "phase=normal" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "fatalError ≔ TRUE" ;
+    ebcov:rationale "The concrete report sets the fatal-error flag as it stops the processor."@en ;
+    rdfs:label "1.2 report refinement Event-B coverage"@en .
+
+xml1:EventB-1_2-deliver-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Parse ;
+    ebcov:rodinComponent "FatalErrorStop_flag.bum" ;
+    ebcov:rodinElement "deliver" ;
+    ebcov:refines "deliver" ;
+    ebcov:guard "phase=normal" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:action "phase ≔ normal" ;
+    ebcov:rationale "Same guard as the abstract delivery. After report, phase is stopped, so this guard is false."@en ;
+    rdfs:label "1.2 delivery refinement Event-B coverage"@en .
+
+xml1:EventB-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:FatalError ;
+    ebcov:subject xml1:Parse ;
+    ebcov:rodinComponent "FatalErrorStop_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "phase = stopped exactly when fatalError is TRUE. phase is retained from the abstract machine, so the equality is a gluing invariant. Delivery stays disabled through its guard."@en ;
+    rdfs:label "fatal-error gluing invariant"@en .
+
+xml1:EventB-fatalError a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:FatalError ;
+    ebcov:rodinComponent "FatalErrorStop_flag.bum" ;
+    ebcov:rodinElement "fatalError" ;
+    ebcov:rationale "The flag is this machine's view of xml1:FatalError. This development does not declare a second situation class. The spine keeps the situation type."@en ;
+    rdfs:label "1.2 fatal-error flag Event-B coverage"@en .
+
+xml1:EventB-1_2-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Error ;
+    ebcov:rationale "A recoverable error. Conforming software may detect it and may recover. This machine does not disable delivery for it."@en ;
+    rdfs:label "1.2 error Event-B coverage"@en .
+
+xml1:EventB-1_2-wfc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:WellFormednessConstraint ;
+    ebcov:rationale "A constraint whose violation is a fatal error. The constraint stays a markup constraint. This machine does not re-encode each constraint."@en ;
+    rdfs:label "1.2 well-formedness constraint Event-B coverage"@en .
+
+xml1:EventB-1_2-vc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ValidityConstraint ;
+    ebcov:rationale "A constraint whose violation is an error, not this stop. It stays a markup constraint."@en ;
+    rdfs:label "1.2 validity constraint Event-B coverage"@en .
+
+xml1:EventB-5_1-parse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Parse ;
+    ebcov:rationale "The parse stays an event type on the spine. This development is the sequencing that the subclass axioms do not state."@en ;
+    rdfs:label "5.1 parse Event-B coverage"@en .
+
+xml1:EventB-5_1-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Conformance ;
+    ebcov:rationale "A situation type. It does not distinguish a before-state from an after-state."@en ;
+    rdfs:label "5.1 conformance Event-B coverage"@en .
+
+xml1:EventB-5_1-validating a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ValidatingProcessor ;
+    ebcov:rationale "A role of the processor. This development has no event that the role enables or disables."@en ;
+    rdfs:label "5.1 validating processor Event-B coverage"@en .
+
+xml1:EventB-4_4_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:TreatmentForbidden ;
+    ebcov:rationale "A forbidden entity treatment reports a fatal error. The treatment table stays in the physical module. The substitution machine that sees that table is later. This development does not encode the nine treatments."@en ;
+    rdfs:label "4.4.4 Event-B coverage"@en .
