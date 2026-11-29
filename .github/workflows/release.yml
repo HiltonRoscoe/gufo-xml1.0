@@ -11,3 +11,27 @@ jobs:
     uses: HiltonRoscoe/gufo-ci/.github/workflows/release.yml@v1
     secrets:
       gufo-token: ${{ secrets.GUFO_TOKEN }}
+  rodin-save:
+    needs: release
+    if: success()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the Rodin save and discharge its proofs
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zip
+          bash ci/eventb-prove.sh "$RUNNER_TEMP/models"
+          for zip in "$RUNNER_TEMP"/models/*.zip; do
+            docker run --rm \
+              -v "$RUNNER_TEMP/models:/models" \
+              ghcr.io/eventb-rossi/rodin-headless@sha256:ddd4428c58ff4a7321ad46602bd8958c1c7f32e84e2d709bf9ec1fab1d41b3a2 \
+              autoprove --strict "$(basename "$zip")"
+          done
+      - name: Attach the proved Rodin save to the release
+        env:
+          GH_TOKEN: ${{ secrets.GUFO_TOKEN }}
+        run: gh release upload "${{ github.ref_name }}" "$RUNNER_TEMP"/models/*.zip --clobber
