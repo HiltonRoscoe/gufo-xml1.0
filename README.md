@@ -57,7 +57,12 @@ cq/                             One competency-question catalog per phase, plus 
 tests/shacl/xml-shapes.ttl      Element-parent acyclicity and particle positions
 tests/shacl/xml-cycle-shapes.ttl Entity-reference acyclicity
 docs/clause-map.md              Clause-to-phase map
+eventb/eventb-coverage.ttl      Event-B coverage vocabulary
+eventb/fatal-error-coverage.ttl which sentences the fatal-error machine formalizes
+eventb/fatal-error/             Rodin project for the fatal-error stop
 skills/ontology-inconsistency-triage/   Inconsistency triage skill
+
+`eventb/` is not imported by the spine. The gate file list does not load it.
 ci/gate.ps1                     Gate runner
 src/main/java/com/hiltonroscoe/gufo/xml/     SpecExtractor
 src/test/java/com/hiltonroscoe/gufo/xml/     Phase, alignment, pin, and integration tests

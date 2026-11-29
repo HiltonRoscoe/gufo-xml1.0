@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+    <org.eventb.core.poPredicateSet name="CTXHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="Document" org.eventb.core.type="ℙ(Document)"/>
+        <org.eventb.core.poIdentifier name="Processor" org.eventb.core.type="ℙ(Processor)"/>
+        <org.eventb.core.poIdentifier name="Application" org.eventb.core.type="ℙ(Application)"/>
+        <org.eventb.core.poIdentifier name="Phase" org.eventb.core.type="ℙ(Phase)"/>
+        <org.eventb.core.poIdentifier name="stopped" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poIdentifier name="normal" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poPredicate name="Applicatioo" org.eventb.core.predicate="partition(Phase,{normal},{stopped})" org.eventb.core.source="/fatal-error/XmlFatalError.buc|org.eventb.core.contextFile#XmlFatalError|org.eventb.core.axiom#phases"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="fatalError" org.eventb.core.type="BOOL"/>
+        <org.eventb.core.poIdentifier name="phase" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poPredicate name="fatalErros" org.eventb.core.predicate="phase∈Phase" org.eventb.core.source="/fatal-error/FatalErrorStop.bum|org.eventb.core.machineFile#FatalErrorStop|org.eventb.core.invariant#typing_phase"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="INITIALISATION/glue/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#EVTALLHYPXmlFatalErrow"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="normal=stopped⇔FALSE=TRUE" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.invariant#glue"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/fatal-error/FatalErrorStop.bum|org.eventb.core.machineFile#FatalErrorStop|org.eventb.core.event#INITIALISATION"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.event#INITIALISATION"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.invariant#glue"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poSequent#INITIALISATION\/glue\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTXmlFatalErrow" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="phase'" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poIdentifier name="fatalError'" org.eventb.core.type="BOOL"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPXmlFatalErrow" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#EVTIDENTXmlFatalErrow" org.eventb.core.poStamp="0"/>
+    <org.eventb.core.poSequent name="report/glue/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#EVTALLHYPXmlFatalErrox"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="stopped=stopped⇔TRUE=TRUE" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.invariant#glue"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/fatal-error/FatalErrorStop.bum|org.eventb.core.machineFile#FatalErrorStop|org.eventb.core.event#report"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.event#report"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.invariant#glue"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poSequent#report\/glue\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTXmlFatalErrox" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="d" org.eventb.core.type="Document"/>
+        <org.eventb.core.poIdentifier name="phase'" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poIdentifier name="p" org.eventb.core.type="Processor"/>
+        <org.eventb.core.poIdentifier name="fatalError'" org.eventb.core.type="BOOL"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPXmlFatalErrox" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#EVTIDENTXmlFatalErrox" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="phase=normal" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.event#report|org.eventb.core.guard#report_grd_phase"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="d∈Document" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.event#report|org.eventb.core.guard#report_grd_d"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="p∈Processor" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.event#report|org.eventb.core.guard#report_grd_p"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="deliver/glue/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#EVTALLHYPXmlFatalErroy"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="normal=stopped⇔fatalError=TRUE" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.invariant#glue"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/fatal-error/FatalErrorStop.bum|org.eventb.core.machineFile#FatalErrorStop|org.eventb.core.event#deliver"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.event#deliver"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.invariant#glue"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poSequent#deliver\/glue\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTXmlFatalErroy" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="d" org.eventb.core.type="Document"/>
+        <org.eventb.core.poIdentifier name="phase'" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poIdentifier name="p" org.eventb.core.type="Processor"/>
+        <org.eventb.core.poIdentifier name="a" org.eventb.core.type="Application"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPXmlFatalErroy" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#EVTIDENTXmlFatalErroy" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="phase=normal" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.event#deliver|org.eventb.core.guard#deliver_grd_phase"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="d∈Document" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.event#deliver|org.eventb.core.guard#deliver_grd_d"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="p∈Processor" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.event#deliver|org.eventb.core.guard#deliver_grd_p"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="a∈Application" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.event#deliver|org.eventb.core.guard#deliver_grd_a"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/fatal-error/FatalErrorStop_flag.bpo|org.eventb.core.poFile#FatalErrorStop_flag|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="phase∈Phase" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.invariant#typing_phase"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="fatalError∈BOOL" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.invariant#typing_error"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="phase=stopped⇔fatalError=TRUE" org.eventb.core.source="/fatal-error/FatalErrorStop_flag.bum|org.eventb.core.machineFile#FatalErrorStop_flag|org.eventb.core.invariant#glue"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

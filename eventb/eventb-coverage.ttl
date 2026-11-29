@@ -1,0 +1,67 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Vocabulary for a registry of sentences formalized as Rodin components.
+# A reasoned specification module does not owl:imports this ontology.
+# Individuals live in the specification repository.
+# The same vocabulary is carried beside each registry until a shared
+# repository exists. This file is that copy for XML 1.0.
+# status is a string. The closed set is:
+#   context     a shallow carrier set or axiom. rodinComponent and rodinElement required.
+#   machine     an abstract-machine variable, invariant, or event. both required.
+#   refinement  a concrete event or gluing invariant. both required.
+#   recorded    behavioral, and not in this development. rationale required.
+#   left-in-owl state-independent. The OWL module keeps it. rationale required.
+# A later generator reads context, machine, and refinement rows and emits
+# the shallow Rodin components. It does not encode a module as a deep
+# CLASS / PROPERTY / INSTANCE theory, and it does not copy a taxonomy.
+
+<https://hiltonroscoe.com/ns/gufo/eventb-coverage#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    dc:title "Event-B coverage vocabulary"@en ;
+    rdfs:comment "Which behavioral sentences of a specification are formalized as Rodin components. Not imported by a reasoned language module."@en .
+
+ebcov:EventBCoverage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Event-B coverage"@en ;
+    rdfs:comment "One sentence considered for an Event-B development, with the Rodin element that carries it or the reason it has none."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+ebcov:clauseNumber a owl:AnnotationProperty ;
+    rdfs:label "clause number"@en ;
+    rdfs:comment "Clause identifier as printed in the pinned edition. Repeated when one Rodin element discharges more than one clause."@en .
+
+ebcov:status a owl:AnnotationProperty ;
+    rdfs:label "status"@en ;
+    rdfs:comment "One of context, machine, refinement, recorded, left-in-owl."@en .
+
+ebcov:subject a owl:AnnotationProperty ;
+    rdfs:label "subject"@en ;
+    rdfs:comment "OWL class this row formalizes or deliberately leaves in OWL. Absent when the Rodin element is machine state with no gUFO class, such as the phase enumeration."@en .
+
+ebcov:rodinComponent a owl:AnnotationProperty ;
+    rdfs:label "Rodin component"@en ;
+    rdfs:comment "File name of the context or machine, without a directory."@en .
+
+ebcov:rodinElement a owl:AnnotationProperty ;
+    rdfs:label "Rodin element"@en ;
+    rdfs:comment "org.eventb.core.label of the carrier set, constant, variable, invariant, or event."@en .
+
+ebcov:refines a owl:AnnotationProperty ;
+    rdfs:label "refines"@en ;
+    rdfs:comment "Label of the abstract event a concrete event refines."@en .
+
+ebcov:guard a owl:AnnotationProperty ;
+    rdfs:label "guard"@en ;
+    rdfs:comment "Event-B guard, in the same spelling as the Rodin predicate. Repeated per guard. A generator copies it. It is not inferred from OWL."@en .
+
+ebcov:action a owl:AnnotationProperty ;
+    rdfs:label "action"@en ;
+    rdfs:comment "Event-B assignment, in the same spelling as the Rodin action. Repeated per action."@en .
+
+ebcov:rationale a owl:AnnotationProperty ;
+    rdfs:label "rationale"@en ;
+    rdfs:comment "Why the sentence is recorded or left in OWL, or what law a Rodin element carries."@en .
