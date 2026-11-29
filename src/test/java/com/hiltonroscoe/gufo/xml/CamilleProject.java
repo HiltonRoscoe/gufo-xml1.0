@@ -1,5 +1,6 @@
 package com.hiltonroscoe.gufo.xml;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -17,7 +18,7 @@ final class CamilleProject {
     private CamilleProject() {
     }
 
-    static Path generate(Path source) throws Exception {
+    static Path generate(Path root, Path source) throws Exception {
         try (var paths = Files.list(source)) {
             for (Path path : paths.toList()) {
                 String name = path.getFileName().toString();
@@ -30,7 +31,17 @@ final class CamilleProject {
             }
         }
         Path dest = Files.createTempDirectory("rodin-save");
-        CamilleToRodin.translate(source, dest);
+        Process process = new ProcessBuilder(
+                "python3",
+                root.resolve("ci/camille_to_rodin.py").toString(),
+                source.toString(),
+                dest.toString())
+                .redirectErrorStream(true)
+                .start();
+        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+        if (process.waitFor() != 0) {
+            throw new IllegalStateException(output);
+        }
         return dest;
     }
 }

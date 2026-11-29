@@ -61,7 +61,7 @@ eventb/eventb-coverage.ttl      Event-B coverage vocabulary
 eventb/fatal-error-coverage.ttl which sentences the fatal-error machine formalizes
 eventb/fatal-error/             Camille text for the fatal-error stop
 eventb/entity-treatment-coverage.ttl which sentences the entity-treatment machine formalizes
-eventb/entity-treatment/        Rodin project for the treatment-table substitution
+eventb/entity-treatment/        Camille text for the treatment-table substitution
 skills/ontology-inconsistency-triage/   Inconsistency triage skill
 
 `eventb/` is not imported by the spine. The gate file list does not load it.

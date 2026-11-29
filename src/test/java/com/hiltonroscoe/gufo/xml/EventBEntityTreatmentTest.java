@@ -1,5 +1,6 @@
 package com.hiltonroscoe.gufo.xml;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -24,13 +25,19 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The entity-treatment Rodin project lives with the physical module and is
- * unloaded by the spine. The nine treatment individuals stay in that module.
+ * The entity-treatment development lives with the physical module and is
+ * unloaded by the spine. Camille text is the source. The test generates the
+ * Rodin save and checks that. The nine treatment individuals stay in the module.
  */
 class EventBEntityTreatmentTest {
 
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
-    private static final Path PROJECT = ROOT.resolve("eventb/entity-treatment");
+    private static Path project;
+
+    @BeforeAll
+    static void translateCamille() throws Exception {
+        project = CamilleProject.generate(ROOT, ROOT.resolve("eventb/entity-treatment"));
+    }
     private static final String VOCABULARY = "https://hiltonroscoe.com/ns/gufo/eventb-coverage#";
     private static final List<String> NINE = List.of(
             "TreatmentNotRecognized",
@@ -65,7 +72,7 @@ class EventBEntityTreatmentTest {
         assertFalse(registry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xml#>"));
         assertFalse(registry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xml#physical>"));
 
-        Set<String> ids = EventBText.check(PROJECT, registry, "xml1:EventB-phys-");
+        Set<String> ids = EventBText.check(project, registry, "xml1:EventB-phys-");
         for (String id : List.of(
                 "xml1:EventB-phys-context",
                 "xml1:EventB-phys-treatment",
@@ -86,9 +93,9 @@ class EventBEntityTreatmentTest {
 
     @Test
     void contextDoesNotCopyTheNineTreatments() throws Exception {
-        String context = Files.readString(PROJECT.resolve("XmlEntityTreatment.buc"), StandardCharsets.UTF_8);
-        String abstraction = Files.readString(PROJECT.resolve("EntitySubstitution.bum"), StandardCharsets.UTF_8);
-        String concrete = Files.readString(PROJECT.resolve("EntitySubstitution_effect.bum"), StandardCharsets.UTF_8);
+        String context = Files.readString(project.resolve("XmlEntityTreatment.buc"), StandardCharsets.UTF_8);
+        String abstraction = Files.readString(project.resolve("EntitySubstitution.bum"), StandardCharsets.UTF_8);
+        String concrete = Files.readString(project.resolve("EntitySubstitution_effect.bum"), StandardCharsets.UTF_8);
         for (String name : NINE) {
             for (String text : List.of(context, abstraction, concrete)) {
                 assertFalse(text.contains("org.eventb.core.identifier=\"" + name + "\""), name);
@@ -118,7 +125,7 @@ class EventBEntityTreatmentTest {
 
     @Test
     void includingSubstitutesAndForbiddingStops() throws Exception {
-        Map<String, ElementSpec> concrete = components(PROJECT.resolve("EntitySubstitution_effect.bum"));
+        Map<String, ElementSpec> concrete = components(project.resolve("EntitySubstitution_effect.bum"));
         assertEquals("phase=stopped⇔fatalError=TRUE", concrete.get("glue").predicate);
         assertEquals("phase=included⇔substituted=TRUE", concrete.get("includedGlue").predicate);
         assertEquals("resolve", concrete.get("include").refines);
