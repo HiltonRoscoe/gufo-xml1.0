@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.eventb.core.machineFile
+    version="5"
+    org.eventb.core.configuration="org.eventb.core.fwd"
+    org.eventb.core.comment="Superposition refinement. phase is retained. substituted records that replacement text was included in the current context. fatalError records that a forbidding treatment brought about a fatal error. The gluing invariants tie those flags to the phase. include and forbid both refine resolve."
+    alt="EntitySubstitution_effect">
+  <org.eventb.core.refinesMachine
+      name="refines_EntitySubstitution"
+      org.eventb.core.target="EntitySubstitution"/>
+  <org.eventb.core.seesContext
+      name="sees_XmlEntityTreatment"
+      org.eventb.core.target="XmlEntityTreatment"/>
+  <org.eventb.core.variable
+      name="phase"
+      org.eventb.core.identifier="phase"
+      org.eventb.core.comment="Retained from EntitySubstitution."/>
+  <org.eventb.core.variable
+      name="substituted"
+      org.eventb.core.identifier="substituted"
+      org.eventb.core.comment="Replacement text has been included in the current context. Not a new OWL class."/>
+  <org.eventb.core.variable
+      name="fatalError"
+      org.eventb.core.identifier="fatalError"
+      org.eventb.core.comment="A forbidding treatment brought about xml1:FatalError. The situation type stays on the spine."/>
+  <org.eventb.core.invariant
+      name="typing_phase"
+      org.eventb.core.label="typing_phase"
+      org.eventb.core.predicate="phase∈Phase"
+      org.eventb.core.theorem="false"/>
+  <org.eventb.core.invariant
+      name="typing_substituted"
+      org.eventb.core.label="typing_substituted"
+      org.eventb.core.predicate="substituted∈BOOL"
+      org.eventb.core.theorem="false"/>
+  <org.eventb.core.invariant
+      name="typing_error"
+      org.eventb.core.label="typing_error"
+      org.eventb.core.predicate="fatalError∈BOOL"
+      org.eventb.core.theorem="false"/>
+  <org.eventb.core.invariant
+      name="glue"
+      org.eventb.core.label="glue"
+      org.eventb.core.predicate="phase=stopped⇔fatalError=TRUE"
+      org.eventb.core.theorem="false"
+      org.eventb.core.comment="Gluing invariant. Stopped is exactly a reported fatal error."/>
+  <org.eventb.core.invariant
+      name="includedGlue"
+      org.eventb.core.label="includedGlue"
+      org.eventb.core.predicate="phase=included⇔substituted=TRUE"
+      org.eventb.core.theorem="false"
+      org.eventb.core.comment="Gluing invariant. Included is exactly the substitution of replacement text."/>
+  <org.eventb.core.event
+      name="INITIALISATION"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="INITIALISATION">
+    <org.eventb.core.action
+        name="init_phase"
+        org.eventb.core.assignment="phase ≔ pending"
+        org.eventb.core.label="init_phase"/>
+    <org.eventb.core.action
+        name="init_substituted"
+        org.eventb.core.assignment="substituted ≔ FALSE"
+        org.eventb.core.label="init_substituted"/>
+    <org.eventb.core.action
+        name="init_error"
+        org.eventb.core.assignment="fatalError ≔ FALSE"
+        org.eventb.core.label="init_error"/>
+  </org.eventb.core.event>
+  <org.eventb.core.event
+      name="include"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="include"
+      org.eventb.core.comment="xml1:TreatmentIncluded. The replacement text parameter enters the current context. Refines resolve.">
+    <org.eventb.core.refinesEvent
+        name="include_refines"
+        org.eventb.core.target="resolve"/>
+    <org.eventb.core.parameter name="include_c" org.eventb.core.identifier="c"/>
+    <org.eventb.core.parameter name="include_k" org.eventb.core.identifier="k"/>
+    <org.eventb.core.parameter name="include_t" org.eventb.core.identifier="t"/>
+    <org.eventb.core.parameter name="include_text" org.eventb.core.identifier="text"/>
+    <org.eventb.core.parameter name="include_p" org.eventb.core.identifier="p"/>
+    <org.eventb.core.guard
+        name="include_grd_phase"
+        org.eventb.core.label="grd_phase"
+        org.eventb.core.predicate="phase=pending"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="include_grd_c"
+        org.eventb.core.label="grd_c"
+        org.eventb.core.predicate="c∈ReferenceContext"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="include_grd_k"
+        org.eventb.core.label="grd_k"
+        org.eventb.core.predicate="k∈ReferenceKind"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="include_grd_t"
+        org.eventb.core.label="grd_t"
+        org.eventb.core.predicate="t∈EntityTreatment"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="include_grd_cell"
+        org.eventb.core.label="grd_cell"
+        org.eventb.core.predicate="treatment(c↦k)=t"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="include_grd_including"
+        org.eventb.core.label="grd_including"
+        org.eventb.core.predicate="t∈including"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="include_grd_text"
+        org.eventb.core.label="grd_text"
+        org.eventb.core.predicate="text∈ReplacementText"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="include_grd_p"
+        org.eventb.core.label="grd_p"
+        org.eventb.core.predicate="p∈Processor"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.action
+        name="include_act_phase"
+        org.eventb.core.assignment="phase ≔ included"
+        org.eventb.core.label="act_phase"/>
+    <org.eventb.core.action
+        name="include_act_substituted"
+        org.eventb.core.assignment="substituted ≔ TRUE"
+        org.eventb.core.label="act_substituted"/>
+    <org.eventb.core.action
+        name="include_act_error"
+        org.eventb.core.assignment="fatalError ≔ FALSE"
+        org.eventb.core.label="act_error"/>
+  </org.eventb.core.event>
+  <org.eventb.core.event
+      name="forbid"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="forbid"
+      org.eventb.core.comment="xml1:TreatmentForbidden. Brings about a fatal error and does not include the replacement text. Refines resolve.">
+    <org.eventb.core.refinesEvent
+        name="forbid_refines"
+        org.eventb.core.target="resolve"/>
+    <org.eventb.core.parameter name="forbid_c" org.eventb.core.identifier="c"/>
+    <org.eventb.core.parameter name="forbid_k" org.eventb.core.identifier="k"/>
+    <org.eventb.core.parameter name="forbid_t" org.eventb.core.identifier="t"/>
+    <org.eventb.core.parameter name="forbid_text" org.eventb.core.identifier="text"/>
+    <org.eventb.core.parameter name="forbid_p" org.eventb.core.identifier="p"/>
+    <org.eventb.core.guard
+        name="forbid_grd_phase"
+        org.eventb.core.label="grd_phase"
+        org.eventb.core.predicate="phase=pending"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="forbid_grd_c"
+        org.eventb.core.label="grd_c"
+        org.eventb.core.predicate="c∈ReferenceContext"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="forbid_grd_k"
+        org.eventb.core.label="grd_k"
+        org.eventb.core.predicate="k∈ReferenceKind"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="forbid_grd_t"
+        org.eventb.core.label="grd_t"
+        org.eventb.core.predicate="t∈EntityTreatment"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="forbid_grd_cell"
+        org.eventb.core.label="grd_cell"
+        org.eventb.core.predicate="treatment(c↦k)=t"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="forbid_grd_forbidding"
+        org.eventb.core.label="grd_forbidding"
+        org.eventb.core.predicate="t∈forbidding"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="forbid_grd_text"
+        org.eventb.core.label="grd_text"
+        org.eventb.core.predicate="text∈ReplacementText"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="forbid_grd_p"
+        org.eventb.core.label="grd_p"
+        org.eventb.core.predicate="p∈Processor"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.action
+        name="forbid_act_phase"
+        org.eventb.core.assignment="phase ≔ stopped"
+        org.eventb.core.label="act_phase"/>
+    <org.eventb.core.action
+        name="forbid_act_substituted"
+        org.eventb.core.assignment="substituted ≔ FALSE"
+        org.eventb.core.label="act_substituted"/>
+    <org.eventb.core.action
+        name="forbid_act_error"
+        org.eventb.core.assignment="fatalError ≔ TRUE"
+        org.eventb.core.label="act_error"/>
+  </org.eventb.core.event>
+</org.eventb.core.machineFile>

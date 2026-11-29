@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="EntityTreatment" org.eventb.core.type="ℙ(EntityTreatment)"/>
+        <org.eventb.core.poIdentifier name="Processor" org.eventb.core.type="ℙ(Processor)"/>
+        <org.eventb.core.poIdentifier name="ReplacementText" org.eventb.core.type="ℙ(ReplacementText)"/>
+        <org.eventb.core.poIdentifier name="ReferenceContext" org.eventb.core.type="ℙ(ReferenceContext)"/>
+        <org.eventb.core.poIdentifier name="Phase" org.eventb.core.type="ℙ(Phase)"/>
+        <org.eventb.core.poIdentifier name="ReferenceKind" org.eventb.core.type="ℙ(ReferenceKind)"/>
+        <org.eventb.core.poIdentifier name="forbidding" org.eventb.core.type="ℙ(EntityTreatment)"/>
+        <org.eventb.core.poIdentifier name="including" org.eventb.core.type="ℙ(EntityTreatment)"/>
+        <org.eventb.core.poIdentifier name="treatment" org.eventb.core.type="ℙ(ReferenceContext×ReferenceKind×EntityTreatment)"/>
+        <org.eventb.core.poIdentifier name="included" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poIdentifier name="stopped" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poIdentifier name="pending" org.eventb.core.type="Phase"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/entity-treatment/XmlEntityTreatment.bpo|org.eventb.core.poFile#XmlEntityTreatment|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="partition(Phase,{pending},{included},{stopped})" org.eventb.core.source="/entity-treatment/XmlEntityTreatment.buc|org.eventb.core.contextFile#XmlEntityTreatment|org.eventb.core.axiom#phases"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="including⊆EntityTreatment" org.eventb.core.source="/entity-treatment/XmlEntityTreatment.buc|org.eventb.core.contextFile#XmlEntityTreatment|org.eventb.core.axiom#including_type"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="forbidding⊆EntityTreatment" org.eventb.core.source="/entity-treatment/XmlEntityTreatment.buc|org.eventb.core.contextFile#XmlEntityTreatment|org.eventb.core.axiom#forbidding_type"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="including∩forbidding=(∅ ⦂ ℙ(EntityTreatment))" org.eventb.core.source="/entity-treatment/XmlEntityTreatment.buc|org.eventb.core.contextFile#XmlEntityTreatment|org.eventb.core.axiom#distinct"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="treatment∈ReferenceContext × ReferenceKind → EntityTreatment" org.eventb.core.source="/entity-treatment/XmlEntityTreatment.buc|org.eventb.core.contextFile#XmlEntityTreatment|org.eventb.core.axiom#treatment_type"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

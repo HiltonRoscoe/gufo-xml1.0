@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.eventb.core.machineFile
+    version="5"
+    org.eventb.core.configuration="org.eventb.core.fwd"
+    org.eventb.core.comment="Abstract machine for the entity-treatment substitution. resolve consults one cell of the treatment table and leaves the processor either having included replacement text or stopped. The table function is uninterpreted: the twenty-five cells stay in xml#physical."
+    alt="EntitySubstitution">
+  <org.eventb.core.seesContext
+      name="sees_XmlEntityTreatment"
+      org.eventb.core.target="XmlEntityTreatment"/>
+  <org.eventb.core.variable
+      name="phase"
+      org.eventb.core.identifier="phase"
+      org.eventb.core.comment="Current substitution phase."/>
+  <org.eventb.core.invariant
+      name="typing_phase"
+      org.eventb.core.label="typing_phase"
+      org.eventb.core.predicate="phase∈Phase"
+      org.eventb.core.theorem="false"/>
+  <org.eventb.core.event
+      name="INITIALISATION"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="INITIALISATION">
+    <org.eventb.core.action
+        name="init_phase"
+        org.eventb.core.assignment="phase ≔ pending"
+        org.eventb.core.label="init_phase"/>
+  </org.eventb.core.event>
+  <org.eventb.core.event
+      name="resolve"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="resolve"
+      org.eventb.core.comment="Resolve one cell. t is the treatment the table assigns. The action does not say which of the two outcomes that treatment selects.">
+    <org.eventb.core.parameter name="resolve_c" org.eventb.core.identifier="c"/>
+    <org.eventb.core.parameter name="resolve_k" org.eventb.core.identifier="k"/>
+    <org.eventb.core.parameter name="resolve_t" org.eventb.core.identifier="t"/>
+    <org.eventb.core.parameter name="resolve_text" org.eventb.core.identifier="text"/>
+    <org.eventb.core.parameter name="resolve_p" org.eventb.core.identifier="p"/>
+    <org.eventb.core.guard
+        name="resolve_grd_phase"
+        org.eventb.core.label="grd_phase"
+        org.eventb.core.predicate="phase=pending"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="resolve_grd_c"
+        org.eventb.core.label="grd_c"
+        org.eventb.core.predicate="c∈ReferenceContext"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="resolve_grd_k"
+        org.eventb.core.label="grd_k"
+        org.eventb.core.predicate="k∈ReferenceKind"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="resolve_grd_t"
+        org.eventb.core.label="grd_t"
+        org.eventb.core.predicate="t∈EntityTreatment"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="resolve_grd_cell"
+        org.eventb.core.label="grd_cell"
+        org.eventb.core.predicate="treatment(c↦k)=t"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="resolve_grd_text"
+        org.eventb.core.label="grd_text"
+        org.eventb.core.predicate="text∈ReplacementText"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="resolve_grd_p"
+        org.eventb.core.label="grd_p"
+        org.eventb.core.predicate="p∈Processor"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.action
+        name="resolve_act_phase"
+        org.eventb.core.assignment="phase:∈{included,stopped}"
+        org.eventb.core.label="act_phase"/>
+  </org.eventb.core.event>
+</org.eventb.core.machineFile>
