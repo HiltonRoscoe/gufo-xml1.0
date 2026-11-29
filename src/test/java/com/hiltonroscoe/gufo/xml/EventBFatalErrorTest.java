@@ -17,17 +17,16 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The fatal-error Rodin project is unloaded by the spine.
- * Coverage rows name the Rodin labels they formalize, and the concrete
- * machine keeps a reported fatal error from enabling delivery.
+ * {@link EventBText} reads the committed component files, rejects text that
+ * is not well-formed Event-B, and checks the coverage-row guards and actions.
+ * The state walk checks that a reported fatal error disables delivery.
  */
 class EventBFatalErrorTest {
 
@@ -36,11 +35,6 @@ class EventBFatalErrorTest {
     private static final String VOCABULARY = "https://hiltonroscoe.com/ns/gufo/eventb-coverage#";
     private static final Set<String> STATUSES = Set.of(
             "context", "machine", "refinement", "recorded", "left-in-owl");
-    private static final Pattern ROW = Pattern.compile(
-            "(xml1:EventB-[A-Za-z0-9_-]+) a ebcov:EventBCoverage ;(.*?)"
-                    + "(?=\\nxml1:EventB-|\\Z)",
-            Pattern.DOTALL);
-    private static final Pattern LITERAL = Pattern.compile("\"([^\"]*)\"");
 
     @Test
     void spineDoesNotImportTheEventBVocabulary() throws Exception {
@@ -68,35 +62,7 @@ class EventBFatalErrorTest {
         }
         assertFalse(registry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xml#>"));
 
-        Matcher rows = ROW.matcher(registry);
-        Set<String> ids = new LinkedHashSet<>();
-        while (rows.find()) {
-            ids.add(rows.group(1));
-            String body = rows.group(2);
-            String status = one(body, "ebcov:status");
-            assertTrue(STATUSES.contains(status), rows.group(1) + " status " + status);
-            if (status.equals("recorded") || status.equals("left-in-owl")) {
-                assertFalse(one(body, "ebcov:rationale").isBlank(), rows.group(1));
-                continue;
-            }
-            String component = one(body, "ebcov:rodinComponent");
-            String element = one(body, "ebcov:rodinElement");
-            assertFalse(component.isBlank(), rows.group(1));
-            assertFalse(element.isBlank(), rows.group(1));
-            Map<String, ElementSpec> specs = components(PROJECT.resolve(component));
-            assertTrue(specs.containsKey(element), component + " lacks " + element);
-            ElementSpec spec = specs.get(element);
-            for (String guard : all(body, "ebcov:guard")) {
-                assertTrue(spec.guards.contains(guard), element + " guard " + guard);
-            }
-            for (String action : all(body, "ebcov:action")) {
-                assertTrue(spec.actions.contains(action), element + " action " + action);
-            }
-            String refines = one(body, "ebcov:refines");
-            if (!refines.isBlank()) {
-                assertEquals(refines, spec.refines, element);
-            }
-        }
+        Set<String> ids = EventBText.check(PROJECT, registry, "xml1:EventB-");
         for (String id : List.of(
                 "xml1:EventB-1_0-processor",
                 "xml1:EventB-1_0-application",
@@ -113,6 +79,21 @@ class EventBFatalErrorTest {
                 "xml1:EventB-5_1-parse")) {
             assertTrue(ids.contains(id), id);
         }
+    }
+
+    @Test
+    void illFormedEventBIsRejected() {
+        assertThrows(IllegalArgumentException.class, () -> EventBText.parsePredicate("phase\u2208"));
+        assertThrows(IllegalArgumentException.class, () -> EventBText.parseAssignment("phase \u2254"));
+        assertThrows(IllegalArgumentException.class, () -> EventBText.checkFragment("Broken.buc", """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <org.eventb.core.contextFile version="3" org.eventb.core.configuration="org.eventb.core.fwd">
+                  <org.eventb.core.carrierSet name="Phase" org.eventb.core.identifier="Phase"/>
+                  <org.eventb.core.constant name="idle" org.eventb.core.identifier="idle"/>
+                  <org.eventb.core.axiom name="bad" org.eventb.core.label="bad"
+                      org.eventb.core.predicate="idle\u2208Nope" org.eventb.core.theorem="false"/>
+                </org.eventb.core.contextFile>
+                """));
     }
 
     @Test
@@ -252,28 +233,6 @@ class EventBFatalErrorTest {
             }
         }
         return new ElementSpec("", guards, actions, refines);
-    }
-
-    private static String one(String body, String predicate) {
-        List<String> values = all(body, predicate);
-        return values.isEmpty() ? "" : values.get(0);
-    }
-
-    private static List<String> all(String body, String predicate) {
-        List<String> values = new ArrayList<>();
-        int from = 0;
-        String token = predicate + " ";
-        while (from < body.length()) {
-            int at = body.indexOf(token, from);
-            if (at < 0) {
-                return values;
-            }
-            Matcher literal = LITERAL.matcher(body.substring(at + token.length()));
-            assertTrue(literal.find(), predicate);
-            values.add(literal.group(1));
-            from = at + token.length() + literal.end();
-        }
-        return values;
     }
 
     private record State(String phase, Boolean fatalError) {
