@@ -2,9 +2,8 @@
 <org.eventb.core.contextFile
     version="3"
     org.eventb.core.configuration="org.eventb.core.fwd"
+    org.eventb.core.comment="Shallow carrier sets for the XML 1.0 fatal-error stop. Document is the set of xml1:Document individuals. Processor is the set of xml1:XMLProcessor individuals. Application is the set of xml1:Application individuals. Phase is machine state and is not a gUFO class. No subclass axioms are copied. The spine does not import this file."
     alt="XmlFatalError">
-  <org.eventb.core.comment name="comment"
-      org.eventb.core.comment="Shallow carrier sets for the XML 1.0 fatal-error stop. Document is the set of xml1:Document individuals. Processor is the set of xml1:XMLProcessor individuals. Application is the set of xml1:Application individuals. Phase is machine state and is not a gUFO class. No subclass axioms are copied. The spine does not import this file."/>
   <org.eventb.core.carrierSet
       name="Document"
       org.eventb.core.identifier="Document"

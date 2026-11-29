@@ -2,9 +2,8 @@
 <org.eventb.core.machineFile
     version="5"
     org.eventb.core.configuration="org.eventb.core.fwd"
+    org.eventb.core.comment="Superposition refinement. phase is retained. fatalError is new. The gluing invariant is phase = stopped exactly when fatalError is TRUE. deliver keeps the guard phase = normal, so its guard-strengthening obligation is trivial and the event is disabled after report."
     alt="FatalErrorStop_flag">
-  <org.eventb.core.comment name="comment"
-      org.eventb.core.comment="Superposition refinement. phase is retained. fatalError is new. The gluing invariant is phase = stopped exactly when fatalError is TRUE. deliver keeps the guard phase = normal, so its guard-strengthening obligation is trivial and the event is disabled after report."/>
   <org.eventb.core.refinesMachine
       name="refines_FatalErrorStop"
       org.eventb.core.target="FatalErrorStop"/>

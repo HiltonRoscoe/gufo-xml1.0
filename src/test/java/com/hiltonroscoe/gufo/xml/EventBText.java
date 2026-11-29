@@ -129,7 +129,8 @@ final class EventBText {
         Context context = new Context(name);
         for (Element child : children(root)) {
             switch (child.getTagName()) {
-                case "org.eventb.core.comment" -> { }
+                case "org.eventb.core.comment" -> throw new IllegalArgumentException(
+                        name + " stores a comment as an element; Rodin keeps org.eventb.core.comment as an attribute");
                 case "org.eventb.core.carrierSet" -> context.sets.add(required(child, "org.eventb.core.identifier", name));
                 case "org.eventb.core.constant" -> context.constants.add(required(child, "org.eventb.core.identifier", name));
                 case "org.eventb.core.axiom" -> context.axioms.add(new Formula(
@@ -148,7 +149,8 @@ final class EventBText {
         Machine machine = new Machine(name);
         for (Element child : children(root)) {
             switch (child.getTagName()) {
-                case "org.eventb.core.comment" -> { }
+                case "org.eventb.core.comment" -> throw new IllegalArgumentException(
+                        name + " stores a comment as an element; Rodin keeps org.eventb.core.comment as an attribute");
                 case "org.eventb.core.seesContext" -> machine.sees.add(required(child, "org.eventb.core.target", name));
                 case "org.eventb.core.refinesMachine" -> {
                     if (machine.refines != null) {
@@ -178,7 +180,8 @@ final class EventBText {
         Event event = new Event(label);
         for (Element child : children(element)) {
             switch (child.getTagName()) {
-                case "org.eventb.core.comment" -> { }
+                case "org.eventb.core.comment" -> throw new IllegalArgumentException(
+                        machine + "." + label + " stores a comment as an element; Rodin keeps org.eventb.core.comment as an attribute");
                 case "org.eventb.core.refinesEvent" -> {
                     if (event.refines != null) {
                         throw new IllegalArgumentException(machine + "." + label + " refines two events");

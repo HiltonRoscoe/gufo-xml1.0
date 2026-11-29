@@ -2,9 +2,8 @@
 <org.eventb.core.machineFile
     version="5"
     org.eventb.core.configuration="org.eventb.core.fwd"
+    org.eventb.core.comment="Abstract machine for XML 1.0 clause 1.2. report brings about a fatal error during xml1:Parse and leaves the processor stopped. deliver is normal delivery of character data and logical structure. Delivery is enabled only while phase = normal."
     alt="FatalErrorStop">
-  <org.eventb.core.comment name="comment"
-      org.eventb.core.comment="Abstract machine for XML 1.0 clause 1.2. report brings about a fatal error during xml1:Parse and leaves the processor stopped. deliver is normal delivery of character data and logical structure. Delivery is enabled only while phase = normal."/>
   <org.eventb.core.seesContext
       name="sees_XmlFatalError"
       org.eventb.core.target="XmlFatalError"/>
