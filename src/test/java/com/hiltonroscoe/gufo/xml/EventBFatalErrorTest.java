@@ -37,7 +37,7 @@ class EventBFatalErrorTest {
 
     @BeforeAll
     static void translateCamille() throws Exception {
-        project = CamilleProject.generate(ROOT, ROOT.resolve("eventb/fatal-error"));
+        project = CamilleProject.generate(ROOT.resolve("eventb/fatal-error"));
     }
     private static final String VOCABULARY = "https://hiltonroscoe.com/ns/gufo/eventb-coverage#";
     private static final Set<String> STATUSES = Set.of(
