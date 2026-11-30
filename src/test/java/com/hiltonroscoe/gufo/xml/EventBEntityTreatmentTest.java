@@ -36,7 +36,7 @@ class EventBEntityTreatmentTest {
 
     @BeforeAll
     static void translateCamille() throws Exception {
-        project = CamilleProject.generate(ROOT, ROOT.resolve("eventb/entity-treatment"));
+        project = CamilleProject.generate(ROOT.resolve("eventb/entity-treatment"));
     }
     private static final String VOCABULARY = "https://hiltonroscoe.com/ns/gufo/eventb-coverage#";
     private static final List<String> NINE = List.of(
