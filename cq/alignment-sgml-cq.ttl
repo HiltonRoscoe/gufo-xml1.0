@@ -55,39 +55,20 @@ ASK WHERE { xml1:Element markup:alignsWith sgml:Element }
 
 xml1:CQ-memo-is-not-an-sgml-document a xml1:CompetencyQuestion ;
     rdfs:label "memo-is-not-an-sgml-document"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
-ASK WHERE { xml1:memoDoc a sgml:SGMLDocument }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "inconsistency probe: xml1:memoDoc a sgml:SGMLDocument" ;
+    xml1:expectedAnswer "inconsistent" .
 
 xml1:CQ-document-is-not-subclass-of-sgml-document a xml1:CompetencyQuestion ;
     rdfs:label "document-is-not-subclass-of-sgml-document"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xml1:Document rdfs:subClassOf sgml:SGMLDocument }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "disjoint: xml1:Document owl:disjointWith sgml:SGMLDocument" ;
+    xml1:expectedAnswer "disjoint" .
 
 xml1:CQ-element-is-not-subclass-of-sgml-element a xml1:CompetencyQuestion ;
     rdfs:label "element-is-not-subclass-of-sgml-element"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xml1:Element rdfs:subClassOf sgml:Element }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "disjoint: xml1:Element owl:disjointWith sgml:Element" ;
+    xml1:expectedAnswer "disjoint" .
 
 xml1:CQ-no-sgml-declaration-on-the-document a xml1:CompetencyQuestion ;
     rdfs:label "no-sgml-declaration-on-the-document"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xml1:Document rdfs:subClassOf sgml:SGMLDeclaration }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "disjoint: xml1:Document owl:disjointWith sgml:SGMLDeclaration" ;
+    xml1:expectedAnswer "disjoint" .

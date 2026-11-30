@@ -51,4 +51,5 @@ xml1:SuggestedNamePractice a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
     rdfs:label "Suggested name practice"@en ;
     skos:definition "Non-normative advice on choosing names that will still be legal if the name-character rules are tightened. It does not change production Name."@en ;
+    owl:disjointWith xml1:Name ;
     cov:clauseNumber "J" .

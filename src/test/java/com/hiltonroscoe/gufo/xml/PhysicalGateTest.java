@@ -31,18 +31,20 @@ class PhysicalGateTest {
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         SELECT ?e WHERE { xml1:memoDoc xml1:hasDocumentEntity ?e }
                         """, 1),
-                new CqSpec("document-entity-has-no-name", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xml1:memoEntity xml1:hasEntityName ?n }
-                        """, 0),
+                CqSpec.inconsistency("document-entity-has-no-name", """
+                        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+                        xml1:hasEntityName a owl:DatatypeProperty .
+                        xml1:memoEntity xml1:hasEntityName "memo" .
+                        """),
                 new CqSpec("five-predefined", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         SELECT ?e WHERE { ?e a xml1:PredefinedEntity }
                         """, 5),
-                new CqSpec("unparsed-is-not-parsed", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xml1:pic a xml1:ParsedEntity }
-                        """, 0),
+                CqSpec.inconsistency("unparsed-is-not-parsed", """
+                        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        xml1:pic a xml1:ParsedEntity .
+                        """),
                 new CqSpec("content-parameter-is-not-recognized", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         ASK WHERE {

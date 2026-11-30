@@ -31,19 +31,20 @@ class ConformanceGateTest {
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         ASK WHERE { xml1:ErratumS01 xml1:amends xml1:XML10FifthEdition }
                         """, 1),
-                new CqSpec("s01-is-not-in-force", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xml1:ErratumS01 xml1:inForce true }
-                        """, 0),
-                new CqSpec("erratum-is-not-the-recommendation", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xml1:ErratumS01 a xml1:Recommendation }
-                        """, 0),
-                new CqSpec("validating-is-not-non-validating", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:ValidatingProcessor rdfs:subClassOf xml1:NonValidatingProcessor }
-                        """, 0),
+                CqSpec.inconsistency("s01-is-not-in-force", """
+                        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+                        xml1:inForce a owl:DatatypeProperty .
+                        xml1:ErratumS01 xml1:inForce true .
+                        """),
+                CqSpec.inconsistency("erratum-is-not-the-recommendation", """
+                        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        xml1:ErratumS01 a xml1:Recommendation .
+                        """),
+                CqSpec.disjoint(
+                        "validating-is-not-non-validating",
+                        "https://hiltonroscoe.com/ns/gufo/xml#ValidatingProcessor",
+                        "https://hiltonroscoe.com/ns/gufo/xml#NonValidatingProcessor"),
                 new CqSpec("iso-8879-is-cited", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         ASK WHERE { xml1:refISO8879 a xml1:ReferencedDocument }
@@ -52,11 +53,11 @@ class ConformanceGateTest {
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         ASK WHERE { xml1:GS_Letter a xml1:OrphanedNameCharacterClass }
                         """, 1),
-                new CqSpec("specification-document-is-not-a-kind", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX gufo: <http://purl.org/nemo/gufo#>
-                        ASK WHERE { xml1:SpecificationDocument a gufo:Kind }
-                        """, 0),
+                CqSpec.inconsistency("specification-document-is-not-a-kind", """
+                        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        @prefix gufo: <http://purl.org/nemo/gufo#> .
+                        xml1:SpecificationDocument a gufo:Kind .
+                        """),
                 new CqSpec("recommendation-specializes-markup", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>

@@ -19,4 +19,4 @@
 xml1:Element a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:Object ;
     rdfs:label "Element"@en ;
-    rdfs:comment "Smoke-test stand-in for an XML element. The foundational module replaces this ontology IRI with the real spine."@en .
+    rdfs:comment "Smoke-test stand-in for an XML element. No finer gufo class applies. The foundational module replaces this ontology IRI with the real spine."@en .

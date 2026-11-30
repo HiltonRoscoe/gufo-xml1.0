@@ -35,11 +35,10 @@ class AppendicesGateTest {
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         ASK WHERE { xml1:SgmlDesignClaim xml1:cites xml1:refClark }
                         """, 1),
-                new CqSpec("name-advice-is-not-the-name-production", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:SuggestedNamePractice rdfs:subClassOf xml1:Name }
-                        """, 0),
+                CqSpec.disjoint(
+                        "name-advice-is-not-the-name-production",
+                        "https://hiltonroscoe.com/ns/gufo/xml#SuggestedNamePractice",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Name"),
                 new CqSpec("autodetection-is-encoded", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         PREFIX owl: <http://www.w3.org/2002/07/owl#>

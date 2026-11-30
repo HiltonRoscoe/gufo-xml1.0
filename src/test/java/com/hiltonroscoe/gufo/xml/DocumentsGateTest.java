@@ -35,14 +35,14 @@ class DocumentsGateTest {
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         ASK WHERE { xml1:memoPi xml1:hasTarget xml1:styleTarget }
                         """, 1),
-                new CqSpec("reserved-target-is-not-a-pi-target", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xml1:xmlTarget a xml1:PITarget }
-                        """, 0),
-                new CqSpec("comment-is-not-character-data", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xml1:memoComment a xml1:CharacterData }
-                        """, 0),
+                CqSpec.inconsistency("reserved-target-is-not-a-pi-target", """
+                        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        xml1:xmlTarget a xml1:PITarget .
+                        """),
+                CqSpec.inconsistency("comment-is-not-character-data", """
+                        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        xml1:memoComment a xml1:CharacterData .
+                        """),
                 new CqSpec("pi-target-disjoint-from-reserved", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         PREFIX owl: <http://www.w3.org/2002/07/owl#>

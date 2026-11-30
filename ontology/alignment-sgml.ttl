@@ -36,3 +36,6 @@ xml1:MarkupDeclaration markup:alignsWith sgml:MarkupDeclaration .
 xml1:DTD markup:alignsWith sgml:DTD .
 xml1:Parse markup:alignsWith sgml:Parse .
 xml1:Conformance markup:alignsWith sgml:Conformance .
+
+xml1:Document owl:disjointWith sgml:SGMLDocument , sgml:SGMLDeclaration .
+xml1:Element owl:disjointWith sgml:Element .

@@ -38,11 +38,8 @@ SELECT ?e WHERE { xml1:memoDoc xml1:hasDocumentEntity ?e }
 
 xml1:CQ-document-entity-has-no-name a xml1:CompetencyQuestion ;
     rdfs:label "document-entity-has-no-name"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xml1:memoEntity xml1:hasEntityName ?n }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "inconsistency probe: xml1:memoEntity xml1:hasEntityName memo" ;
+    xml1:expectedAnswer "inconsistent" .
 
 xml1:CQ-five-predefined a xml1:CompetencyQuestion ;
     rdfs:label "five-predefined"@en ;
@@ -54,11 +51,8 @@ SELECT ?e WHERE { ?e a xml1:PredefinedEntity }
 
 xml1:CQ-unparsed-is-not-parsed a xml1:CompetencyQuestion ;
     rdfs:label "unparsed-is-not-parsed"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xml1:pic a xml1:ParsedEntity }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "inconsistency probe: xml1:pic a xml1:ParsedEntity" ;
+    xml1:expectedAnswer "inconsistent" .
 
 xml1:CQ-content-parameter-is-not-recognized a xml1:CompetencyQuestion ;
     rdfs:label "content-parameter-is-not-recognized"@en ;
