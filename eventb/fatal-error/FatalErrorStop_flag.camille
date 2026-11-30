@@ -1,0 +1,47 @@
+machine FatalErrorStop_flag /* Superposition refinement. phase is retained. fatalError is new. The gluing invariant is phase = stopped exactly when fatalError is TRUE. deliver keeps the guard phase = normal, so its guard-strengthening obligation is trivial and the event is disabled after report. */
+
+refines FatalErrorStop
+
+sees XmlFatalError
+
+variables
+  phase /* Retained from FatalErrorStop. Rodin equates the abstract and concrete values. */
+  fatalError /* Machine view of xml1:FatalError. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_error fatalError∈BOOL
+  @glue phase=stopped⇔fatalError=TRUE /* Gluing invariant. A stopped processor is exactly a reported fatal error. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ normal
+  @init_error fatalError ≔ FALSE
+  end
+
+  event report /* Report a fatal error and stop. Refines report. */
+  refines report
+  any d p
+  where
+  @grd_phase phase=normal
+  @grd_d d∈Document
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ stopped
+  @act_error fatalError ≔ TRUE
+  end
+
+  event deliver /* Same guard as the abstract delivery. Disabled when phase = stopped. */
+  refines deliver
+  any d p a
+  where
+  @grd_phase phase=normal
+  @grd_d d∈Document
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  then
+  @act_phase phase ≔ normal
+  end
+
+end

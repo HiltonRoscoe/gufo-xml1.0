@@ -1,0 +1,38 @@
+machine FatalErrorStop /* Abstract machine for XML 1.0 clause 1.2. report brings about a fatal error during xml1:Parse and leaves the processor stopped. deliver is normal delivery of character data and logical structure. Delivery is enabled only while phase = normal. */
+
+sees XmlFatalError
+
+variables
+  phase /* Current processing phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ normal
+  end
+
+  event report /* Detect and report xml1:FatalError during xml1:Parse. Clause 1.2. The situation class stays on the spine. */
+  any d p
+  where
+  @grd_phase phase=normal
+  @grd_d d∈Document
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ stopped
+  end
+
+  event deliver /* Normal delivery to the application. Disabled after report because that leaves phase = stopped. Not an OWL class. */
+  any d p a
+  where
+  @grd_phase phase=normal
+  @grd_d d∈Document
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  then
+  @act_phase phase ≔ normal
+  end
+
+end

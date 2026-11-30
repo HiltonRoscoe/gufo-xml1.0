@@ -1,5 +1,6 @@
 package com.hiltonroscoe.gufo.xml;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -23,15 +24,21 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The fatal-error Rodin project is unloaded by the spine.
- * {@link EventBText} reads the committed component files, rejects text that
- * is not well-formed Event-B, and checks the coverage-row guards and actions.
- * The state walk checks that a reported fatal error disables delivery.
+ * The fatal-error development is unloaded by the spine. Camille text is the
+ * source. The test generates the Rodin save. {@link EventBText} reads that
+ * save, rejects text that is not well-formed Event-B, and checks the
+ * coverage-row guards and actions. The state walk checks that a reported
+ * fatal error disables delivery.
  */
 class EventBFatalErrorTest {
 
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
-    private static final Path PROJECT = ROOT.resolve("eventb/fatal-error");
+    private static Path project;
+
+    @BeforeAll
+    static void translateCamille() throws Exception {
+        project = CamilleProject.generate(ROOT.resolve("eventb/fatal-error"));
+    }
     private static final String VOCABULARY = "https://hiltonroscoe.com/ns/gufo/eventb-coverage#";
     private static final Set<String> STATUSES = Set.of(
             "context", "machine", "refinement", "recorded", "left-in-owl");
@@ -62,7 +69,7 @@ class EventBFatalErrorTest {
         }
         assertFalse(registry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xml#>"));
 
-        Set<String> ids = EventBText.check(PROJECT, registry, "xml1:EventB-");
+        Set<String> ids = EventBText.check(project, registry, "xml1:EventB-");
         for (String id : List.of(
                 "xml1:EventB-1_0-processor",
                 "xml1:EventB-1_0-application",
@@ -98,7 +105,7 @@ class EventBFatalErrorTest {
 
     @Test
     void reportedFatalErrorDisablesDelivery() throws Exception {
-        Map<String, ElementSpec> concrete = components(PROJECT.resolve("FatalErrorStop_flag.bum"));
+        Map<String, ElementSpec> concrete = components(project.resolve("FatalErrorStop_flag.bum"));
         assertEquals("phase=stopped⇔fatalError=TRUE", concrete.get("glue").predicate);
         State start = apply(new State(null, null), concrete.get("INITIALISATION").actions);
         assertEquals(new State("normal", false), start);
@@ -126,7 +133,7 @@ class EventBFatalErrorTest {
         assertFalse(enabled(concrete.get("report"), new State("stopped", true)));
         assertTrue(enabled(concrete.get("deliver"), new State("normal", false)));
 
-        Map<String, ElementSpec> abs = components(PROJECT.resolve("FatalErrorStop.bum"));
+        Map<String, ElementSpec> abs = components(project.resolve("FatalErrorStop.bum"));
         assertEquals("stopped",
                 apply(new State("normal", false), abs.get("report").actions).phase);
         assertEquals("normal",

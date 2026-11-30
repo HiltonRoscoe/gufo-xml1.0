@@ -59,7 +59,7 @@ tests/shacl/xml-cycle-shapes.ttl Entity-reference acyclicity
 docs/clause-map.md              Clause-to-phase map
 eventb/eventb-coverage.ttl      Event-B coverage vocabulary
 eventb/fatal-error-coverage.ttl which sentences the fatal-error machine formalizes
-eventb/fatal-error/             Rodin project for the fatal-error stop
+eventb/fatal-error/             Camille text for the fatal-error stop
 skills/ontology-inconsistency-triage/   Inconsistency triage skill
 
 `eventb/` is not imported by the spine. The gate file list does not load it.
