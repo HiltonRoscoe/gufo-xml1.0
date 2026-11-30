@@ -118,22 +118,13 @@ SELECT ?c WHERE {
 
 xml1:CQ-application-is-not-processor a xml1:CompetencyQuestion ;
     rdfs:label "application-is-not-processor"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xml1:Application rdfs:subClassOf xml1:XMLProcessor }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "disjoint: xml1:Application owl:disjointWith xml1:XMLProcessor" ;
+    xml1:expectedAnswer "disjoint" .
 
 xml1:CQ-element-is-not-event a xml1:CompetencyQuestion ;
     rdfs:label "element-is-not-event"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX gufo: <http://purl.org/nemo/gufo#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xml1:Element rdfs:subClassOf* gufo:Event }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "disjoint: xml1:Element owl:disjointWith gufo:Event" ;
+    xml1:expectedAnswer "disjoint" .
 
 xml1:CQ-validity-constraint-is-markup-constraint a xml1:CompetencyQuestion ;
     rdfs:label "validity-constraint-is-markup-constraint"@en ;

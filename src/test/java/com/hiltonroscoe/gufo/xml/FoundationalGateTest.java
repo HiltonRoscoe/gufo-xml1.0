@@ -84,17 +84,14 @@ class FoundationalGateTest {
                             FILTER(STRSTARTS(STR(?c), "https://hiltonroscoe.com/ns/gufo/xml#"))
                         }
                         """, 2),
-                new CqSpec("application-is-not-processor", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:Application rdfs:subClassOf xml1:XMLProcessor }
-                        """, 0),
-                new CqSpec("element-is-not-event", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX gufo: <http://purl.org/nemo/gufo#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:Element rdfs:subClassOf* gufo:Event }
-                        """, 0),
+                CqSpec.disjoint(
+                        "application-is-not-processor",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Application",
+                        "https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor"),
+                CqSpec.disjoint(
+                        "element-is-not-event",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Element",
+                        "http://purl.org/nemo/gufo#Event"),
                 new CqSpec("validity-constraint-is-markup-constraint", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>

@@ -46,19 +46,13 @@ ASK WHERE { xml1:memoPi xml1:hasTarget xml1:styleTarget }
 
 xml1:CQ-reserved-target-is-not-a-pi-target a xml1:CompetencyQuestion ;
     rdfs:label "reserved-target-is-not-a-pi-target"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xml1:xmlTarget a xml1:PITarget }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "inconsistency probe: xml1:xmlTarget a xml1:PITarget" ;
+    xml1:expectedAnswer "inconsistent" .
 
 xml1:CQ-comment-is-not-character-data a xml1:CompetencyQuestion ;
     rdfs:label "comment-is-not-character-data"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xml1:memoComment a xml1:CharacterData }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "inconsistency probe: xml1:memoComment a xml1:CharacterData" ;
+    xml1:expectedAnswer "inconsistent" .
 
 xml1:CQ-pi-target-disjoint-from-reserved a xml1:CompetencyQuestion ;
     rdfs:label "pi-target-disjoint-from-reserved"@en ;

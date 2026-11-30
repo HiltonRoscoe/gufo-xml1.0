@@ -39,11 +39,10 @@ class LogicalGateTest {
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         SELECT ?p WHERE { ?p xml1:partOf xml1:memoSeq }
                         """, 2),
-                new CqSpec("empty-is-not-element-content", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:EmptyContent rdfs:subClassOf xml1:ElementContent }
-                        """, 0),
+                CqSpec.disjoint(
+                        "empty-is-not-element-content",
+                        "https://hiltonroscoe.com/ns/gufo/xml#EmptyContent",
+                        "https://hiltonroscoe.com/ns/gufo/xml#ElementContent"),
                 new CqSpec("br-is-empty", """
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         ASK WHERE { xml1:brDecl xml1:hasContentSpec xml1:brEmpty }
@@ -52,15 +51,14 @@ class LogicalGateTest {
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
                         ASK WHERE { xml1:pEl xml1:hasParent xml1:memoEl }
                         """, 1),
-                new CqSpec("child-is-not-root", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xml1:pEl a xml1:RootElement }
-                        """, 0),
-                new CqSpec("attribute-is-not-its-declaration", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:Attribute rdfs:subClassOf xml1:AttributeDefinition }
-                        """, 0)
+                CqSpec.inconsistency("child-is-not-root", """
+                        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        xml1:pEl a xml1:RootElement .
+                        """),
+                CqSpec.disjoint(
+                        "attribute-is-not-its-declaration",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Attribute",
+                        "https://hiltonroscoe.com/ns/gufo/xml#AttributeDefinition")
         );
         var support = OntologyLayout.support(
                 "documents", "foundational-abox", "documents-abox");

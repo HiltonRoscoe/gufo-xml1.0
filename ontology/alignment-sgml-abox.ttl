@@ -14,3 +14,5 @@
     rdfs:comment """
         Reuses the memo document. Adds no SGML type.
     """@en .
+
+xml1:memoDoc a xml1:Document .

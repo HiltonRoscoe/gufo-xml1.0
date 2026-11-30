@@ -46,12 +46,8 @@ ASK WHERE { xml1:SgmlDesignClaim xml1:cites xml1:refClark }
 
 xml1:CQ-name-advice-is-not-the-name-production a xml1:CompetencyQuestion ;
     rdfs:label "name-advice-is-not-the-name-production"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xml1:SuggestedNamePractice rdfs:subClassOf xml1:Name }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "disjoint: xml1:SuggestedNamePractice owl:disjointWith xml1:Name" ;
+    xml1:expectedAnswer "disjoint" .
 
 xml1:CQ-autodetection-is-encoded a xml1:CompetencyQuestion ;
     rdfs:label "autodetection-is-encoded"@en ;

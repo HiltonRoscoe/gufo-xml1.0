@@ -38,28 +38,18 @@ ASK WHERE { xml1:ErratumS01 xml1:amends xml1:XML10FifthEdition }
 
 xml1:CQ-s01-is-not-in-force a xml1:CompetencyQuestion ;
     rdfs:label "s01-is-not-in-force"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xml1:ErratumS01 xml1:inForce true }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "inconsistency probe: xml1:ErratumS01 xml1:inForce true" ;
+    xml1:expectedAnswer "inconsistent" .
 
 xml1:CQ-erratum-is-not-the-recommendation a xml1:CompetencyQuestion ;
     rdfs:label "erratum-is-not-the-recommendation"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xml1:ErratumS01 a xml1:Recommendation }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "inconsistency probe: xml1:ErratumS01 a xml1:Recommendation" ;
+    xml1:expectedAnswer "inconsistent" .
 
 xml1:CQ-validating-is-not-non-validating a xml1:CompetencyQuestion ;
     rdfs:label "validating-is-not-non-validating"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xml1:ValidatingProcessor rdfs:subClassOf xml1:NonValidatingProcessor }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "disjoint: xml1:ValidatingProcessor owl:disjointWith xml1:NonValidatingProcessor" ;
+    xml1:expectedAnswer "disjoint" .
 
 xml1:CQ-iso-8879-is-cited a xml1:CompetencyQuestion ;
     rdfs:label "iso-8879-is-cited"@en ;
@@ -79,12 +69,8 @@ ASK WHERE { xml1:GS_Letter a xml1:OrphanedNameCharacterClass }
 
 xml1:CQ-specification-document-is-not-a-kind a xml1:CompetencyQuestion ;
     rdfs:label "specification-document-is-not-a-kind"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX gufo: <http://purl.org/nemo/gufo#>
-ASK WHERE { xml1:SpecificationDocument a gufo:Kind }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "inconsistency probe: xml1:SpecificationDocument a gufo:Kind" ;
+    xml1:expectedAnswer "inconsistent" .
 
 xml1:CQ-recommendation-specializes-markup a xml1:CompetencyQuestion ;
     rdfs:label "recommendation-specializes-markup"@en ;
