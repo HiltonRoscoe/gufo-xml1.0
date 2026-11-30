@@ -24,11 +24,13 @@ import java.util.regex.Pattern;
  * well-formed Event-B in the fragment these developments use, or that
  * disagrees with the coverage-row guards and actions.
  *
- * <p>The fragment is predicates built from {@code =}, {@code ∈}, {@code ⇔},
- * {@code partition}, and set extension, and assignments {@code ≔} and
- * {@code :∈}. Names are resolved against the seen context, the machine
- * variables, the event parameters, and the BOOL prelude. This is not a
- * Rodin proof, and it does not discharge proof obligations.
+ * <p>The fragment is predicates built from {@code =}, {@code ∈}, {@code ⊆},
+ * {@code ⇔}, {@code partition}, and set extension; set expressions
+ * {@code ∩}, {@code ×}, {@code →}, and {@code ∅}; maplets and function
+ * application; and assignments {@code ≔} and {@code :∈}. Names are resolved
+ * against the seen context, the machine variables, the event parameters,
+ * and the BOOL prelude. This is not a Rodin proof, and it does not
+ * discharge proof obligations.
  */
 final class EventBText {
 
@@ -346,6 +348,8 @@ final class EventBText {
             for (Expr axiom : axioms) {
                 scope.absorbPartition(axiom);
                 scope.absorbMembership(axiom, context.constants);
+                scope.absorbSubset(axiom, context.constants);
+                scope.absorbFunction(axiom, context.constants);
             }
             for (String constant : context.constants) {
                 if (!scope.typed(constant)) {
@@ -479,7 +483,7 @@ final class EventBText {
     }
 
     private enum Kind {
-        PREDICATE, SET, ELEMENT
+        PREDICATE, SET, ELEMENT, FUNCTION, PAIR
     }
 
     private static final class Scope {
@@ -499,8 +503,16 @@ final class EventBText {
         }
 
         void declare(String name, Kind kind, String carrier) {
-            Binding previous = bindings.put(name, new Binding(kind, carrier));
-            if (previous != null && (previous.kind != kind || !previous.carrier.equals(carrier))) {
+            declare(name, new Binding(kind, carrier, null, null));
+        }
+
+        void declareFunction(String name, String domainLeft, String domainRight, String range) {
+            declare(name, new Binding(Kind.FUNCTION, range, domainLeft, domainRight));
+        }
+
+        private void declare(String name, Binding binding) {
+            Binding previous = bindings.put(name, binding);
+            if (previous != null && !previous.equals(binding)) {
                 throw new IllegalArgumentException(where + " types " + name + " two ways");
             }
         }
@@ -523,7 +535,7 @@ final class EventBText {
         void importFrom(Scope other) {
             for (var entry : other.bindings.entrySet()) {
                 if (entry.getValue() != null) {
-                    declare(entry.getKey(), entry.getValue().kind, entry.getValue().carrier);
+                    declare(entry.getKey(), entry.getValue());
                 }
             }
         }
@@ -569,9 +581,40 @@ final class EventBText {
                     && rel.right instanceof Ident set && holders.contains(ident.name)) {
                 Binding right = bindings.get(set.name);
                 if (right != null && right.kind == Kind.SET && !typed(ident.name)) {
-                    declare(ident.name, Kind.ELEMENT, set.name);
+                    declare(ident.name, Kind.ELEMENT, right.carrier);
                 }
             }
+        }
+
+        void absorbSubset(Expr expr, List<String> holders) {
+            if (expr instanceof Subset subset && subset.left instanceof Ident ident
+                    && subset.right instanceof Ident set && holders.contains(ident.name)) {
+                Binding right = bindings.get(set.name);
+                if (right != null && right.kind == Kind.SET && !typed(ident.name)) {
+                    declare(ident.name, Kind.SET, right.carrier);
+                }
+            }
+        }
+
+        void absorbFunction(Expr expr, List<String> holders) {
+            if (!(expr instanceof Rel rel) || rel.op != Op.IN || !(rel.left instanceof Ident ident)
+                    || !holders.contains(ident.name) || typed(ident.name)) {
+                return;
+            }
+            if (!(rel.right instanceof Arrow arrow) || !(arrow.left instanceof Product product)
+                    || !(product.left instanceof Ident domainLeft)
+                    || !(product.right instanceof Ident domainRight)
+                    || !(arrow.right instanceof Ident range)) {
+                return;
+            }
+            Binding left = bindings.get(domainLeft.name);
+            Binding right = bindings.get(domainRight.name);
+            Binding result = bindings.get(range.name);
+            if (left == null || right == null || result == null
+                    || left.kind != Kind.SET || right.kind != Kind.SET || result.kind != Kind.SET) {
+                return;
+            }
+            declareFunction(ident.name, left.carrier, right.carrier, result.carrier);
         }
 
         Kind type(Expr expr) {
@@ -604,6 +647,20 @@ final class EventBText {
                 return Kind.SET;
             }
             if (expr instanceof Call call) {
+                Binding function = bindings.get(call.name);
+                if (function != null && function.kind == Kind.FUNCTION) {
+                    if (call.args.size() != 1 || !(call.args.get(0) instanceof Maplet maplet)) {
+                        throw new IllegalArgumentException(where + " applies " + call.name + " to a non-maplet");
+                    }
+                    if (type(maplet.left) != Kind.ELEMENT || type(maplet.right) != Kind.ELEMENT) {
+                        throw new IllegalArgumentException(where + " applies " + call.name + " to a non-element");
+                    }
+                    if (!carrierOf(maplet.left).equals(function.domainLeft)
+                            || !carrierOf(maplet.right).equals(function.domainRight)) {
+                        throw new IllegalArgumentException(where + " applies " + call.name + " outside its domain");
+                    }
+                    return Kind.ELEMENT;
+                }
                 if (!call.name.equals("partition")) {
                     throw new IllegalArgumentException(where + " has unknown operator " + call.name);
                 }
@@ -616,10 +673,50 @@ final class EventBText {
                 }
                 return Kind.PREDICATE;
             }
+            if (expr instanceof Maplet maplet) {
+                if (type(maplet.left) != Kind.ELEMENT || type(maplet.right) != Kind.ELEMENT) {
+                    throw new IllegalArgumentException(where + " maplet is not a pair of elements");
+                }
+                return Kind.PAIR;
+            }
+            if (expr instanceof Product product) {
+                if (type(product.left) != Kind.SET || type(product.right) != Kind.SET) {
+                    throw new IllegalArgumentException(where + " product is not a pair of sets");
+                }
+                return Kind.SET;
+            }
+            if (expr instanceof Arrow arrow) {
+                if (type(arrow.left) != Kind.SET || type(arrow.right) != Kind.SET) {
+                    throw new IllegalArgumentException(where + " function arrow is not between sets");
+                }
+                return Kind.SET;
+            }
+            if (expr instanceof Inter inter) {
+                if (type(inter.left) != Kind.SET || type(inter.right) != Kind.SET
+                        || !setName(inter.left).equals(setName(inter.right))) {
+                    throw new IllegalArgumentException(where + " intersects differently typed sets");
+                }
+                return Kind.SET;
+            }
+            if (expr instanceof Empty) {
+                return Kind.SET;
+            }
+            if (expr instanceof Subset subset) {
+                if (type(subset.left) != Kind.SET || type(subset.right) != Kind.SET
+                        || !setName(subset.left).equals(setName(subset.right))) {
+                    throw new IllegalArgumentException(where + " subset mixes carriers");
+                }
+                return Kind.PREDICATE;
+            }
             if (expr instanceof Rel rel) {
+                if (rel.op == Op.IN && rel.left instanceof Ident ident && functionTyped(ident.name)
+                        && rel.right instanceof Arrow arrow && functionMatches(ident.name, arrow)) {
+                    type(arrow);
+                    return Kind.PREDICATE;
+                }
                 Kind left = type(rel.left);
                 Kind right = type(rel.right);
-                if (rel.op == Op.EQ && left == right && left != Kind.PREDICATE) {
+                if (rel.op == Op.EQ && left == right && left != Kind.PREDICATE && left != Kind.PAIR) {
                     if (left == Kind.ELEMENT) {
                         String leftCarrier = carrierOf(rel.left);
                         String rightCarrier = carrierOf(rel.right);
@@ -664,19 +761,47 @@ final class EventBText {
             }
         }
 
+        private boolean functionTyped(String name) {
+            Binding binding = bindings.get(name);
+            return binding != null && binding.kind == Kind.FUNCTION;
+        }
+
+        private boolean functionMatches(String name, Arrow arrow) {
+            Binding function = bindings.get(name);
+            if (!(arrow.left instanceof Product product)
+                    || !(product.left instanceof Ident domainLeft)
+                    || !(product.right instanceof Ident domainRight)
+                    || !(arrow.right instanceof Ident range)) {
+                return false;
+            }
+            Binding left = bindings.get(domainLeft.name);
+            Binding right = bindings.get(domainRight.name);
+            Binding result = bindings.get(range.name);
+            return left != null && right != null && result != null
+                    && left.carrier.equals(function.domainLeft)
+                    && right.carrier.equals(function.domainRight)
+                    && result.carrier.equals(function.carrier);
+        }
+
         private String carrierOf(Expr expr) {
             if (expr instanceof Ident ident) {
                 return bindings.get(ident.name).carrier;
+            }
+            if (expr instanceof Call call && functionTyped(call.name)) {
+                return bindings.get(call.name).carrier;
             }
             throw new IllegalArgumentException(where + " has no carrier for " + expr);
         }
 
         private String setName(Expr expr) {
             if (expr instanceof Ident ident && bindings.get(ident.name).kind == Kind.SET) {
-                return ident.name;
+                return bindings.get(ident.name).carrier;
             }
             if (expr instanceof SetExt ext) {
                 return bindings.get(((Ident) ext.members.get(0)).name).carrier;
+            }
+            if (expr instanceof Inter inter) {
+                return setName(inter.left);
             }
             throw new IllegalArgumentException(where + " is not a set " + expr);
         }
@@ -720,6 +845,10 @@ final class EventBText {
 
         private Expr parseRelation() {
             Expr left = parseExpr();
+            if (peek(Tok.SUB)) {
+                at++;
+                return new Subset(left, parseExpr());
+            }
             if (peek(Tok.EQ) || peek(Tok.IN)) {
                 Op op = tokens.get(at).kind == Tok.EQ ? Op.EQ : Op.IN;
                 at++;
@@ -729,6 +858,46 @@ final class EventBText {
         }
 
         private Expr parseExpr() {
+            Expr left = parseInter();
+            if (peek(Tok.TO)) {
+                at++;
+                return new Arrow(left, parseInter());
+            }
+            return left;
+        }
+
+        private Expr parseInter() {
+            Expr left = parseProduct();
+            while (peek(Tok.CAP)) {
+                at++;
+                left = new Inter(left, parseProduct());
+            }
+            return left;
+        }
+
+        private Expr parseProduct() {
+            Expr left = parseMaplet();
+            while (peek(Tok.TIMES)) {
+                at++;
+                left = new Product(left, parseMaplet());
+            }
+            return left;
+        }
+
+        private Expr parseMaplet() {
+            Expr left = parsePrimary();
+            while (peek(Tok.MAPSTO)) {
+                at++;
+                left = new Maplet(left, parsePrimary());
+            }
+            return left;
+        }
+
+        private Expr parsePrimary() {
+            if (peek(Tok.EMPTY)) {
+                at++;
+                return new Empty();
+            }
             if (peek(Tok.LBRACE)) {
                 at++;
                 List<Expr> members = new ArrayList<>();
@@ -803,6 +972,36 @@ final class EventBText {
             }
             if (c == '\u21D4') {
                 tokens.add(new Token(Tok.IFF, "\u21D4"));
+                i++;
+                continue;
+            }
+            if (c == '\u2286') {
+                tokens.add(new Token(Tok.SUB, "\u2286"));
+                i++;
+                continue;
+            }
+            if (c == '\u2229') {
+                tokens.add(new Token(Tok.CAP, "\u2229"));
+                i++;
+                continue;
+            }
+            if (c == '\u2205') {
+                tokens.add(new Token(Tok.EMPTY, "\u2205"));
+                i++;
+                continue;
+            }
+            if (c == '\u00D7') {
+                tokens.add(new Token(Tok.TIMES, "\u00D7"));
+                i++;
+                continue;
+            }
+            if (c == '\u2192') {
+                tokens.add(new Token(Tok.TO, "\u2192"));
+                i++;
+                continue;
+            }
+            if (c == '\u21A6') {
+                tokens.add(new Token(Tok.MAPSTO, "\u21A6"));
                 i++;
                 continue;
             }
@@ -894,14 +1093,15 @@ final class EventBText {
     }
 
     private enum Tok {
-        IDENT, IN, EQ, BEQ, BECOMES, IFF, LPAREN, RPAREN, LBRACE, RBRACE, COMMA, END
+        IDENT, IN, EQ, BEQ, BECOMES, IFF, SUB, CAP, EMPTY, TIMES, TO, MAPSTO,
+        LPAREN, RPAREN, LBRACE, RBRACE, COMMA, END
     }
 
     private enum Op {
         EQ, IN
     }
 
-    private sealed interface Expr permits Ident, SetExt, Call, Rel, Iff {
+    private sealed interface Expr permits Ident, SetExt, Call, Rel, Iff, Subset, Inter, Empty, Product, Arrow, Maplet {
     }
 
     private record Ident(String name) implements Expr {
@@ -934,6 +1134,42 @@ final class EventBText {
         }
     }
 
+    private record Subset(Expr left, Expr right) implements Expr {
+        @Override public String toString() {
+            return left + "\u2286" + right;
+        }
+    }
+
+    private record Inter(Expr left, Expr right) implements Expr {
+        @Override public String toString() {
+            return left + "\u2229" + right;
+        }
+    }
+
+    private record Empty() implements Expr {
+        @Override public String toString() {
+            return "\u2205";
+        }
+    }
+
+    private record Product(Expr left, Expr right) implements Expr {
+        @Override public String toString() {
+            return left + "\u00D7" + right;
+        }
+    }
+
+    private record Arrow(Expr left, Expr right) implements Expr {
+        @Override public String toString() {
+            return left + "\u2192" + right;
+        }
+    }
+
+    private record Maplet(Expr left, Expr right) implements Expr {
+        @Override public String toString() {
+            return left + "\u21A6" + right;
+        }
+    }
+
     private record Assignment(String target, Expr value, boolean member) {
         @Override public String toString() {
             return target + (member ? ":\u2208" : " \u2254 ") + value;
@@ -943,7 +1179,7 @@ final class EventBText {
     private record Token(Tok kind, String text) {
     }
 
-    private record Binding(Kind kind, String carrier) {
+    private record Binding(Kind kind, String carrier, String domainLeft, String domainRight) {
     }
 
     private record Formula(String label, String text) {

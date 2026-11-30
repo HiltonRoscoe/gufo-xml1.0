@@ -1,0 +1,261 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Which parts of XML 1.0 section 4.4 this Event-B development formalizes.
+# Not part of the reasoned ontology. xml# and xml#physical do not import
+# this document or the vocabulary. Rows name OWL IRIs. They do not
+# owl:imports the physical module, so a consumer of xml#physical does not
+# load them. The vocabulary on disk is eventb/eventb-coverage.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/xml#physical-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 entity-treatment Event-B coverage"@en ;
+    rdfs:comment "Sentences of the entity-treatment substitution considered for Rodin. The development is eventb/entity-treatment/. It lives with xml#physical and does not copy the nine treatment individuals."@en .
+
+xml1:EventB-phys-context a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ReferenceContext ;
+    ebcov:rodinComponent "XmlEntityTreatment.buc" ;
+    ebcov:rodinElement "ReferenceContext" ;
+    ebcov:rationale "Carrier set of reference-context individuals. The five context individuals stay in xml#physical."@en ;
+    rdfs:label "4.4 reference context Event-B coverage"@en .
+
+xml1:EventB-phys-kind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ReferenceKind ;
+    ebcov:rodinComponent "XmlEntityTreatment.buc" ;
+    ebcov:rodinElement "ReferenceKind" ;
+    ebcov:rationale "Carrier set of reference-kind individuals. The five kind individuals stay in xml#physical."@en ;
+    rdfs:label "4.4 reference kind Event-B coverage"@en .
+
+xml1:EventB-phys-treatment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:EntityTreatment ;
+    ebcov:rodinComponent "XmlEntityTreatment.buc" ;
+    ebcov:rodinElement "EntityTreatment" ;
+    ebcov:rationale "Carrier set of the treatment class. The nine individuals are not an Event-B partition."@en ;
+    rdfs:label "4.4 entity treatment Event-B coverage"@en .
+
+xml1:EventB-phys-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "XmlEntityTreatment.buc" ;
+    ebcov:rodinElement "ReplacementText" ;
+    ebcov:rationale "Carrier set of replacement text. The construction rules of clause 4.5 stay in the physical module."@en ;
+    rdfs:label "4.5 replacement text Event-B coverage"@en .
+
+xml1:EventB-phys-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlEntityTreatment.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "Carrier set of the processor that applies a treatment. The kind stays on the spine."@en ;
+    rdfs:label "processor Event-B coverage"@en .
+
+xml1:EventB-phys-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEntityTreatment.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "Enumerated machine state pending, included, and stopped. Not a gUFO class."@en ;
+    rdfs:label "substitution phase Event-B coverage"@en .
+
+xml1:EventB-phys-including a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:TreatmentIncluded ;
+    ebcov:rodinComponent "XmlEntityTreatment.buc" ;
+    ebcov:rodinElement "including" ;
+    ebcov:rationale "The subset of treatments that include replacement text. The axiom does not name xml1:TreatmentIncluded, so the nine individuals are not copied."@en ;
+    rdfs:label "including subset Event-B coverage"@en .
+
+xml1:EventB-phys-forbidding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:TreatmentForbidden ;
+    ebcov:rodinComponent "XmlEntityTreatment.buc" ;
+    ebcov:rodinElement "forbidding" ;
+    ebcov:rationale "The subset of treatments that report a fatal error. The axiom does not name xml1:TreatmentForbidden."@en ;
+    rdfs:label "forbidding subset Event-B coverage"@en .
+
+xml1:EventB-phys-table a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:TreatmentRule ;
+    ebcov:rodinComponent "XmlEntityTreatment.buc" ;
+    ebcov:rodinElement "treatment" ;
+    ebcov:rationale "The table as a total function from a reference context and a reference kind to a treatment. The twenty-five cells are not axioms of this context."@en ;
+    rdfs:label "treatment table Event-B coverage"@en .
+
+xml1:EventB-phys-resolve a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:TreatmentRule ;
+    ebcov:rodinComponent "EntitySubstitution.bum" ;
+    ebcov:rodinElement "resolve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "k∈ReferenceKind" ;
+    ebcov:guard "t∈EntityTreatment" ;
+    ebcov:guard "treatment(c↦k)=t" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase:∈{included,stopped}" ;
+    ebcov:rationale "Resolving one cell leaves the processor included or stopped. Which outcome the cell selects is the refinement."@en ;
+    rdfs:label "resolve Event-B coverage"@en .
+
+xml1:EventB-phys-include a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:TreatmentIncluded ;
+    ebcov:rodinComponent "EntitySubstitution_effect.bum" ;
+    ebcov:rodinElement "include" ;
+    ebcov:refines "resolve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "k∈ReferenceKind" ;
+    ebcov:guard "t∈EntityTreatment" ;
+    ebcov:guard "treatment(c↦k)=t" ;
+    ebcov:guard "t∈including" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ included" ;
+    ebcov:action "substituted ≔ TRUE" ;
+    ebcov:action "fatalError ≔ FALSE" ;
+    ebcov:rationale "An including treatment includes the replacement text in the current context. The text parameter is that replacement text."@en ;
+    rdfs:label "4.4.2 include Event-B coverage"@en .
+
+xml1:EventB-phys-forbid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:TreatmentForbidden ;
+    ebcov:rodinComponent "EntitySubstitution_effect.bum" ;
+    ebcov:rodinElement "forbid" ;
+    ebcov:refines "resolve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "k∈ReferenceKind" ;
+    ebcov:guard "t∈EntityTreatment" ;
+    ebcov:guard "treatment(c↦k)=t" ;
+    ebcov:guard "t∈forbidding" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "substituted ≔ FALSE" ;
+    ebcov:action "fatalError ≔ TRUE" ;
+    ebcov:rationale "A forbidding treatment reports a fatal error and does not include the replacement text."@en ;
+    rdfs:label "4.4.4 forbid Event-B coverage"@en .
+
+xml1:EventB-phys-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:FatalError ;
+    ebcov:rodinComponent "EntitySubstitution_effect.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "phase = stopped exactly when fatalError is TRUE. The situation type stays on the spine."@en ;
+    rdfs:label "fatal-error gluing invariant"@en .
+
+xml1:EventB-phys-included a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:TreatmentIncluded ;
+    ebcov:rodinComponent "EntitySubstitution_effect.bum" ;
+    ebcov:rodinElement "includedGlue" ;
+    ebcov:rationale "phase = included exactly when replacement text has been substituted into the current context."@en ;
+    rdfs:label "substitution gluing invariant"@en .
+
+xml1:EventB-phys-substituted a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "EntitySubstitution_effect.bum" ;
+    ebcov:rodinElement "substituted" ;
+    ebcov:rationale "The flag is this machine's view of replacement text included in the current context. It is not a second replacement-text class."@en ;
+    rdfs:label "substituted flag Event-B coverage"@en .
+
+xml1:EventB-phys-fatal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:FatalError ;
+    ebcov:rodinComponent "EntitySubstitution_effect.bum" ;
+    ebcov:rodinElement "fatalError" ;
+    ebcov:rationale "The flag is this machine's view of the fatal error a forbidding treatment brings about. This development does not declare a second situation class."@en ;
+    rdfs:label "fatal-error flag Event-B coverage"@en .
+
+xml1:EventB-phys-nine a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:EntityTreatment ;
+    ebcov:rationale "The nine treatment individuals are the OWL enumeration. This development does not redeclare them as constants."@en ;
+    rdfs:label "nine treatments Event-B coverage"@en .
+
+xml1:EventB-phys-rules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:TreatmentRule ;
+    ebcov:rationale "The twenty-five cells stay individuals of the physical module. The context has the table function and does not restate the cells."@en ;
+    rdfs:label "twenty-five rules Event-B coverage"@en .
+
+xml1:EventB-phys-recursion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:WFC_NoRecursion ;
+    ebcov:rationale "A parsed entity does not contain a reference to itself. That shape stays the SHACL cycle check. This machine does not search the reference graph."@en ;
+    rdfs:label "no recursion Event-B coverage"@en .
+
+xml1:EventB-phys-4_4_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:TreatmentNotRecognized ;
+    ebcov:rationale "The processor leaves the characters in place. This development has no event for that outcome."@en ;
+    rdfs:label "4.4.1 Event-B coverage"@en .
+
+xml1:EventB-phys-4_4_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:TreatmentIncludedIfValidating ;
+    ebcov:rationale "Inclusion depends on the validating role. The role stays OWL. A later guard may use it. This development does not."@en ;
+    rdfs:label "4.4.3 Event-B coverage"@en .
+
+xml1:EventB-phys-4_4_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:TreatmentIncludedInLiteral ;
+    ebcov:rationale "Inclusion inside a literal has quote and reference rules this development does not state."@en ;
+    rdfs:label "4.4.5 Event-B coverage"@en .
+
+xml1:EventB-phys-4_4_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:TreatmentNotify ;
+    ebcov:rationale "The processor tells the application the entity name and its notation. That notification is not an event of this machine."@en ;
+    rdfs:label "4.4.6 Event-B coverage"@en .
+
+xml1:EventB-phys-4_4_7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:TreatmentBypassed ;
+    ebcov:rationale "The reference is left unrecognized while a declaration value is stored. This development does not model that bypass."@en ;
+    rdfs:label "4.4.7 Event-B coverage"@en .
+
+xml1:EventB-phys-4_4_8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:TreatmentIncludedAsPE ;
+    ebcov:rationale "A parameter-entity reference in the DTD is expanded with a leading and trailing space. The space is not an action of this machine."@en ;
+    rdfs:label "4.4.8 Event-B coverage"@en .
+
+xml1:EventB-phys-4_4_9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.9" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:TreatmentError ;
+    ebcov:rationale "A recoverable error. It does not bring about the fatal-error stop of this machine."@en ;
+    rdfs:label "4.4.9 Event-B coverage"@en .

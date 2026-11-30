@@ -1,0 +1,31 @@
+machine EntitySubstitution /* Abstract machine for the entity-treatment substitution. resolve consults one cell of the treatment table and leaves the processor either having included replacement text or stopped. The table function is uninterpreted: the twenty-five cells stay in xml#physical. */
+
+sees XmlEntityTreatment
+
+variables
+  phase /* Current substitution phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event resolve /* Resolve one cell. t is the treatment the table assigns. The action does not say which of the two outcomes that treatment selects. */
+  any c k t text p
+  where
+  @grd_phase phase=pending
+  @grd_c c∈ReferenceContext
+  @grd_k k∈ReferenceKind
+  @grd_t t∈EntityTreatment
+  @grd_cell treatment(c↦k)=t
+  @grd_text text∈ReplacementText
+  @grd_p p∈Processor
+  then
+  @act_phase phase:∈{included,stopped}
+  end
+
+end

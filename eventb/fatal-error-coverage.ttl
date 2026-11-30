@@ -173,5 +173,5 @@ xml1:EventB-4_4_4 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "4.4.4" ;
     ebcov:status "recorded" ;
     ebcov:subject xml1:TreatmentForbidden ;
-    ebcov:rationale "A forbidden entity treatment reports a fatal error. The treatment table stays in the physical module. The substitution machine that sees that table is later. This development does not encode the nine treatments."@en ;
+    ebcov:rationale "A forbidden entity treatment reports a fatal error. The treatment table stays in the physical module. The substitution machine that sees that table is eventb/entity-treatment/. This development does not encode the nine treatments."@en ;
     rdfs:label "4.4.4 Event-B coverage"@en .
