@@ -13,8 +13,6 @@
     dct:created "2026-11-18"^^xsd:date ;
     rdfs:comment """
         Reuses the memo document. Adds no SGML type.
-        The document type is repeated here so the alignment gate's
-        inconsistency probe can see it without the imported A-box.
     """@en .
 
 xml1:memoDoc a xml1:Document .

@@ -22,8 +22,6 @@
         An attribute in a start-tag does not require a declaration.
     """@en .
 
-# Repeated from the foundational module. This file is an ontology file of the
-# logical gate, and that gate's negative checks do not read imported axioms.
 xml1:NonRootElement owl:disjointWith xml1:RootElement .
 
 xml1:StartTag a owl:Class , gufo:SubKind ;

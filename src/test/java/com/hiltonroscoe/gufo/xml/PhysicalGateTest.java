@@ -33,8 +33,6 @@ class PhysicalGateTest {
                         """, 1),
                 CqSpec.inconsistency("document-entity-has-no-name", """
                         @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
-                        @prefix owl: <http://www.w3.org/2002/07/owl#> .
-                        xml1:hasEntityName a owl:DatatypeProperty .
                         xml1:memoEntity xml1:hasEntityName "memo" .
                         """),
                 new CqSpec("five-predefined", """

@@ -33,8 +33,6 @@ class ConformanceGateTest {
                         """, 1),
                 CqSpec.inconsistency("s01-is-not-in-force", """
                         @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
-                        @prefix owl: <http://www.w3.org/2002/07/owl#> .
-                        xml1:inForce a owl:DatatypeProperty .
                         xml1:ErratumS01 xml1:inForce true .
                         """),
                 CqSpec.inconsistency("erratum-is-not-the-recommendation", """
