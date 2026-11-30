@@ -61,6 +61,8 @@ class IntegrationGateTest {
                         "https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor"),
                 CqSpec.inconsistency("s01-remains-out-of-force", """
                         @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+                        xml1:inForce a owl:DatatypeProperty .
                         xml1:ErratumS01 xml1:inForce true .
                         """)
         );
