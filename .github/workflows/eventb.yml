@@ -7,7 +7,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # The reusable rodin job requests contents: write. GitHub rejects the
+  # call before that job exists when the caller grants only read.
+  contents: write
 
 concurrency:
   group: eventb-${{ github.ref }}

@@ -4,7 +4,8 @@ on:
     tags: ['v*']
 
 permissions:
-  contents: read
+  # rodin-save calls the reusable job, which requests contents: write.
+  contents: write
 
 jobs:
   release:
