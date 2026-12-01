@@ -13,25 +13,8 @@ jobs:
       gufo-token: ${{ secrets.GUFO_TOKEN }}
   rodin-save:
     needs: release
-    if: success()
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Generate the Rodin save and discharge its proofs
-        shell: pwsh
-        run: |
-          ./ci/eventb-prove.ps1 `
-            -OutputDirectory "$env:RUNNER_TEMP/models" `
-            -RodinImage "ghcr.io/eventb-rossi/rodin-headless@sha256:ddd4428c58ff4a7321ad46602bd8958c1c7f32e84e2d709bf9ec1fab1d41b3a2"
-      - name: Attach the proved Rodin save to the release
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GUFO_TOKEN }}
-        run: |
-          gh release upload $env:GITHUB_REF_NAME (Get-ChildItem "$env:RUNNER_TEMP/models/*.zip").FullName --clobber
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/eventb.yml@c2241be04e72b0575f03863acc079bd09c4a286a
+    with:
+      attach: true
+    secrets:
+      gufo-token: ${{ secrets.GUFO_TOKEN }}
