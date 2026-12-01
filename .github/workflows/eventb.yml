@@ -17,6 +17,6 @@ concurrency:
 
 jobs:
   eventb:
-    uses: HiltonRoscoe/gufo-ci/.github/workflows/eventb.yml@c2241be04e72b0575f03863acc079bd09c4a286a
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/eventb.yml@bf41ea43a11f33d1f6f69582896c08363c2cafb5
     secrets:
       gufo-token: ${{ secrets.GUFO_TOKEN }}
