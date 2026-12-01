@@ -7,30 +7,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # The reusable rodin job requests contents: write. GitHub rejects the
+  # call before that job exists when the caller grants only read.
+  contents: write
 
 concurrency:
   group: eventb-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  rodin:
-    name: Rodin
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Generate the Rodin save and discharge the proofs
-        shell: pwsh
-        run: |
-          ./ci/eventb-prove.ps1 `
-            -OutputDirectory "$env:RUNNER_TEMP/models" `
-            -RodinImage "ghcr.io/eventb-rossi/rodin-headless@sha256:ddd4428c58ff4a7321ad46602bd8958c1c7f32e84e2d709bf9ec1fab1d41b3a2"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rodin-save
-          path: ${{ runner.temp }}/models/*.zip
-          if-no-files-found: error
+  eventb:
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/eventb.yml@bf41ea43a11f33d1f6f69582896c08363c2cafb5
+    secrets:
+      gufo-token: ${{ secrets.GUFO_TOKEN }}
