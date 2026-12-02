@@ -113,6 +113,8 @@ src/test/java/com/hiltonroscoe/gufo/xml/     Phase, alignment, pin, and integrat
 pom.xml, mvnw, mvnw.cmd         Maven build
 ```
 
+The machines name XML classes. They do not refine the SGML machines on `gufo-sgml` main (`de203268`). The spine does not import `https://hiltonroscoe.com/ns/gufo/sgml#`, and `markup:alignsWith` is not an import, so an SGML class is not a carrier. An XML document stays disjoint from an SGML document.
+
 ## CI
 
 GitHub Actions runs the same gate on every pull request and push to `main` (`gate / gate` is the required check). Local: `.\ci\gate.ps1` — identical to what CI runs. `ci\upstream.lock` pins this repository's upstreams; `ci\sync-deps.ps1` syncs local siblings to the pins.
