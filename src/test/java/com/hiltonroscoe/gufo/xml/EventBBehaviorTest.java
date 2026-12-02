@@ -1,5 +1,8 @@
 package com.hiltonroscoe.gufo.xml;
 
+import com.hiltonroscoe.gufo.harness.eventb.CamilleProject;
+import com.hiltonroscoe.gufo.harness.eventb.EventBText;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
