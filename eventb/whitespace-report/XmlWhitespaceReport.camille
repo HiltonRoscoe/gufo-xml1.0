@@ -1,0 +1,15 @@
+context XmlWhitespaceReport /* Shallow context for the validating notice in clause 2.10. v is machine state. The validating role is declared in conformance, which the documents closure does not import. */
+
+sets
+  Application /* Individuals of xml1:Application. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* White-space notice phase. Not an OWL class. */
+
+constants
+  pending
+  informed
+
+axioms
+  @phases partition(Phase,{pending},{informed}) /* The two phases are distinct and exhaust Phase. */
+
+end

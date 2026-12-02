@@ -1,0 +1,15 @@
+context XmlPredefinedEntity /* Shallow context for clause 4.6. Predefined is the class. The five entity individuals are not copied. */
+
+sets
+  Predefined /* Individuals of xml1:PredefinedEntity. The five names stay in the physical module. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* Recognition phase. Not an OWL class. */
+
+constants
+  unseen
+  recognized
+
+axioms
+  @phases partition(Phase,{unseen},{recognized}) /* A predefined entity is either not yet recognized or recognized. */
+
+end

@@ -73,7 +73,37 @@ eventb/declaration-cutoff-coverage.ttl which sentences the unread-entity cutoff 
 eventb/declaration-cutoff/      Camille text for the clause 5.1 cutoff
 eventb/external-entity-notice-coverage.ttl which sentences the included-if-validating notice formalizes
 eventb/external-entity-notice/  Camille text for that notice
-eventb/remaining-coverage.ttl   behavioral sentences left in OWL
+eventb/included-in-literal-coverage.ttl which sentences literal inclusion formalizes
+eventb/included-in-literal/     Camille text for quotes kept as data
+eventb/notify-coverage.ttl      which sentences the unparsed-entity notice formalizes
+eventb/notify/                  Camille text for that notice
+eventb/bypassed-coverage.ttl    which sentences an entity-value bypass formalizes
+eventb/bypassed/                Camille text for a reference left as it appeared
+eventb/parameter-entity-coverage.ttl which sentences parameter-entity enlargement formalizes
+eventb/parameter-entity/        Camille text for the leading and trailing space
+eventb/processing-instruction-coverage.ttl which sentences processing-instruction delivery formalizes
+eventb/processing-instruction/  Camille text for passing an instruction
+eventb/character-passing-coverage.ttl which sentences non-markup character delivery formalizes
+eventb/character-passing/       Camille text for passing those characters
+eventb/whitespace-report-coverage.ttl which sentences the element-content white-space notice formalizes
+eventb/whitespace-report/       Camille text for that notice
+eventb/replacement-text-coverage.ttl which sentences replacement-text construction formalizes
+eventb/replacement-text/        Camille text for internal and external replacement text
+eventb/predefined-entity-coverage.ttl which sentences predefined-entity recognition formalizes
+eventb/predefined-entity/       Camille text for recognition with or without a declaration
+eventb/notation-notice-coverage.ttl which sentences the notation notice formalizes
+eventb/notation-notice/         Camille text for the name and external identifiers
+eventb/encoding-acceptance-coverage.ttl which sentences the UTF-8 and UTF-16 read formalizes
+eventb/encoding-acceptance/     Camille text for that read
+eventb/validating-read-coverage.ttl which sentences the validating read formalizes
+eventb/validating-read/         Camille text for reading the DTD and external parsed entities
+eventb/attribute-list-merge-coverage.ttl which sentences attribute-list merging formalizes
+eventb/attribute-list-merge/    Camille text for merging lists of one element type
+eventb/attribute-binding-coverage.ttl which sentences the first attribute definition formalizes
+eventb/attribute-binding/       Camille text for keeping that definition
+eventb/entity-binding-coverage.ttl which sentences the first entity declaration formalizes
+eventb/entity-binding/          Camille text for keeping that declaration
+eventb/remaining-coverage.ttl   shapes and undetermined sentences left out of the machines
 skills/ontology-inconsistency-triage/   Inconsistency triage skill
 
 `eventb/` is not imported by the spine. The gate file list does not load it. The Event-B coverage vocabulary is `https://hiltonroscoe.com/ns/gufo/eventb-coverage#`, artifact `com.hiltonroscoe.gufo:gufo-eventb-coverage`. Registries under `eventb/` import that IRI. This repository does not carry a copy.

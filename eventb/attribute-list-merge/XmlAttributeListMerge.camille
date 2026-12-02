@@ -1,0 +1,16 @@
+context XmlAttributeListMerge /* Shallow context for the clause 3.3 merge. The declaration and the element type stay distinct. */
+
+sets
+  AttributeListDeclaration /* Individuals of xml1:AttributeListDeclaration. */
+  Element /* Individuals of xml1:Element. The element type the lists describe. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* Merge phase. Not an OWL class. */
+
+constants
+  one
+  merged
+
+axioms
+  @phases partition(Phase,{one},{merged}) /* The two phases are distinct and exhaust Phase. */
+
+end

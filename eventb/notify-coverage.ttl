@@ -1,0 +1,118 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 4.4.6 notice of an unparsed entity and its notation.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#notify-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 notify Event-B coverage"@en ;
+    rdfs:comment "Clause 4.4.6 notice of an unparsed entity and its notation."@en .
+
+xml1:EventB-ntf-UnparsedEntity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:UnparsedEntity ;
+    ebcov:rodinComponent "XmlNotify.buc" ;
+    ebcov:rodinElement "UnparsedEntity" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#UnparsedEntity; class: Classification; claim: functional. Carrier set of the unparsed entity named by the attribute token."@en ;
+    rdfs:label "4.2.2 UnparsedEntity"@en .
+
+xml1:EventB-ntf-Notation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Notation ;
+    ebcov:rodinComponent "XmlNotify.buc" ;
+    ebcov:rodinElement "Notation" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Notation; class: Classification; claim: functional. Carrier set of the notation associated with that entity. The entity and the notation are not identified."@en ;
+    rdfs:label "4.7 Notation"@en .
+
+xml1:EventB-ntf-Application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "XmlNotify.buc" ;
+    ebcov:rodinElement "Application" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Classification; claim: functional. Carrier set of the application that receives the identifiers."@en ;
+    rdfs:label "1.0 Application"@en .
+
+xml1:EventB-ntf-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlNotify.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 Processor"@en .
+
+xml1:EventB-ntf-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlNotify.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "4.4.6 phase"@en .
+
+xml1:EventB-ntf-notify a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "UnparsedNotify.bum" ;
+    ebcov:rodinElement "notify" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "entity∈UnparsedEntity" ;
+    ebcov:guard "n∈Notation" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "v∈BOOL" ;
+    ebcov:guard "v=TRUE" ;
+    ebcov:action "phase ≔ informed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentNotify; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: enabled for a validating processor when an unparsed-entity token is read, and afterwards the application has the entity and notation identifiers. When an unparsed entity is named by an entity-typed attribute, a validating processor tells the application the system and public identifiers of the entity and of its notation. v is machine state because the validating role is outside the physical closure."@en ;
+    rdfs:label "4.4.6 notify"@en .
+
+xml1:EventB-ntf-notify-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "UnparsedNotify_flag.bum" ;
+    ebcov:rodinElement "notify" ;
+    ebcov:refines "notify" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "entity∈UnparsedEntity" ;
+    ebcov:guard "n∈Notation" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "v∈BOOL" ;
+    ebcov:guard "v=TRUE" ;
+    ebcov:action "phase ≔ informed" ;
+    ebcov:action "told ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentNotify; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: enabled for a validating processor when an unparsed-entity token is read, and afterwards the application has the entity and notation identifiers. The concrete step sets the flag as it completes."@en ;
+    rdfs:label "4.4.6 notify refinement"@en .
+
+xml1:EventB-ntf-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "UnparsedNotify_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentNotify; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: phase = informed exactly when told is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "4.4.6 gluing invariant"@en .
+
+xml1:EventB-ntf-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "UnparsedNotify_flag.bum" ;
+    ebcov:rodinElement "told" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentNotify; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: told records the after-state. The flag is this machine's view of the notice. It is not a second application class."@en ;
+    rdfs:label "4.4.6 flag"@en .
+
+xml1:EventB-ntf-role a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.4.6 states the notice for a validating processor. The validating role is declared in the conformance document, which the physical closure does not import, so this machine does not name that class. The table's required notice is the event above."@en ;
+    rdfs:label "4.4.6 validating role not imported"@en .

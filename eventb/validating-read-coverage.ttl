@@ -1,0 +1,93 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 5.1 obligation of a validating processor to read the DTD and external parsed entities.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#validating-read-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 validating-read Event-B coverage"@en ;
+    rdfs:comment "Clause 5.1 obligation of a validating processor to read the DTD and external parsed entities."@en .
+
+xml1:EventB-val-ValidatingProcessor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ValidatingProcessor ;
+    ebcov:rodinComponent "XmlValidatingRead.buc" ;
+    ebcov:rodinElement "ValidatingProcessor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ValidatingProcessor; class: Classification; claim: functional. Carrier set of the validating role. The class stays a role. This context does not add the non-validating role."@en ;
+    rdfs:label "5.1 ValidatingProcessor"@en .
+
+xml1:EventB-val-Document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Document ;
+    ebcov:rodinComponent "XmlValidatingRead.buc" ;
+    ebcov:rodinElement "Document" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Document; class: Classification; claim: functional. Carrier set of the document whose DTD and external parsed entities are read."@en ;
+    rdfs:label "2.1 Document"@en .
+
+xml1:EventB-val-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlValidatingRead.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "5.1 phase"@en .
+
+xml1:EventB-val-readAll a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Document ;
+    ebcov:rodinComponent "ValidatingRead.bum" ;
+    ebcov:rodinElement "readAll" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "processor∈ValidatingProcessor" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:action "phase ≔ read" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#ValidatingProcessor; carrier: https://hiltonroscoe.com/ns/gufo/xml#Document; class: Transition; claim: a validating processor enables the read, and afterwards the DTD and the external parsed entities have been read. A validating processor reads and processes the entire DTD and all external parsed entities referenced in the document. Reporting a well-formedness violation is the fatal-error machine. The non-validating cutoff is the declaration-cutoff machine."@en ;
+    rdfs:label "5.1 readAll"@en .
+
+xml1:EventB-val-readAll-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Document ;
+    ebcov:rodinComponent "ValidatingRead_flag.bum" ;
+    ebcov:rodinElement "readAll" ;
+    ebcov:refines "readAll" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "processor∈ValidatingProcessor" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:action "phase ≔ read" ;
+    ebcov:action "readComplete ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#ValidatingProcessor; carrier: https://hiltonroscoe.com/ns/gufo/xml#Document; class: Transition; claim: a validating processor enables the read, and afterwards the DTD and the external parsed entities have been read. The concrete step sets the flag as it completes."@en ;
+    rdfs:label "5.1 readAll refinement"@en .
+
+xml1:EventB-val-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Document ;
+    ebcov:rodinComponent "ValidatingRead_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#ValidatingProcessor; carrier: https://hiltonroscoe.com/ns/gufo/xml#Document; class: Transition; claim: phase = read exactly when readComplete is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "5.1 gluing invariant"@en .
+
+xml1:EventB-val-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Document ;
+    ebcov:rodinComponent "ValidatingRead_flag.bum" ;
+    ebcov:rodinElement "readComplete" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#ValidatingProcessor; carrier: https://hiltonroscoe.com/ns/gufo/xml#Document; class: Transition; claim: readComplete records the after-state. The flag is this machine's view of a completed read. It is not a second document class."@en ;
+    rdfs:label "5.1 flag"@en .
+
+xml1:EventB-val-option a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:ValidityConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ValidityConstraint; class: Undetermined; claim: unresolved. A validating processor reports violations of validity constraints and of the declarations at user option. The edition lets the user enable or disable that report, so it names no single after-state."@en ;
+    rdfs:label "5.1 validity report at user option"@en .

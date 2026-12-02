@@ -1,0 +1,16 @@
+context XmlAttributeBinding /* Shallow context for the clause 3.3 rule that the first definition of an attribute is binding. The attribute and the element stay distinct. */
+
+sets
+  Attribute /* Individuals of xml1:Attribute. */
+  Element /* Individuals of xml1:Element. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* Binding phase. Not an OWL class. */
+
+constants
+  unbound
+  bound
+
+axioms
+  @phases partition(Phase,{unbound},{bound}) /* Either no declaration is binding yet, or the first one is. */
+
+end

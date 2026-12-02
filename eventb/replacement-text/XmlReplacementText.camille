@@ -1,0 +1,20 @@
+context XmlReplacementText /* Shallow context for clause 4.5. EntityForm is machine state for an internal entity and an external entity. It is not a second copy of the entity taxonomy. */
+
+sets
+  Entity /* Individuals of xml1:Entity. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  EntityForm /* Machine state. Not a gUFO class and not the internal and external kinds. */
+  Phase /* Construction phase. Not an OWL class. */
+
+constants
+  literal
+  expanded
+  stripped
+  internalForm
+  externalForm
+
+axioms
+  @phases partition(Phase,{literal},{expanded},{stripped}) /* Replacement text is still the literal, expanded for an internal entity, or stripped for an external entity. */
+  @forms partition(EntityForm,{internalForm},{externalForm}) /* The two forms are machine state. The internal and external kinds stay in the physical module. */
+
+end

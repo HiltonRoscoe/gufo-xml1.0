@@ -1,0 +1,53 @@
+machine ParameterEntity_effect /* Superposition refinement. include enlarges the replacement text. omit is enabled only when the processor is not validating. */
+
+refines ParameterEntity
+sees XmlParameterEntity
+
+variables
+  phase /* Retained from ParameterEntity. */
+  spacesAttached /* A leading and a trailing space were attached. Not a second character class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_spaces spacesAttached∈BOOL
+  @glue phase=enlarged⇔spacesAttached=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* Nothing has been enlarged. */
+  then
+  @init_phase phase ≔ pending
+  @init_spaces spacesAttached ≔ FALSE
+  end
+
+  event include /* Include the parameter entity and enlarge its replacement text. Refines process. */
+  refines process
+  any c text p v
+  where
+  @grd_phase phase=pending
+  @grd_c c∈ReferenceContext
+  @grd_dtd c∈dtd
+  @grd_text text∈ReplacementText
+  @grd_p p∈Processor
+  @grd_v v∈BOOL
+  then
+  @act_phase phase ≔ enlarged
+  @act_spaces spacesAttached ≔ TRUE
+  end
+
+  event omit /* Leave the parameter entity unread. Enabled only when the processor is not validating. Refines process. */
+  refines process
+  any c text p v
+  where
+  @grd_phase phase=pending
+  @grd_c c∈ReferenceContext
+  @grd_dtd c∈dtd
+  @grd_text text∈ReplacementText
+  @grd_p p∈Processor
+  @grd_v v∈BOOL
+  @grd_novalid v=FALSE
+  then
+  @act_phase phase ≔ omitted
+  @act_spaces spacesAttached ≔ FALSE
+  end
+
+end

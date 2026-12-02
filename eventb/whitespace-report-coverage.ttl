@@ -1,0 +1,101 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 2.10 notice of white space in element content.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#whitespace-report-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 whitespace-report Event-B coverage"@en ;
+    rdfs:comment "Clause 2.10 notice of white space in element content."@en .
+
+xml1:EventB-wsp-Application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "XmlWhitespaceReport.buc" ;
+    ebcov:rodinElement "Application" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Classification; claim: functional. Carrier set of the application that is told which characters are white space in element content."@en ;
+    rdfs:label "1.0 Application"@en .
+
+xml1:EventB-wsp-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlWhitespaceReport.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor. The validating role is not a carrier of this context."@en ;
+    rdfs:label "1.0 Processor"@en .
+
+xml1:EventB-wsp-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlWhitespaceReport.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "2.10 phase"@en .
+
+xml1:EventB-wsp-inform a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "WhitespaceReport.bum" ;
+    ebcov:rodinElement "inform" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "v∈BOOL" ;
+    ebcov:guard "v=TRUE" ;
+    ebcov:guard "inContent∈BOOL" ;
+    ebcov:guard "inContent=TRUE" ;
+    ebcov:action "phase ≔ informed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#WhiteSpaceHandling; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: enabled only for a validating processor and for white space in element content, and afterwards the application has been told. A validating processor tells the application which characters are white space in element content. v is machine state because the validating role is outside this closure."@en ;
+    rdfs:label "2.10 inform"@en .
+
+xml1:EventB-wsp-inform-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "WhitespaceReport_flag.bum" ;
+    ebcov:rodinElement "inform" ;
+    ebcov:refines "inform" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "v∈BOOL" ;
+    ebcov:guard "v=TRUE" ;
+    ebcov:guard "inContent∈BOOL" ;
+    ebcov:guard "inContent=TRUE" ;
+    ebcov:action "phase ≔ informed" ;
+    ebcov:action "reported ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#WhiteSpaceHandling; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: enabled only for a validating processor and for white space in element content, and afterwards the application has been told. The concrete step sets the flag as it completes."@en ;
+    rdfs:label "2.10 inform refinement"@en .
+
+xml1:EventB-wsp-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "WhitespaceReport_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#WhiteSpaceHandling; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: phase = informed exactly when reported is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "2.10 gluing invariant"@en .
+
+xml1:EventB-wsp-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "WhitespaceReport_flag.bum" ;
+    ebcov:rodinElement "reported" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#WhiteSpaceHandling; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: reported records the after-state. The flag is this machine's view of the white-space notice. It is not a second application class."@en ;
+    rdfs:label "2.10 flag"@en .
+
+xml1:EventB-wsp-space a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:WhiteSpaceHandling ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#WhiteSpaceHandling; class: Undetermined; claim: unresolved. A value of xml:space other than default or preserve is an error the processor may report or may recover from by ignoring the specification or by passing the value on. The edition does not choose one after-state."@en ;
+    rdfs:label "2.10 xml:space error"@en .

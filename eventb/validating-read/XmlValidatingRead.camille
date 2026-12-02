@@ -1,0 +1,15 @@
+context XmlValidatingRead /* Shallow context for the clause 5.1 read. ValidatingProcessor is the role the conformance document declares. NonValidatingProcessor is not a carrier of this machine. */
+
+sets
+  ValidatingProcessor /* Individuals of xml1:ValidatingProcessor. The disjoint non-validating role is not a second carrier. */
+  Document /* Individuals of xml1:Document. */
+  Phase /* Read phase. Not an OWL class. */
+
+constants
+  pending
+  read
+
+axioms
+  @phases partition(Phase,{pending},{read}) /* The two phases are distinct and exhaust Phase. */
+
+end

@@ -1,0 +1,48 @@
+machine AttributeBinding_effect /* Superposition refinement. bind takes the first definition. ignore leaves a later definition unused. */
+
+refines AttributeBinding
+sees XmlAttributeBinding
+
+variables
+  phase /* Retained from the abstract machine. */
+  first /* The first declaration is the binding one. Not a second declaration class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_first first∈BOOL
+  @glue phase=bound⇔first=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* Nothing is binding yet. */
+  then
+  @init_phase phase ≔ unbound
+  @init_first first ≔ FALSE
+  end
+
+  event bind /* The first declaration becomes binding. Refines declare. */
+  refines declare
+  any attribute element p
+  where
+  @grd_0 phase=unbound
+  @grd_1 attribute∈Attribute
+  @grd_2 element∈Element
+  @grd_3 p∈Processor
+  then
+  @act_phase phase ≔ bound
+  @act_first first ≔ TRUE
+  end
+
+  event ignore /* A later declaration does not replace the first. Refines declare. */
+  refines declare
+  any attribute element p
+  where
+  @grd_0 phase=bound
+  @grd_1 attribute∈Attribute
+  @grd_2 element∈Element
+  @grd_3 p∈Processor
+  then
+  @act_phase phase ≔ bound
+  @act_first first ≔ TRUE
+  end
+
+end

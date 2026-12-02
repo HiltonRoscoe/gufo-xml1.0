@@ -1,0 +1,18 @@
+context XmlBypassed /* Shallow context for clause 4.4.7. entityValue is machine state for the entity-value row. The five context individuals stay in the physical module. */
+
+sets
+  ReferenceContext /* Individuals of xml1:ReferenceContext. */
+  Entity /* Individuals of xml1:Entity. The stored literal belongs to the entity. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* Bypass phase. Not an OWL class. */
+
+constants
+  pending
+  bypassed
+  entityValue
+
+axioms
+  @phases partition(Phase,{pending},{bypassed}) /* The two phases are distinct and exhaust Phase. */
+  @entity_value_type entityValue⊆ReferenceContext /* The entity-value row. Membership of the five individuals stays in the physical module. */
+
+end

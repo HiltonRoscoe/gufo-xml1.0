@@ -1,0 +1,38 @@
+machine WhitespaceReport_flag /* Superposition refinement. reported records that the application has been told. */
+
+refines WhitespaceReport
+sees XmlWhitespaceReport
+
+variables
+  phase /* Retained from the abstract machine. */
+  reported /* The application has been told which element-content white space is insignificant. Not a second application class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag reported∈BOOL
+  @glue phase=informed⇔reported=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* The flag is false until the step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag reported ≔ FALSE
+  end
+
+  event inform /* Record the notice. Refines inform. */
+  refines inform
+  any a p v inContent
+  where
+  @grd_0 phase=pending
+  @grd_1 a∈Application
+  @grd_2 p∈Processor
+  @grd_3 v∈BOOL
+  @grd_4 v=TRUE
+  @grd_5 inContent∈BOOL
+  @grd_6 inContent=TRUE
+  then
+  @act_phase phase ≔ informed
+  @act_flag reported ≔ TRUE
+  end
+
+end

@@ -48,7 +48,7 @@ xml1:EventB-phys-text a ebcov:EventBCoverage ;
     ebcov:subject xml1:EntityReplacementText ;
     ebcov:rodinComponent "XmlEntityTreatment.buc" ;
     ebcov:rodinElement "ReplacementText" ;
-    ebcov:rationale "Carrier set of replacement text. The construction rules of clause 4.5 stay in the physical module."@en ;
+    ebcov:rationale "Carrier set of replacement text. The construction of that text is the replacement-text machine. This context only names the text a substitution sees."@en ;
     rdfs:label "4.5 replacement text Event-B coverage"@en .
 
 xml1:EventB-phys-processor a ebcov:EventBCoverage ;
@@ -211,51 +211,9 @@ xml1:EventB-phys-recursion a ebcov:EventBCoverage ;
     ebcov:rationale "A parsed entity does not contain a reference to itself. That shape stays the SHACL cycle check. This machine does not search the reference graph."@en ;
     rdfs:label "no recursion Event-B coverage"@en .
 
-xml1:EventB-phys-4_4_1 a ebcov:EventBCoverage ;
-    ebcov:clauseNumber "4.4.1" ;
-    ebcov:status "recorded" ;
-    ebcov:subject xml1:TreatmentNotRecognized ;
-    ebcov:rationale "The processor leaves the characters in place. This development has no event for that outcome."@en ;
-    rdfs:label "4.4.1 Event-B coverage"@en .
-
-xml1:EventB-phys-4_4_3 a ebcov:EventBCoverage ;
-    ebcov:clauseNumber "4.4.3" ;
-    ebcov:status "recorded" ;
-    ebcov:subject xml1:TreatmentIncludedIfValidating ;
-    ebcov:rationale "Inclusion depends on the validating role. The role stays OWL. A later guard may use it. This development does not."@en ;
-    rdfs:label "4.4.3 Event-B coverage"@en .
-
-xml1:EventB-phys-4_4_5 a ebcov:EventBCoverage ;
-    ebcov:clauseNumber "4.4.5" ;
-    ebcov:status "recorded" ;
-    ebcov:subject xml1:TreatmentIncludedInLiteral ;
-    ebcov:rationale "Inclusion inside a literal has quote and reference rules this development does not state."@en ;
-    rdfs:label "4.4.5 Event-B coverage"@en .
-
-xml1:EventB-phys-4_4_6 a ebcov:EventBCoverage ;
-    ebcov:clauseNumber "4.4.6" ;
-    ebcov:status "recorded" ;
-    ebcov:subject xml1:TreatmentNotify ;
-    ebcov:rationale "The processor tells the application the entity name and its notation. That notification is not an event of this machine."@en ;
-    rdfs:label "4.4.6 Event-B coverage"@en .
-
-xml1:EventB-phys-4_4_7 a ebcov:EventBCoverage ;
-    ebcov:clauseNumber "4.4.7" ;
-    ebcov:status "recorded" ;
-    ebcov:subject xml1:TreatmentBypassed ;
-    ebcov:rationale "The reference is left unrecognized while a declaration value is stored. This development does not model that bypass."@en ;
-    rdfs:label "4.4.7 Event-B coverage"@en .
-
-xml1:EventB-phys-4_4_8 a ebcov:EventBCoverage ;
-    ebcov:clauseNumber "4.4.8" ;
-    ebcov:status "recorded" ;
-    ebcov:subject xml1:TreatmentIncludedAsPE ;
-    ebcov:rationale "A parameter-entity reference in the DTD is expanded with a leading and trailing space. The space is not an action of this machine."@en ;
-    rdfs:label "4.4.8 Event-B coverage"@en .
-
 xml1:EventB-phys-4_4_9 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "4.4.9" ;
     ebcov:status "recorded" ;
     ebcov:subject xml1:TreatmentError ;
-    ebcov:rationale "A recoverable error. It does not bring about the fatal-error stop of this machine."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#TreatmentError; class: Undetermined; claim: unresolved. A reference to an unparsed entity inside an entity value is an error. The processor may report it and may recover, so the edition names no single after-state. It is not the fatal-error stop."@en ;
     rdfs:label "4.4.9 Event-B coverage"@en .

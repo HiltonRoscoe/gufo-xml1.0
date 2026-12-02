@@ -1,0 +1,112 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 4.5 construction of entity replacement text.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#replacement-text-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 replacement-text Event-B coverage"@en ;
+    rdfs:comment "Clause 4.5 construction of entity replacement text."@en .
+
+xml1:EventB-rep-Entity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "XmlReplacementText.buc" ;
+    ebcov:rodinElement "Entity" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Classification; claim: functional. Carrier set of the entity whose replacement text is built. Internal and external stay kinds in the physical module."@en ;
+    rdfs:label "4.0 entity"@en .
+
+xml1:EventB-rep-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlReplacementText.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 processor"@en .
+
+xml1:EventB-rep-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlReplacementText.buc" ;
+    ebcov:rodinElement "EntityForm" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Machine state for an internal entity and an external entity. carrier: none. Not a second enumeration of the entity kinds."@en ;
+    rdfs:label "4.5 entity form"@en .
+
+xml1:EventB-rep-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlReplacementText.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state literal, expanded, and stripped. Not a gUFO class."@en ;
+    rdfs:label "4.5 phase"@en .
+
+xml1:EventB-rep-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "ReplacementText.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "entity∈Entity" ;
+    ebcov:guard "form∈EntityForm" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase:∈{expanded,stripped}" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: a literal entity value is built into expanded replacement text or into stripped replacement text. Clause 2.2 does not state this construction. The result is replacement text."@en ;
+    rdfs:label "4.5 construct"@en .
+
+xml1:EventB-rep-expand a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "ReplacementText_effect.bum" ;
+    ebcov:rodinElement "expand" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "entity∈Entity" ;
+    ebcov:guard "form∈EntityForm" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "form=internalForm" ;
+    ebcov:action "phase ≔ expanded" ;
+    ebcov:action "parametersExpanded ≔ TRUE" ;
+    ebcov:action "charactersIncluded ≔ TRUE" ;
+    ebcov:action "generalLeft ≔ TRUE" ;
+    ebcov:action "declarationStripped ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: an internal literal expands parameter entities and character references and leaves general-entity references in place. The included replacement text contains the replacement text of parameter entities and the characters named by character references. Clause 4.6 treats a numeric character reference as character data in the same way."@en ;
+    rdfs:label "4.5 expand"@en .
+
+xml1:EventB-rep-strip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "ReplacementText_effect.bum" ;
+    ebcov:rodinElement "strip" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "entity∈Entity" ;
+    ebcov:guard "form∈EntityForm" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "form=externalForm" ;
+    ebcov:action "phase ≔ stripped" ;
+    ebcov:action "parametersExpanded ≔ FALSE" ;
+    ebcov:action "charactersIncluded ≔ FALSE" ;
+    ebcov:action "generalLeft ≔ FALSE" ;
+    ebcov:action "declarationStripped ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: an external literal drops a text declaration and does not expand references. External replacement text does not expand character references or parameter-entity references."@en ;
+    rdfs:label "4.5 strip"@en .
+
+xml1:EventB-rep-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "ReplacementText_effect.bum" ;
+    ebcov:rodinElement "glueExpanded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: phase = expanded exactly when the three internal flags are TRUE, and phase = stripped exactly when the declaration has been removed. The four equalities are the gluing invariants."@en ;
+    rdfs:label "4.5 gluing invariants"@en .

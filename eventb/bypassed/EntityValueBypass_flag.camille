@@ -1,0 +1,36 @@
+machine EntityValueBypass_flag /* Superposition refinement. leftAsIs records that the reference was stored unexpanded. */
+
+refines EntityValueBypass
+sees XmlBypassed
+
+variables
+  phase /* Retained from the abstract machine. */
+  leftAsIs /* The general-entity reference remains in the stored literal. Not a second entity class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag leftAsIs∈BOOL
+  @glue phase=bypassed⇔leftAsIs=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* The flag is false until the step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag leftAsIs ≔ FALSE
+  end
+
+  event bypass /* Record that the reference was left as it appeared. Refines bypass. */
+  refines bypass
+  any c entity p
+  where
+  @grd_0 phase=pending
+  @grd_1 c∈ReferenceContext
+  @grd_2 c∈entityValue
+  @grd_3 entity∈Entity
+  @grd_4 p∈Processor
+  then
+  @act_phase phase ≔ bypassed
+  @act_flag leftAsIs ≔ TRUE
+  end
+
+end

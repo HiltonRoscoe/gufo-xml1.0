@@ -1,0 +1,16 @@
+context XmlNotationNotice /* Shallow context for clause 4.7. The notation and the application stay distinct. Resolving the identifier is not an event of this machine. */
+
+sets
+  Notation /* Individuals of xml1:Notation. */
+  Application /* Individuals of xml1:Application. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* Notation-notice phase. Not an OWL class. */
+
+constants
+  pending
+  provided
+
+axioms
+  @phases partition(Phase,{pending},{provided}) /* The two phases are distinct and exhaust Phase. */
+
+end

@@ -1,0 +1,30 @@
+machine ParameterEntity /* Abstract machine for clause 4.4.8. process either enlarges an included parameter entity or, when the processor is not validating, omits it. */
+
+sees XmlParameterEntity
+
+variables
+  phase /* Current parameter-entity phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* The reference has not been processed. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event process /* Include and enlarge the parameter entity, or leave it out. */
+  any c text p v
+  where
+  @grd_phase phase=pending
+  @grd_c c∈ReferenceContext
+  @grd_dtd c∈dtd
+  @grd_text text∈ReplacementText
+  @grd_p p∈Processor
+  @grd_v v∈BOOL
+  then
+  @act_phase phase:∈{enlarged,omitted}
+  end
+
+end

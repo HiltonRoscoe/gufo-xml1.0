@@ -1,0 +1,28 @@
+machine NotationNotice /* Abstract machine for clause 4.7. provide gives the application the name and external identifiers of a notation that is declared and referred to. */
+
+sees XmlNotationNotice
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No step has happened. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event provide /* Give the application the name and external identifiers of one declared notation that is referred to. */
+  any n a p
+  where
+  @grd_0 phase=pending
+  @grd_1 n∈Notation
+  @grd_2 a∈Application
+  @grd_3 p∈Processor
+  then
+  @act_phase phase ≔ provided
+  end
+
+end

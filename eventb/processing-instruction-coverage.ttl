@@ -1,0 +1,97 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 2.6 delivery of a processing instruction.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#processing-instruction-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 processing-instruction Event-B coverage"@en ;
+    rdfs:comment "Clause 2.6 delivery of a processing instruction."@en .
+
+xml1:EventB-pi-ProcessingInstruction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ProcessingInstruction ;
+    ebcov:rodinComponent "XmlProcessingInstruction.buc" ;
+    ebcov:rodinElement "ProcessingInstruction" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ProcessingInstruction; class: Classification; claim: functional. Carrier set of the instruction. The class is not reclassified as an event type."@en ;
+    rdfs:label "2.6 ProcessingInstruction"@en .
+
+xml1:EventB-pi-Application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "XmlProcessingInstruction.buc" ;
+    ebcov:rodinElement "Application" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Classification; claim: functional. Carrier set of the application that receives the instruction."@en ;
+    rdfs:label "1.0 Application"@en .
+
+xml1:EventB-pi-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlProcessingInstruction.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 Processor"@en .
+
+xml1:EventB-pi-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlProcessingInstruction.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "2.6 phase"@en .
+
+xml1:EventB-pi-pass a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "ProcessingInstructionPass.bum" ;
+    ebcov:rodinElement "pass" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "instruction∈ProcessingInstruction" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ passed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#ProcessingInstruction; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: a processing instruction enables delivery, and afterwards the application has received it. A processing instruction is not character data, and the processor passes it to the application. The fatal-error stop names character data and logical structure, so this delivery is not that guard."@en ;
+    rdfs:label "2.6 pass"@en .
+
+xml1:EventB-pi-pass-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "ProcessingInstructionPass_flag.bum" ;
+    ebcov:rodinElement "pass" ;
+    ebcov:refines "pass" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "instruction∈ProcessingInstruction" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ passed" ;
+    ebcov:action "delivered ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#ProcessingInstruction; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: a processing instruction enables delivery, and afterwards the application has received it. The concrete step sets the flag as it completes."@en ;
+    rdfs:label "2.6 pass refinement"@en .
+
+xml1:EventB-pi-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "ProcessingInstructionPass_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#ProcessingInstruction; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: phase = passed exactly when delivered is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "2.6 gluing invariant"@en .
+
+xml1:EventB-pi-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "ProcessingInstructionPass_flag.bum" ;
+    ebcov:rodinElement "delivered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#ProcessingInstruction; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: delivered records the after-state. The flag is this machine's view of delivery. It is not a second instruction class."@en ;
+    rdfs:label "2.6 flag"@en .

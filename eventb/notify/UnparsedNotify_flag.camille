@@ -1,0 +1,38 @@
+machine UnparsedNotify_flag /* Superposition refinement. told records that the application has the identifiers. */
+
+refines UnparsedNotify
+sees XmlNotify
+
+variables
+  phase /* Retained from the abstract machine. */
+  told /* The application has been told the entity and notation identifiers. Not a second application class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag told∈BOOL
+  @glue phase=informed⇔told=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* The flag is false until the step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag told ≔ FALSE
+  end
+
+  event notify /* Record the notice. Refines notify. */
+  refines notify
+  any entity n a p v
+  where
+  @grd_0 phase=pending
+  @grd_1 entity∈UnparsedEntity
+  @grd_2 n∈Notation
+  @grd_3 a∈Application
+  @grd_4 p∈Processor
+  @grd_5 v∈BOOL
+  @grd_6 v=TRUE
+  then
+  @act_phase phase ≔ informed
+  @act_flag told ≔ TRUE
+  end
+
+end

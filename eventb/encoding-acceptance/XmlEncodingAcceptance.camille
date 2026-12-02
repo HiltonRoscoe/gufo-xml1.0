@@ -1,0 +1,23 @@
+context XmlEncodingAcceptance /* Shallow context for clauses 2.2 and 4.3.3. Encoding is machine state for UTF-8, UTF-16, and any other encoding. It is not a character-encoding enumeration from another ontology. */
+
+sets
+  Entity /* Individuals of xml1:Entity. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Encoding /* Machine state. Not a gUFO class. */
+  Phase /* Read phase. Not an OWL class. */
+
+constants
+  unread
+  read
+  utf8
+  utf16
+  other
+  required
+
+axioms
+  @phases partition(Phase,{unread},{read}) /* An entity is either not yet read or read. */
+  @encodings partition(Encoding,{utf8},{utf16},{other}) /* UTF-8, UTF-16, and every other encoding. carrier: none. */
+  @required_type required⊆Encoding /* The encodings every processor reads. */
+  @required_members required={utf8,utf16} /* UTF-8 and UTF-16 are required. Other encodings are not. */
+
+end

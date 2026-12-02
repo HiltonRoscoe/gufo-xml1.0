@@ -1,0 +1,31 @@
+machine WhitespaceReport /* Abstract machine for clause 2.10. inform tells the application which characters are white space in element content, and only for a validating processor. */
+
+sees XmlWhitespaceReport
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No step has happened. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event inform /* Tell the application which of the passed characters are white space in element content. */
+  any a p v inContent
+  where
+  @grd_0 phase=pending
+  @grd_1 a∈Application
+  @grd_2 p∈Processor
+  @grd_3 v∈BOOL
+  @grd_4 v=TRUE
+  @grd_5 inContent∈BOOL
+  @grd_6 inContent=TRUE
+  then
+  @act_phase phase ≔ informed
+  end
+
+end

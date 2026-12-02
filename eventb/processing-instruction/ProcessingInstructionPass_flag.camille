@@ -1,0 +1,35 @@
+machine ProcessingInstructionPass_flag /* Superposition refinement. delivered records that the application has received the instruction. */
+
+refines ProcessingInstructionPass
+sees XmlProcessingInstruction
+
+variables
+  phase /* Retained from the abstract machine. */
+  delivered /* The application has received the instruction. Not a second application class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag delivered∈BOOL
+  @glue phase=passed⇔delivered=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* The flag is false until the step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag delivered ≔ FALSE
+  end
+
+  event pass /* Record the delivery. Refines pass. */
+  refines pass
+  any instruction a p
+  where
+  @grd_0 phase=pending
+  @grd_1 instruction∈ProcessingInstruction
+  @grd_2 a∈Application
+  @grd_3 p∈Processor
+  then
+  @act_phase phase ≔ passed
+  @act_flag delivered ≔ TRUE
+  end
+
+end
