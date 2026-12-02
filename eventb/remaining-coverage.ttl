@@ -7,7 +7,7 @@
 # Behavioral sentences of XML 1.0 that stay in OWL after the machines
 # already on main and the machines added beside this file. Not part of
 # the reasoned ontology. The spine does not import this document or the
-# vocabulary. The vocabulary on disk is eventb/eventb-coverage.ttl.
+# vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
 # Sentences already discharged, or already recorded on the fatal-error
 # and entity-treatment registries, are not repeated here.
 

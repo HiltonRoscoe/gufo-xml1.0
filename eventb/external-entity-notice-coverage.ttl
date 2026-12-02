@@ -7,8 +7,8 @@
 # Which parts of XML 1.0 clause 4.4.3 this Event-B development formalizes.
 # Not part of the reasoned ontology. xml# and xml#physical do not import
 # this document or the vocabulary. Rows name OWL IRIs. They do not
-# owl:imports the physical module. The vocabulary on disk is
-# eventb/eventb-coverage.ttl.
+# owl:imports the physical module. The vocabulary is
+# https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
 
 <https://hiltonroscoe.com/ns/gufo/xml#external-entity-notice-eventb-coverage> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
