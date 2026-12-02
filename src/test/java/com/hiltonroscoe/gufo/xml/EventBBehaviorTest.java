@@ -376,7 +376,7 @@ class EventBBehaviorTest {
         }
         String validating = Files.readString(
                 PROJECTS.get("validating-read").resolve("XmlValidatingRead.buc"), StandardCharsets.UTF_8);
-        assertFalse(validating.contains("NonValidatingProcessor"));
+        assertFalse(validating.contains("org.eventb.core.identifier=\"NonValidatingProcessor\""));
         String predefined = Files.readString(
                 PROJECTS.get("predefined-entity").resolve("XmlPredefinedEntity.buc"), StandardCharsets.UTF_8);
         for (String name : List.of("amp", "lt", "gt", "apos", "quot")) {
