@@ -1,0 +1,36 @@
+machine IncludedInLiteral_flag /* Superposition refinement. quotesAreData records that a quote in the replacement text does not end the literal. */
+
+refines IncludedInLiteral
+sees XmlIncludedInLiteral
+
+variables
+  phase /* Retained from the abstract machine. */
+  quotesAreData /* A quote in the included text is ordinary data and does not end the literal. Not a new character class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag quotesAreData∈BOOL
+  @glue phase=included⇔quotesAreData=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* The flag is false until the step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag quotesAreData ≔ FALSE
+  end
+
+  event include /* Record that quotes in the included text are data. Refines include. */
+  refines include
+  any c text p
+  where
+  @grd_0 phase=pending
+  @grd_1 c∈ReferenceContext
+  @grd_2 c∈literalContext
+  @grd_3 text∈ReplacementText
+  @grd_4 p∈Processor
+  then
+  @act_phase phase ≔ included
+  @act_flag quotesAreData ≔ TRUE
+  end
+
+end

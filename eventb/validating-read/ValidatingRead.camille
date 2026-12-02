@@ -1,0 +1,27 @@
+machine ValidatingRead /* Abstract machine for clause 5.1. readAll reads the whole DTD and every external parsed entity the document refers to. */
+
+sees XmlValidatingRead
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No step has happened. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event readAll /* Read the entire DTD and every external parsed entity referenced from the document. */
+  any processor d
+  where
+  @grd_0 phase=pending
+  @grd_1 processor∈ValidatingProcessor
+  @grd_2 d∈Document
+  then
+  @act_phase phase ≔ read
+  end
+
+end

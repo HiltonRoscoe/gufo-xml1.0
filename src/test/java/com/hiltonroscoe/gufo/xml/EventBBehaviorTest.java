@@ -48,7 +48,22 @@ class EventBBehaviorTest {
                 "conditional-section",
                 "attribute-default",
                 "declaration-cutoff",
-                "external-entity-notice")) {
+                "external-entity-notice",
+                "included-in-literal",
+                "notify",
+                "bypassed",
+                "parameter-entity",
+                "processing-instruction",
+                "character-passing",
+                "whitespace-report",
+                "replacement-text",
+                "predefined-entity",
+                "notation-notice",
+                "encoding-acceptance",
+                "validating-read",
+                "attribute-list-merge",
+                "attribute-binding",
+                "entity-binding")) {
             PROJECTS.put(development, CamilleProject.generate(ROOT.resolve("eventb").resolve(development)));
         }
     }
@@ -274,6 +289,116 @@ class EventBBehaviorTest {
         assertFalse(context.contains("org.eventb.core.identifier=\"TreatmentIncludedIfValidating\""));
         assertFalse(context.contains("org.eventb.core.identifier=\"ContextContent\""));
         assertFalse(context.contains("org.eventb.core.identifier=\"RefExternalParsedGeneral\""));
+    }
+
+    @Test
+    void editionLawsReachTheAfterStateTheSentenceNames() throws Exception {
+        record Law(String directory, String registry, String prefix, String id, String machine,
+                   List<String> variables, Set<String> states, String guard) {
+        }
+        List<Law> laws = List.of(
+                new Law("included-in-literal", "included-in-literal-coverage.ttl", "xml1:EventB-lit-",
+                        "xml1:EventB-lit-include", "IncludedInLiteral_flag.bum",
+                        List.of("phase", "quotesAreData"),
+                        Set.of("pending,FALSE", "included,TRUE"), "c∈literalContext"),
+                new Law("notify", "notify-coverage.ttl", "xml1:EventB-ntf-",
+                        "xml1:EventB-ntf-notify", "UnparsedNotify_flag.bum",
+                        List.of("phase", "told"),
+                        Set.of("pending,FALSE", "informed,TRUE"), "v=TRUE"),
+                new Law("bypassed", "bypassed-coverage.ttl", "xml1:EventB-byp-",
+                        "xml1:EventB-byp-bypass", "EntityValueBypass_flag.bum",
+                        List.of("phase", "leftAsIs"),
+                        Set.of("pending,FALSE", "bypassed,TRUE"), "c∈entityValue"),
+                new Law("parameter-entity", "parameter-entity-coverage.ttl", "xml1:EventB-pe-",
+                        "xml1:EventB-pe-process", "ParameterEntity_effect.bum",
+                        List.of("phase", "spacesAttached"),
+                        Set.of("pending,FALSE", "enlarged,TRUE", "omitted,FALSE"), "v=FALSE"),
+                new Law("processing-instruction", "processing-instruction-coverage.ttl", "xml1:EventB-pi-",
+                        "xml1:EventB-pi-pass", "ProcessingInstructionPass_flag.bum",
+                        List.of("phase", "delivered"),
+                        Set.of("pending,FALSE", "passed,TRUE"), "instruction∈ProcessingInstruction"),
+                new Law("character-passing", "character-passing-coverage.ttl", "xml1:EventB-chr-",
+                        "xml1:EventB-chr-pass", "CharacterPassing_flag.bum",
+                        List.of("phase", "delivered"),
+                        Set.of("pending,FALSE", "passed,TRUE"), "fatal=FALSE"),
+                new Law("whitespace-report", "whitespace-report-coverage.ttl", "xml1:EventB-wsp-",
+                        "xml1:EventB-wsp-inform", "WhitespaceReport_flag.bum",
+                        List.of("phase", "reported"),
+                        Set.of("pending,FALSE", "informed,TRUE"), "inContent=TRUE"),
+                new Law("replacement-text", "replacement-text-coverage.ttl", "xml1:EventB-rep-",
+                        "xml1:EventB-rep-construct", "ReplacementText_effect.bum",
+                        List.of("phase", "parametersExpanded", "charactersIncluded", "generalLeft", "declarationStripped"),
+                        Set.of("literal,FALSE,FALSE,FALSE,FALSE",
+                                "expanded,TRUE,TRUE,TRUE,FALSE",
+                                "stripped,FALSE,FALSE,FALSE,TRUE"),
+                        "form=internalForm"),
+                new Law("predefined-entity", "predefined-entity-coverage.ttl", "xml1:EventB-pre-",
+                        "xml1:EventB-pre-recognize", "PredefinedRecognition_effect.bum",
+                        List.of("phase", "known"),
+                        Set.of("unseen,FALSE", "recognized,TRUE"), "declared=FALSE"),
+                new Law("notation-notice", "notation-notice-coverage.ttl", "xml1:EventB-ntn-",
+                        "xml1:EventB-ntn-provide", "NotationNotice_flag.bum",
+                        List.of("phase", "given"),
+                        Set.of("pending,FALSE", "provided,TRUE"), "n∈Notation"),
+                new Law("encoding-acceptance", "encoding-acceptance-coverage.ttl", "xml1:EventB-enc-",
+                        "xml1:EventB-enc-accept", "EncodingAcceptance_flag.bum",
+                        List.of("phase", "accepted"),
+                        Set.of("unread,FALSE", "read,TRUE"), "enc∈required"),
+                new Law("validating-read", "validating-read-coverage.ttl", "xml1:EventB-val-",
+                        "xml1:EventB-val-readAll", "ValidatingRead_flag.bum",
+                        List.of("phase", "readComplete"),
+                        Set.of("pending,FALSE", "read,TRUE"), "processor∈ValidatingProcessor"),
+                new Law("attribute-list-merge", "attribute-list-merge-coverage.ttl", "xml1:EventB-alm-",
+                        "xml1:EventB-alm-merge", "AttributeListMerge_flag.bum",
+                        List.of("phase", "combined"),
+                        Set.of("one,FALSE", "merged,TRUE"), "list∈AttributeListDeclaration"),
+                new Law("attribute-binding", "attribute-binding-coverage.ttl", "xml1:EventB-abd-",
+                        "xml1:EventB-abd-declare", "AttributeBinding_effect.bum",
+                        List.of("phase", "first"),
+                        Set.of("unbound,FALSE", "bound,TRUE"), "phase=unbound"),
+                new Law("entity-binding", "entity-binding-coverage.ttl", "xml1:EventB-ebd-",
+                        "xml1:EventB-ebd-declare", "EntityBinding_effect.bum",
+                        List.of("phase", "first"),
+                        Set.of("unbound,FALSE", "bound,TRUE"), "decl∈EntityDeclaration"));
+        for (Law law : laws) {
+            String registry = registry(law.registry);
+            assertDoesNotImportTheDomain(registry);
+            assertTrue(registry.contains("event: "), law.directory);
+            Set<String> ids = EventBText.check(PROJECTS.get(law.directory), registry, law.prefix);
+            assertTrue(ids.contains(law.id), law.id);
+            Set<String> seen = walk(
+                    PROJECTS.get(law.directory).resolve(law.machine),
+                    law.variables,
+                    state -> true);
+            assertEquals(law.states, seen, law.directory);
+            Map<String, EventSpec> events = events(PROJECTS.get(law.directory).resolve(law.machine));
+            assertTrue(events.values().stream().anyMatch(event -> event.guards.contains(law.guard)), law.guard);
+        }
+        String validating = Files.readString(
+                PROJECTS.get("validating-read").resolve("XmlValidatingRead.buc"), StandardCharsets.UTF_8);
+        assertFalse(validating.contains("org.eventb.core.identifier=\"NonValidatingProcessor\""));
+        String predefined = Files.readString(
+                PROJECTS.get("predefined-entity").resolve("XmlPredefinedEntity.buc"), StandardCharsets.UTF_8);
+        for (String name : List.of("amp", "lt", "gt", "apos", "quot")) {
+            assertFalse(predefined.contains("org.eventb.core.identifier=\"" + name + "\""), name);
+        }
+        Map<String, EventSpec> parameter = events(
+                PROJECTS.get("parameter-entity").resolve("ParameterEntity_effect.bum"));
+        assertTrue(parameter.get("omit").guards.contains("v=FALSE"));
+        assertFalse(parameter.get("include").guards.contains("v=FALSE"));
+        assertEquals("process", parameter.get("omit").refines);
+        Map<String, EventSpec> replacement = events(
+                PROJECTS.get("replacement-text").resolve("ReplacementText_effect.bum"));
+        assertTrue(replacement.get("strip").guards.contains("form=externalForm"));
+        assertEquals("construct", replacement.get("expand").refines);
+        Map<String, EventSpec> encoding = events(
+                PROJECTS.get("encoding-acceptance").resolve("EncodingAcceptance_flag.bum"));
+        assertTrue(encoding.get("distinguish").guards.contains("sig=TRUE"));
+        assertEquals("accept", encoding.get("distinguish").refines);
+        Map<String, EventSpec> attribute = events(
+                PROJECTS.get("attribute-binding").resolve("AttributeBinding_effect.bum"));
+        assertTrue(attribute.get("ignore").guards.contains("phase=bound"));
+        assertEquals("declare", attribute.get("bind").refines);
     }
 
     @Test

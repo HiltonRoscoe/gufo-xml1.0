@@ -1,0 +1,68 @@
+machine ReplacementText_effect /* Superposition refinement. expand builds an internal entity. strip builds an external entity. */
+
+refines ReplacementText
+sees XmlReplacementText
+
+variables
+  phase /* Retained from ReplacementText. */
+  parametersExpanded /* Parameter-entity references were expanded. */
+  charactersIncluded /* Character references were included. */
+  generalLeft /* General-entity references were left unexpanded. */
+  declarationStripped /* A text declaration is not part of the replacement text. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_parameters parametersExpanded∈BOOL
+  @typing_characters charactersIncluded∈BOOL
+  @typing_general generalLeft∈BOOL
+  @typing_stripped declarationStripped∈BOOL
+  @glueExpanded phase=expanded⇔parametersExpanded=TRUE /* Parameter entities are expanded exactly for the internal result. */
+  @glueCharacters phase=expanded⇔charactersIncluded=TRUE /* Character references are included exactly for the internal result. */
+  @glueGeneral phase=expanded⇔generalLeft=TRUE /* General-entity references stay literal exactly for the internal result. */
+  @glueStripped phase=stripped⇔declarationStripped=TRUE /* The external result has no text declaration. */
+
+events
+  event INITIALISATION /* No replacement text has been built. */
+  then
+  @init_phase phase ≔ literal
+  @init_parameters parametersExpanded ≔ FALSE
+  @init_characters charactersIncluded ≔ FALSE
+  @init_general generalLeft ≔ FALSE
+  @init_stripped declarationStripped ≔ FALSE
+  end
+
+  event expand /* Build internal replacement text. Refines construct. */
+  refines construct
+  any entity form p
+  where
+  @grd_phase phase=literal
+  @grd_entity entity∈Entity
+  @grd_form form∈EntityForm
+  @grd_internal form=internalForm
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ expanded
+  @act_parameters parametersExpanded ≔ TRUE
+  @act_characters charactersIncluded ≔ TRUE
+  @act_general generalLeft ≔ TRUE
+  @act_stripped declarationStripped ≔ FALSE
+  end
+
+  event strip /* Build external replacement text. Refines construct. */
+  refines construct
+  any entity form p
+  where
+  @grd_phase phase=literal
+  @grd_entity entity∈Entity
+  @grd_form form∈EntityForm
+  @grd_external form=externalForm
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ stripped
+  @act_parameters parametersExpanded ≔ FALSE
+  @act_characters charactersIncluded ≔ FALSE
+  @act_general generalLeft ≔ FALSE
+  @act_stripped declarationStripped ≔ TRUE
+  end
+
+end

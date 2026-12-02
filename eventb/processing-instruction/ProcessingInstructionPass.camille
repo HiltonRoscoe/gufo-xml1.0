@@ -1,0 +1,28 @@
+machine ProcessingInstructionPass /* Abstract machine for clause 2.6. pass delivers one processing instruction to the application. */
+
+sees XmlProcessingInstruction
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No step has happened. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event pass /* Pass one processing instruction through to the application. */
+  any instruction a p
+  where
+  @grd_0 phase=pending
+  @grd_1 instruction∈ProcessingInstruction
+  @grd_2 a∈Application
+  @grd_3 p∈Processor
+  then
+  @act_phase phase ≔ passed
+  end
+
+end

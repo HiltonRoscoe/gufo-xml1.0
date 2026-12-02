@@ -1,0 +1,15 @@
+context XmlEntityBinding /* Shallow context for the clause 4.2 rule that the first entity declaration is binding. */
+
+sets
+  EntityDeclaration /* Individuals of xml1:EntityDeclaration. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* Binding phase. Not an OWL class. */
+
+constants
+  unbound
+  bound
+
+axioms
+  @phases partition(Phase,{unbound},{bound}) /* Either no declaration is binding yet, or the first one is. */
+
+end

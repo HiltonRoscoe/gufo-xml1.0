@@ -1,0 +1,18 @@
+context XmlIncludedInLiteral /* Shallow context for clause 4.4.5. literalContext is machine state for the attribute-value and entity-value rows. The five context individuals stay in the physical module. */
+
+sets
+  ReferenceContext /* Individuals of xml1:ReferenceContext. The five context individuals stay in the physical module. */
+  ReplacementText /* Individuals of xml1:EntityReplacementText. */
+  Processor /* Individuals of xml1:XMLProcessor. The kind stays on the spine. */
+  Phase /* Literal-inclusion phase. Not an OWL class. */
+
+constants
+  pending
+  included
+  literalContext
+
+axioms
+  @phases partition(Phase,{pending},{included}) /* The two phases are distinct and exhaust Phase. */
+  @literal_type literalContext⊆ReferenceContext /* Contexts in which inclusion keeps a quote as data. Membership of the five individuals stays in the physical module. */
+
+end

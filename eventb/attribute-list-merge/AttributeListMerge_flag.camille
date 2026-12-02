@@ -1,0 +1,35 @@
+machine AttributeListMerge_flag /* Superposition refinement. combined records that the further declaration was merged rather than discarded. */
+
+refines AttributeListMerge
+sees XmlAttributeListMerge
+
+variables
+  phase /* Retained from the abstract machine. */
+  combined /* A further attribute-list declaration has been merged into the lists already read. Not a second declaration class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag combined∈BOOL
+  @glue phase=merged⇔combined=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* The flag is false until the step. */
+  then
+  @init_phase phase ≔ one
+  @init_flag combined ≔ FALSE
+  end
+
+  event merge /* Record the merge. Refines merge. */
+  refines merge
+  any list element p
+  where
+  @grd_0 phase=one
+  @grd_1 list∈AttributeListDeclaration
+  @grd_2 element∈Element
+  @grd_3 p∈Processor
+  then
+  @act_phase phase ≔ merged
+  @act_flag combined ≔ TRUE
+  end
+
+end

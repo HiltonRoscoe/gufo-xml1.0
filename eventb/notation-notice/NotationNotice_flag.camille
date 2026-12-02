@@ -1,0 +1,35 @@
+machine NotationNotice_flag /* Superposition refinement. given records that the application has the name and identifiers. */
+
+refines NotationNotice
+sees XmlNotationNotice
+
+variables
+  phase /* Retained from the abstract machine. */
+  given /* The application has the notation name and its external identifiers. Not a second notation class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag given∈BOOL
+  @glue phase=provided⇔given=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* The flag is false until the step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag given ≔ FALSE
+  end
+
+  event provide /* Record the notice. Refines provide. */
+  refines provide
+  any n a p
+  where
+  @grd_0 phase=pending
+  @grd_1 n∈Notation
+  @grd_2 a∈Application
+  @grd_3 p∈Processor
+  then
+  @act_phase phase ≔ provided
+  @act_flag given ≔ TRUE
+  end
+
+end

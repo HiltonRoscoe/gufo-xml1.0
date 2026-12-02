@@ -1,0 +1,135 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 4.4.8 enlargement of an included parameter entity.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#parameter-entity-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 parameter-entity Event-B coverage"@en ;
+    rdfs:comment "Clause 4.4.8 enlargement of an included parameter entity."@en .
+
+xml1:EventB-pe-ReferenceContext a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ReferenceContext ;
+    ebcov:rodinComponent "XmlParameterEntity.buc" ;
+    ebcov:rodinElement "ReferenceContext" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ReferenceContext; class: Classification; claim: enumeration. Carrier set of reference contexts. The five individuals are not copied."@en ;
+    rdfs:label "4.4.0 context"@en .
+
+xml1:EventB-pe-ReplacementText a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "XmlParameterEntity.buc" ;
+    ebcov:rodinElement "ReplacementText" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Classification; claim: functional. Carrier set of the replacement text that is enlarged when the reference is included."@en ;
+    rdfs:label "4.5 replacement text"@en .
+
+xml1:EventB-pe-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlParameterEntity.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor. The validating role is not a carrier."@en ;
+    rdfs:label "1.0 processor"@en .
+
+xml1:EventB-pe-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.8" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlParameterEntity.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state pending, enlarged, and omitted. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "4.4.8 phase"@en .
+
+xml1:EventB-pe-dtd a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.8" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlParameterEntity.buc" ;
+    ebcov:rodinElement "dtd" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Machine state for the DTD row. carrier: none. The five context individuals stay in the physical module."@en ;
+    rdfs:label "4.4.8 dtd subset"@en .
+
+xml1:EventB-pe-process a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.8" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "ParameterEntity.bum" ;
+    ebcov:rodinElement "process" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈dtd" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "v∈BOOL" ;
+    ebcov:action "phase:∈{enlarged,omitted}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedAsPE; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: a DTD parameter-entity reference is enlarged when included, or omitted when the processor is not validating. Inclusion of a parameter entity in the DTD attaches a leading space and a trailing space. A processor that is not validating need not include it."@en ;
+    rdfs:label "4.4.8 process"@en .
+
+xml1:EventB-pe-include a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.8" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "ParameterEntity_effect.bum" ;
+    ebcov:rodinElement "include" ;
+    ebcov:refines "process" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈dtd" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "v∈BOOL" ;
+    ebcov:action "phase ≔ enlarged" ;
+    ebcov:action "spacesAttached ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedAsPE; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: inclusion enlarges the replacement text. The included replacement text gains one leading space and one trailing space."@en ;
+    rdfs:label "4.4.8 include"@en .
+
+xml1:EventB-pe-omit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.8" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "ParameterEntity_effect.bum" ;
+    ebcov:rodinElement "omit" ;
+    ebcov:refines "process" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈dtd" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "v∈BOOL" ;
+    ebcov:guard "v=FALSE" ;
+    ebcov:action "phase ≔ omitted" ;
+    ebcov:action "spacesAttached ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedAsPE; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: enabled only when the processor is not validating, and afterwards the reference is omitted. Leaving the reference out is not enabled for a validating processor."@en ;
+    rdfs:label "4.4.8 omit"@en .
+
+xml1:EventB-pe-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.8" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "ParameterEntity_effect.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedAsPE; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: phase = enlarged exactly when spacesAttached is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "4.4.8 gluing invariant"@en .
+
+xml1:EventB-pe-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.8" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "ParameterEntity_effect.bum" ;
+    ebcov:rodinElement "spacesAttached" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedAsPE; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: spacesAttached records the attached spaces. The flag is this machine's view of the leading and trailing space. It is not a second character class."@en ;
+    rdfs:label "4.4.8 flag"@en .
+
+xml1:EventB-pe-literal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:TreatmentIncludedInLiteral ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedInLiteral; class: Classification; claim: disjoint from the DTD enlargement. The space attachment does not apply to a parameter-entity reference inside an entity value. That case is the included-in-literal machine."@en ;
+    rdfs:label "4.4.5 not this enlargement"@en .

@@ -176,16 +176,16 @@ xml1:EventB-avn-kinds a ebcov:EventBCoverage ;
 
 xml1:EventB-avn-should a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.3" ;
-    ebcov:status "left-in-owl" ;
-    ebcov:subject xml1:NonValidatingProcessor ;
-    ebcov:rationale "An attribute whose declaration has not been read should be treated as CDATA. That is a recommendation, and the after-state depends on a declaration the processor may not have read. The unread cutoff is a separate machine."@en ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:AttributeValueNormalization ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#AttributeValueNormalization; class: Undetermined; claim: unresolved. An attribute whose declaration has not been read should be treated as CDATA. A processor that does otherwise still conforms, so the edition names no single after-state. The validating role is outside the logical closure and is not a carrier of this row."@en ;
     rdfs:label "3.3.3 undeclared CDATA Event-B coverage"@en .
 
 xml1:EventB-avn-error a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.3" ;
-    ebcov:status "left-in-owl" ;
+    ebcov:status "recorded" ;
     ebcov:subject xml1:Error ;
-    ebcov:rationale "A reference to an entity whose declaration has not been read is an error. A recoverable error does not disable the hand-off the way a fatal error does."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Error; class: Undetermined; claim: unresolved. A reference to an entity whose declaration has not been read is an error. The processor may report it and may recover, so the edition names no single after-state."@en ;
     rdfs:label "3.3.3 undeclared entity Event-B coverage"@en .
 
 xml1:EventB-avn-line a ebcov:EventBCoverage ;

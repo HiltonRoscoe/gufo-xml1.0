@@ -1,0 +1,107 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 4.2 first entity declaration stays binding.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#entity-binding-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 entity-binding Event-B coverage"@en ;
+    rdfs:comment "Clause 4.2 first entity declaration stays binding."@en .
+
+xml1:EventB-ebd-EntityDeclaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:EntityDeclaration ;
+    ebcov:rodinComponent "XmlEntityBinding.buc" ;
+    ebcov:rodinElement "EntityDeclaration" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; class: Classification; claim: functional. Carrier set of an entity declaration. The class is not reclassified as an event type."@en ;
+    rdfs:label "4.2.0 EntityDeclaration"@en .
+
+xml1:EventB-ebd-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlEntityBinding.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 Processor"@en .
+
+xml1:EventB-ebd-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.0" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEntityBinding.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state unbound and bound. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "4.2.0 phase"@en .
+
+xml1:EventB-ebd-declare a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.0" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:EntityDeclaration ;
+    ebcov:rodinComponent "EntityBinding.bum" ;
+    ebcov:rodinElement "declare" ;
+    ebcov:guard "decl∈EntityDeclaration" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; class: Transition; claim: a repeated entity declaration leaves the first declaration binding. If the same entity is declared more than once, the first declaration encountered is binding and a later one does not replace it."@en ;
+    rdfs:label "4.2.0 declare"@en .
+
+xml1:EventB-ebd-bind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityDeclaration ;
+    ebcov:rodinComponent "EntityBinding_effect.bum" ;
+    ebcov:rodinElement "bind" ;
+    ebcov:refines "declare" ;
+    ebcov:guard "phase=unbound" ;
+    ebcov:guard "decl∈EntityDeclaration" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:action "first ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; class: Transition; claim: enabled when phase is unbound, and afterwards the first declaration is binding. The first declaration becomes the binding one."@en ;
+    rdfs:label "4.2.0 bind"@en .
+
+xml1:EventB-ebd-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityDeclaration ;
+    ebcov:rodinComponent "EntityBinding_effect.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:refines "declare" ;
+    ebcov:guard "phase=bound" ;
+    ebcov:guard "decl∈EntityDeclaration" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:action "first ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; class: Transition; claim: enabled when phase is bound, and afterwards the first declaration is binding. A later declaration leaves the first one binding."@en ;
+    rdfs:label "4.2.0 ignore"@en .
+
+xml1:EventB-ebd-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityDeclaration ;
+    ebcov:rodinComponent "EntityBinding_effect.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; class: Transition; claim: phase = bound exactly when first is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "4.2.0 gluing invariant"@en .
+
+xml1:EventB-ebd-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityDeclaration ;
+    ebcov:rodinComponent "EntityBinding_effect.bum" ;
+    ebcov:rodinElement "first" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; class: Transition; claim: first records the binding declaration. The flag is this machine's view of the first declaration. It is not a second declaration class."@en ;
+    rdfs:label "4.2.0 flag"@en .
+
+xml1:EventB-ebd-warn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.0" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:EntityDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityDeclaration; class: Undetermined; claim: unresolved. At user option the processor may warn when an entity is declared more than once. The edition does not choose the warning."@en ;
+    rdfs:label "4.2 duplicate entity warning"@en .

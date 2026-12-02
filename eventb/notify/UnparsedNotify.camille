@@ -1,0 +1,31 @@
+machine UnparsedNotify /* Abstract machine for clause 4.4.6. notify tells the application the entity and notation identifiers and does not include the entity. */
+
+sees XmlNotify
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No step has happened. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event notify /* Tell the application the identifiers of the unparsed entity and of its notation. The entity is not included. */
+  any entity n a p v
+  where
+  @grd_0 phase=pending
+  @grd_1 entity∈UnparsedEntity
+  @grd_2 n∈Notation
+  @grd_3 a∈Application
+  @grd_4 p∈Processor
+  @grd_5 v∈BOOL
+  @grd_6 v=TRUE
+  then
+  @act_phase phase ≔ informed
+  end
+
+end

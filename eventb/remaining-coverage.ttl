@@ -69,14 +69,21 @@ xml1:EventB-owl-2_5 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "2.5" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:Comment ;
-    ebcov:rationale "A processor may ignore a comment, so the after-state is not determined. Parameter-entity references are not recognized inside a comment, which is a recognition shape. For compatibility, a comment does not contain two consecutive hyphens."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Comment; class: Shape; claim: order of a comment and the markup that is not recognized inside it. Parameter-entity references are not recognized inside a comment, and for compatibility a comment does not contain two consecutive hyphens. The shape is not a phase."@en ;
     rdfs:label "2.5 comments Event-B coverage"@en .
+
+xml1:EventB-owl-2_5-may a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:Comment ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Comment; class: Undetermined; claim: unresolved. A processor may make the text of a comment available to an application and need not. The edition names no single after-state."@en ;
+    rdfs:label "2.5 optional comment text Event-B coverage"@en .
 
 xml1:EventB-owl-2_6 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "2.6" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:ProcessingInstruction ;
-    ebcov:rationale "A processing instruction is passed to the application. The instruction is part of the document, and passing it is the normal delivery the fatal-error machine already disables after a fatal error. The reserved target spelled xml is a forbidden name, which is a constraint."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ProcessingInstruction; class: Shape; claim: order of a processing instruction and the markup that is not recognized inside it. Parameter-entity references are not recognized inside a processing instruction, and a target spelled xml is reserved. The shape is not a phase. Passing the instruction to the application is the processing-instruction machine."@en ;
     rdfs:label "2.6 processing instruction Event-B coverage"@en .
 
 xml1:EventB-owl-2_7 a ebcov:EventBCoverage ;
@@ -90,14 +97,21 @@ xml1:EventB-owl-2_8 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "2.8" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:Prolog ;
-    ebcov:rationale "The prolog precedes the document element, and the document type declaration precedes the first element. That is the order of parts of one static document. The name in the document type declaration matches the root element type, which is a validity constraint. Parameter-entity references in the internal subset occur only where a markup declaration may occur, which is a well-formedness constraint."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Prolog; class: Shape; claim: order of the prolog, the document type declaration, and the first element. The document type declaration precedes the first element. The root-name match is a validity constraint, and a parameter-entity reference in the internal subset occurs only where a markup declaration may occur. The shape is not a phase."@en ;
     rdfs:label "2.8 prolog Event-B coverage"@en .
+
+xml1:EventB-owl-2_8-should a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:Prolog ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Prolog; class: Undetermined; claim: unresolved. A document should begin with an XML declaration and should not name a version other than 1.0. A processor that meets a 1.x document other than 1.0 processes it as 1.0. The edition does not make either recommendation a single required after-state."@en ;
+    rdfs:label "2.8 version recommendation Event-B coverage"@en .
 
 xml1:EventB-owl-2_10 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "2.10" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:WhiteSpaceHandling ;
-    ebcov:rationale "Which white space in element content is insignificant is fixed by the content model, and a validating processor reports it. The validating role stays OWL, and the characters themselves are the delivery the fatal-error machine already guards. A value of xml:space other than default or preserve is an error the processor may report or recover from, which has no determined after-state."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#WhiteSpaceHandling; class: Shape; claim: order of an xml:space declaration and the elements that inherit it. The declared intent applies to the element's content until another xml:space overrides it, and the root element signals no intent unless it carries a value. The shape is not a phase. In a valid document the attribute is declared, and the declaration is an enumeration of default, preserve, or both. Passing non-markup characters is the character-passing machine, and the validating notice is the whitespace-report machine."@en ;
     rdfs:label "2.10 white space Event-B coverage"@en .
 
 xml1:EventB-owl-2_12 a ebcov:EventBCoverage ;
@@ -121,11 +135,18 @@ xml1:EventB-owl-3_2 a ebcov:EventBCoverage ;
     ebcov:rationale "A content model is a tree of particles. Determinism of the model is a regular-language property. The logical module records the tree, and SHACL checks that two particles of one group do not share a position and that an element is not an ancestor of itself."@en ;
     rdfs:label "3.2 content model Event-B coverage"@en .
 
+xml1:EventB-owl-3_2-warn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:ElementType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ElementType; class: Undetermined; claim: unresolved. At user option a processor may warn when a declaration mentions an element type that has no declaration. The edition says this is not an error and does not choose the warning."@en ;
+    rdfs:label "3.2 undeclared element warning Event-B coverage"@en .
+
 xml1:EventB-owl-3_3_1 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.1" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:AttributeType ;
-    ebcov:rationale "String, tokenized, and enumerated attribute kinds are a closed enumeration. The ID, IDREF, entity-name, name-token, notation, and enumeration rules are validity constraints, and a validity constraint stays a markup constraint."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#AttributeType; class: Classification; claim: enumeration of string, tokenized, and enumerated attribute kinds. The ID, IDREF, entity-name, name-token, notation, and enumeration rules are validity constraints. For interoperability the same name token should not occur more than once in the enumerated types of one element type. That recommendation is part of the enumeration and is not a phase."@en ;
     rdfs:label "3.3.1 attribute types Event-B coverage"@en .
 
 xml1:EventB-owl-4_1 a ebcov:EventBCoverage ;
@@ -139,42 +160,49 @@ xml1:EventB-owl-4_2 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "4.3.3" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:EncodingDeclaration ;
-    ebcov:rationale "An encoding declaration that does not match the entity is a fatal error. The stop is the fatal-error machine. The encoding name is a token of the declaration."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EncodingDeclaration; class: Classification; claim: functional fatal error of an encoding that the processor cannot read. A declaration that does not match the entity, a text declaration that is not at the start, an encoding the processor cannot process, and a byte sequence that is illegal in the chosen encoding are fatal errors. The stop is the fatal-error machine. A UTF-16 entity begins with a byte-order mark, and an entity whose replacement text begins with U+FEFF has that mark when no text declaration is present. An entity in another encoding begins with a text declaration when no external encoding information is supplied. The required read of UTF-8 and UTF-16 is the encoding-acceptance machine."@en ;
     rdfs:label "4.3.3 encoding declaration Event-B coverage"@en .
 
 xml1:EventB-owl-4_5 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "4.5" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:EntityReplacementText ;
-    ebcov:rationale "Clause 4.5 builds replacement text by a static construction. The entity-treatment machine sees that text as a parameter and does not rebuild it."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Classification; claim: functional well-formedness of a reference inside a literal. A reference in a literal entity value is contained entirely in that literal. A violation is a fatal error, which is the fatal-error machine. Building the replacement text is the replacement-text machine."@en ;
     rdfs:label "4.5 replacement text Event-B coverage"@en .
 
 xml1:EventB-owl-4_6 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "4.6" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:PredefinedEntity ;
-    ebcov:rationale "The five predefined entities are a fixed internal-entity spelling. The required double escaping of lt and amp is part of that spelling, not a transition."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; class: Classification; claim: functional spelling of a declared replacement. If lt or amp is declared, its replacement text is a character reference to that character, and the double escaping is required. If gt, apos, or quot is declared, its replacement text is that character or a character reference. Recognition whether or not they are declared is the predefined-entity machine."@en ;
     rdfs:label "4.6 predefined entities Event-B coverage"@en .
+
+xml1:EventB-owl-4_6-should a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:PredefinedEntity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; class: Undetermined; claim: unresolved. For interoperability a valid document should declare the predefined entities before using them. The edition does not make that declaration a required after-state."@en ;
+    rdfs:label "4.6 declaration recommendation Event-B coverage"@en .
 
 xml1:EventB-owl-4_7 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "4.7" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:Notation ;
-    ebcov:rationale "A processor provides the application with the name and external identifier of a notation that is declared and referred to. Those are parts of the declaration. Resolving the identifier into a system identifier is optional and has no determined result. A notation name is unique, which is a validity constraint."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Notation; class: Classification; claim: cardinality of a notation name. A notation name is declared at most once. That is a validity constraint, and a validity constraint stays a markup constraint. Giving the application the name and external identifiers is the notation-notice machine."@en ;
     rdfs:label "4.7 notation Event-B coverage"@en .
 
 xml1:EventB-owl-4_8 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "4.8" ;
-    ebcov:status "left-in-owl" ;
+    ebcov:status "recorded" ;
     ebcov:subject xml1:DocumentEntity ;
-    ebcov:rationale "The specification does not say how the document entity is located. The document entity has no name. There is no determined after-state."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#DocumentEntity; class: Undetermined; claim: unresolved. The edition does not say how a processor locates the document entity. The entity has no name. There is no determined after-state."@en ;
     rdfs:label "4.8 document entity Event-B coverage"@en .
 
 xml1:EventB-owl-5_2 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "5.2" ;
-    ebcov:status "left-in-owl" ;
+    ebcov:status "recorded" ;
     ebcov:subject xml1:ProcessorUse ;
-    ebcov:rationale "The information passed to an application is character data, the logical structure, and, for a validating processor, which white space in element content is insignificant. The role stays OWL, and the delivery is the fatal-error machine. Advice that an application should not rely on behavior a non-validating processor is not required to provide is not a processor transition."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ProcessorUse; class: Undetermined; claim: unresolved. The read of a validating processor is the validating-read machine, the character hand-off is the character-passing machine, and the white-space notice is the whitespace-report machine. Advice that an application should not rely on behavior a non-validating processor is not required to provide, and that an application should use a validating processor, names no single after-state."@en ;
     rdfs:label "5.2 processor use Event-B coverage"@en .
 
 xml1:EventB-owl-6 a ebcov:EventBCoverage ;
@@ -237,5 +265,5 @@ xml1:EventB-owl-4_4-rest a ebcov:EventBCoverage ;
     ebcov:clauseNumber "4.4.1" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:TreatmentNotRecognized ;
-    ebcov:rationale "Not recognized, included in literal, notify, bypassed, included as a parameter entity, and a recoverable error are the treatments the entity-treatment registry already recorded. Included and forbidden are that machine. Included if validating is the external-entity notice. The nine individuals stay the OWL enumeration, and this document does not reopen those rows."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#TreatmentNotRecognized; class: Shape; claim: order of a percent sign outside the DTD and of an unparsed-entity name that is not an attribute token. Outside the DTD a percent sign is not markup in content, and an unparsed-entity name is recognized only in an appropriate attribute. No value is replaced, so the shape is not a phase. The other treatment cells are their own machines."@en ;
     rdfs:label "4.4 remaining treatments Event-B coverage"@en .

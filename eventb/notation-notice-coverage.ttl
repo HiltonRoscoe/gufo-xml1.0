@@ -1,0 +1,104 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 4.7 delivery of a notation name and its external identifiers.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#notation-notice-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 notation-notice Event-B coverage"@en ;
+    rdfs:comment "Clause 4.7 delivery of a notation name and its external identifiers."@en .
+
+xml1:EventB-ntn-Notation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Notation ;
+    ebcov:rodinComponent "XmlNotationNotice.buc" ;
+    ebcov:rodinElement "Notation" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Notation; class: Classification; claim: functional. Carrier set of a notation that is declared and referred to. The class is not reclassified as an event type."@en ;
+    rdfs:label "4.7 Notation"@en .
+
+xml1:EventB-ntn-Application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "XmlNotationNotice.buc" ;
+    ebcov:rodinElement "Application" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Classification; claim: functional. Carrier set of the application that receives the name and external identifiers."@en ;
+    rdfs:label "1.0 Application"@en .
+
+xml1:EventB-ntn-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlNotationNotice.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 Processor"@en .
+
+xml1:EventB-ntn-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlNotationNotice.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "4.7 phase"@en .
+
+xml1:EventB-ntn-provide a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "NotationNotice.bum" ;
+    ebcov:rodinElement "provide" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "n∈Notation" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ provided" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Notation; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: a declared notation that is referred to enables the notice, and afterwards the application has its name and external identifiers. The processor gives the application the name and external identifiers of each notation that is declared and referred to."@en ;
+    rdfs:label "4.7 provide"@en .
+
+xml1:EventB-ntn-provide-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "NotationNotice_flag.bum" ;
+    ebcov:rodinElement "provide" ;
+    ebcov:refines "provide" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "n∈Notation" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ provided" ;
+    ebcov:action "given ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Notation; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: a declared notation that is referred to enables the notice, and afterwards the application has its name and external identifiers. The concrete step sets the flag as it completes."@en ;
+    rdfs:label "4.7 provide refinement"@en .
+
+xml1:EventB-ntn-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "NotationNotice_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Notation; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: phase = provided exactly when given is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "4.7 gluing invariant"@en .
+
+xml1:EventB-ntn-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "NotationNotice_flag.bum" ;
+    ebcov:rodinElement "given" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Notation; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: given records the after-state. The flag is this machine's view of the notice. It is not a second notation class."@en ;
+    rdfs:label "4.7 flag"@en .
+
+xml1:EventB-ntn-resolve a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:Notation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Notation; class: Undetermined; claim: unresolved. The processor may also resolve the external identifier into a system identifier, a file name, or other information. The edition does not choose that result."@en ;
+    rdfs:label "4.7 optional resolution"@en .

@@ -1,0 +1,119 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 3.3 first attribute definition stays binding.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#attribute-binding-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 attribute-binding Event-B coverage"@en ;
+    rdfs:comment "Clause 3.3 first attribute definition stays binding."@en .
+
+xml1:EventB-abd-Attribute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Attribute ;
+    ebcov:rodinComponent "XmlAttributeBinding.buc" ;
+    ebcov:rodinElement "Attribute" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Attribute; class: Classification; claim: functional. Carrier set of the attribute whose first definition is binding. The class is not reclassified as an event type."@en ;
+    rdfs:label "3.0 Attribute"@en .
+
+xml1:EventB-abd-Element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Element ;
+    ebcov:rodinComponent "XmlAttributeBinding.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Element; class: Classification; claim: functional. Carrier set of the element type the attribute belongs to."@en ;
+    rdfs:label "3.0 Element"@en .
+
+xml1:EventB-abd-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlAttributeBinding.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 Processor"@en .
+
+xml1:EventB-abd-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlAttributeBinding.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state unbound and bound. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "3.3.0 phase"@en .
+
+xml1:EventB-abd-declare a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Attribute ;
+    ebcov:rodinComponent "AttributeBinding.bum" ;
+    ebcov:rodinElement "declare" ;
+    ebcov:guard "attribute∈Attribute" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Attribute; carrier: https://hiltonroscoe.com/ns/gufo/xml#Attribute; class: Transition; claim: a repeated attribute definition leaves the first definition binding. When more than one definition is provided for the same attribute of one element type, the first is binding and later definitions are ignored."@en ;
+    rdfs:label "3.3.0 declare"@en .
+
+xml1:EventB-abd-bind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Attribute ;
+    ebcov:rodinComponent "AttributeBinding_effect.bum" ;
+    ebcov:rodinElement "bind" ;
+    ebcov:refines "declare" ;
+    ebcov:guard "phase=unbound" ;
+    ebcov:guard "attribute∈Attribute" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:action "first ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Attribute; carrier: https://hiltonroscoe.com/ns/gufo/xml#Attribute; class: Transition; claim: enabled when phase is unbound, and afterwards the first declaration is binding. The first declaration becomes the binding one."@en ;
+    rdfs:label "3.3.0 bind"@en .
+
+xml1:EventB-abd-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Attribute ;
+    ebcov:rodinComponent "AttributeBinding_effect.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:refines "declare" ;
+    ebcov:guard "phase=bound" ;
+    ebcov:guard "attribute∈Attribute" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:action "first ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Attribute; carrier: https://hiltonroscoe.com/ns/gufo/xml#Attribute; class: Transition; claim: enabled when phase is bound, and afterwards the first declaration is binding. A later declaration leaves the first one binding."@en ;
+    rdfs:label "3.3.0 ignore"@en .
+
+xml1:EventB-abd-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Attribute ;
+    ebcov:rodinComponent "AttributeBinding_effect.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Attribute; carrier: https://hiltonroscoe.com/ns/gufo/xml#Attribute; class: Transition; claim: phase = bound exactly when first is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "3.3.0 gluing invariant"@en .
+
+xml1:EventB-abd-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Attribute ;
+    ebcov:rodinComponent "AttributeBinding_effect.bum" ;
+    ebcov:rodinElement "first" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Attribute; carrier: https://hiltonroscoe.com/ns/gufo/xml#Attribute; class: Transition; claim: first records the binding declaration. The flag is this machine's view of the first declaration. It is not a second declaration class."@en ;
+    rdfs:label "3.3.0 flag"@en .
+
+xml1:EventB-abd-warn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:Attribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Attribute; class: Undetermined; claim: unresolved. At user option the processor may warn when more than one definition is provided for the same attribute. The edition does not choose the warning."@en ;
+    rdfs:label "3.3 duplicate attribute warning"@en .

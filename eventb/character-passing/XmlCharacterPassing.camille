@@ -1,0 +1,16 @@
+context XmlCharacterPassing /* Shallow context for the clause 2.10 obligation to pass non-markup characters. fatal is a parameter, not the fatal-error situation class. */
+
+sets
+  Character /* Individuals of xml1:Character that are not markup. */
+  Application /* Individuals of xml1:Application. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* Character-delivery phase. Not an OWL class. */
+
+constants
+  pending
+  passed
+
+axioms
+  @phases partition(Phase,{pending},{passed}) /* The two phases are distinct and exhaust Phase. */
+
+end

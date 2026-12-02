@@ -169,7 +169,7 @@ xml1:EventB-cond-pe a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.4" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:ParameterEntityReference ;
-    ebcov:rationale "When the keyword is a parameter-entity reference, the entity is replaced by its content before the processor decides. That replacement is the entity-treatment substitution. The leading and trailing space of an included parameter entity is not restated here."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ParameterEntityReference; class: Classification; claim: functional. When the keyword is a parameter-entity reference, the entity is replaced by its content before the processor decides. That replacement is the entity-treatment substitution, and the leading and trailing space is the parameter-entity machine. This development does not restate either."@en ;
     rdfs:label "3.4 keyword replacement Event-B coverage"@en .
 
 xml1:EventB-cond-place a ebcov:EventBCoverage ;

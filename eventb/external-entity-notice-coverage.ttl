@@ -304,12 +304,12 @@ xml1:EventB-ext-bypassed a ebcov:EventBCoverage ;
     ebcov:clauseNumber "4.4.7" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:TreatmentBypassed ;
-    ebcov:rationale "An external parsed general entity is bypassed in an entity value. The reference is left unrecognized. Clause 4.4.7 does not require informing the application. That cell stays recorded on the entity-treatment registry."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#TreatmentBypassed; class: Classification; claim: disjoint from the content notice. An external parsed general entity is bypassed in an entity value. That bypass is the bypassed machine. Clause 4.4.7 does not require informing the application, so this notice does not apply."@en ;
     rdfs:label "4.4.7 bypassed external entity Event-B coverage"@en .
 
 xml1:EventB-ext-parameter a ebcov:EventBCoverage ;
     ebcov:clauseNumber "4.4.8" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:TreatmentIncludedAsPE ;
-    ebcov:rationale "A parameter entity included in the DTD is not an external parsed general entity. Clause 4.4.8 does not require informing the application. That cell stays recorded on the entity-treatment registry."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedAsPE; class: Classification; claim: disjoint from the content notice. A parameter entity included in the DTD is the parameter-entity machine. Clause 4.4.8 does not require informing the application, so this notice does not apply."@en ;
     rdfs:label "4.4.8 parameter entity Event-B coverage"@en .

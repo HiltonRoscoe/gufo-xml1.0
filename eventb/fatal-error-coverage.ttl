@@ -166,7 +166,7 @@ xml1:EventB-5_1-validating a ebcov:EventBCoverage ;
     ebcov:clauseNumber "5.1" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:ValidatingProcessor ;
-    ebcov:rationale "A role of the processor. This development has no event that the role enables or disables."@en ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#ValidatingProcessor; carrier: https://hiltonroscoe.com/ns/gufo/xml#ValidatingProcessor; class: Classification; claim: functional. The validating role stays a role. The read it requires is the validating-read machine. This stop does not enable or disable that read."@en ;
     rdfs:label "5.1 validating processor Event-B coverage"@en .
 
 xml1:EventB-4_4_4 a ebcov:EventBCoverage ;

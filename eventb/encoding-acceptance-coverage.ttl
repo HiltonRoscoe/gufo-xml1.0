@@ -1,0 +1,134 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clauses 2.2 and 4.3.3 read of UTF-8 and UTF-16.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#encoding-acceptance-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 encoding-acceptance Event-B coverage"@en ;
+    rdfs:comment "Clauses 2.2 and 4.3.3 read of UTF-8 and UTF-16."@en .
+
+xml1:EventB-enc-Entity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "XmlEncodingAcceptance.buc" ;
+    ebcov:rodinElement "Entity" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Classification; claim: functional. Carrier set of the entity that is read."@en ;
+    rdfs:label "4.0 entity"@en .
+
+xml1:EventB-enc-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlEncodingAcceptance.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 processor"@en .
+
+xml1:EventB-enc-Encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEncodingAcceptance.buc" ;
+    ebcov:rodinElement "Encoding" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Machine state utf8, utf16, and other. carrier: none. Not an encoding class from a character-model ontology."@en ;
+    rdfs:label "4.3.3 encoding partition"@en .
+
+xml1:EventB-enc-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEncodingAcceptance.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state unread and read. Not a gUFO class."@en ;
+    rdfs:label "4.3.3 phase"@en .
+
+xml1:EventB-enc-accept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "EncodingAcceptance.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:guard "phase=unread" ;
+    ebcov:guard "entity∈Entity" ;
+    ebcov:guard "enc∈Encoding" ;
+    ebcov:guard "enc∈required" ;
+    ebcov:guard "sig∈BOOL" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ read" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Transition; claim: an entity in UTF-8 or UTF-16 enables the read, and afterwards the entity has been read. The same obligation is stated for processors in clause 2.2. A byte-order mark is not required for the read."@en ;
+    rdfs:label "4.3.3 accept"@en .
+
+xml1:EventB-enc-accept-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "EncodingAcceptance_flag.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:refines "accept" ;
+    ebcov:guard "phase=unread" ;
+    ebcov:guard "entity∈Entity" ;
+    ebcov:guard "enc∈Encoding" ;
+    ebcov:guard "enc∈required" ;
+    ebcov:guard "sig∈BOOL" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ read" ;
+    ebcov:action "accepted ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Transition; claim: UTF-8 or UTF-16 is read. Clause 2.2 states the same read."@en ;
+    rdfs:label "2.2 accept refinement"@en .
+
+xml1:EventB-enc-distinguish a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "EncodingAcceptance_flag.bum" ;
+    ebcov:rodinElement "distinguish" ;
+    ebcov:refines "accept" ;
+    ebcov:guard "phase=unread" ;
+    ebcov:guard "entity∈Entity" ;
+    ebcov:guard "enc∈Encoding" ;
+    ebcov:guard "enc∈required" ;
+    ebcov:guard "sig∈BOOL" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "sig=TRUE" ;
+    ebcov:action "phase ≔ read" ;
+    ebcov:action "accepted ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Transition; claim: a byte-order mark enables the processor to tell UTF-8 from UTF-16, and afterwards the entity has been read. The processor can use the mark while reading a required encoding."@en ;
+    rdfs:label "4.3.3 distinguish"@en .
+
+xml1:EventB-enc-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "EncodingAcceptance_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Transition; claim: phase = read exactly when accepted is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "4.3.3 gluing invariant"@en .
+
+xml1:EventB-enc-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "EncodingAcceptance_flag.bum" ;
+    ebcov:rodinElement "accepted" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Transition; claim: accepted records the read. The flag is this machine's view of a completed read. It is not a second entity class."@en ;
+    rdfs:label "4.3.3 flag"@en .
+
+xml1:EventB-enc-other a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Undetermined; claim: unresolved. A processor may read an encoding other than UTF-8 and UTF-16. The edition does not require that read, so it names no after-state for those encodings."@en ;
+    rdfs:label "4.3.3 other encodings"@en .
+
+xml1:EventB-enc-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:EncodingDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EncodingDeclaration; class: Undetermined; claim: unresolved. Recommended encoding names, a case-insensitive match, and treating an unknown IANA name as unknown are recommendations. The edition does not choose one result when a processor declines them."@en ;
+    rdfs:label "4.3.3 encoding names"@en .

@@ -159,7 +159,7 @@ xml1:EventB-cut-role a ebcov:EventBCoverage ;
     ebcov:clauseNumber "5.1" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xml1:ValidatingProcessor ;
-    ebcov:rationale "A validating processor must read and process the entire DTD, including external parsed entities, and reports validity violations at user option. The two roles stay OWL. The cutoff guard uses a subset and does not name either role. At user option has no determined after-state."@en ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#ValidatingProcessor; carrier: https://hiltonroscoe.com/ns/gufo/xml#Document; class: Classification; claim: functional. The obligation to read the DTD and the external parsed entities is the validating-read machine. This development is only the non-validating cutoff. The cutoff guard uses a subset and does not name the role."@en ;
     rdfs:label "5.1 validating role Event-B coverage"@en .
 
 xml1:EventB-cut-wfc a ebcov:EventBCoverage ;
