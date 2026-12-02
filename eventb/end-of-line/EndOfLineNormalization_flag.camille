@@ -1,0 +1,46 @@
+machine EndOfLineNormalization_flag /* Superposition refinement. phase is retained. normalized records that line boundaries have been rewritten. The gluing invariant is phase = ready exactly when normalized is TRUE. proceed keeps the guard phase = ready. */
+
+refines EndOfLineNormalization
+
+sees XmlEndOfLine
+
+variables
+  phase /* Retained from EndOfLineNormalization. */
+  normalized /* Line boundaries have been rewritten to a line feed. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_normalized normalized∈BOOL
+  @glue phase=ready⇔normalized=TRUE /* Gluing invariant. Ready for other processing is exactly a completed normalization. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ raw
+  @init_normalized normalized ≔ FALSE
+  end
+
+  event normalize /* Rewrite line boundaries and record that the entity is ready. Refines normalize. */
+  refines normalize
+  any entity p
+  where
+  @grd_phase phase=raw
+  @grd_entity entity∈ParsedEntity
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ ready
+  @act_normalized normalized ≔ TRUE
+  end
+
+  event proceed /* Same guard as the abstract event. Disabled while phase = raw. */
+  refines proceed
+  any entity p
+  where
+  @grd_phase phase=ready
+  @grd_entity entity∈ParsedEntity
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ ready
+  end
+
+end

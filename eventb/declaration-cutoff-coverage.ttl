@@ -1,0 +1,213 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Which parts of XML 1.0 clause 5.1 this Event-B development formalizes.
+# Not part of the reasoned ontology. xml# does not import this document
+# or the vocabulary. Rows name OWL IRIs. They do not owl:imports the
+# conformance module. The vocabulary on disk is eventb/eventb-coverage.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/xml#declaration-cutoff-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 declaration-cutoff Event-B coverage"@en ;
+    rdfs:comment "Sentences of the non-validating declaration cutoff considered for Rodin. The development is eventb/declaration-cutoff/. The standalone individuals stay in the documents module."@en .
+
+xml1:EventB-cut-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Document ;
+    ebcov:rodinComponent "XmlDeclarationCutoff.buc" ;
+    ebcov:rodinElement "Document" ;
+    ebcov:rationale "Carrier set of document individuals. Well-formedness stays an OWL definition of the class."@en ;
+    rdfs:label "5.1 document Event-B coverage"@en .
+
+xml1:EventB-cut-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlDeclarationCutoff.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "Carrier set of the processor. Validating and non-validating stay roles."@en ;
+    rdfs:label "5.1 processor Event-B coverage"@en .
+
+xml1:EventB-cut-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:MarkupDeclaration ;
+    ebcov:rodinComponent "XmlDeclarationCutoff.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "Carrier set of the entity declarations and attribute-list declarations the cutoff disables. The declaration kinds stay on the spine and in the logical module."@en ;
+    rdfs:label "5.1 declaration Event-B coverage"@en .
+
+xml1:EventB-cut-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlDeclarationCutoff.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "Enumerated machine state scanning and blocked. Not a gUFO class."@en ;
+    rdfs:label "5.1 phase Event-B coverage"@en .
+
+xml1:EventB-cut-miss a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rodinComponent "DeclarationCutoff.bum" ;
+    ebcov:rodinElement "miss" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase:∈{scanning,blocked}" ;
+    ebcov:rationale "A reference to a parameter entity that is not read may leave later declarations enabled or block them. Standalone selects which. The role stays OWL."@en ;
+    rdfs:label "5.1 miss Event-B coverage"@en .
+
+xml1:EventB-cut-process a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rodinComponent "DeclarationCutoff.bum" ;
+    ebcov:rodinElement "process" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ scanning" ;
+    ebcov:rationale "Processing an entity declaration or an attribute-list declaration is enabled only while the processor is still scanning. The assignment leaves the phase scanning. The law is the guard."@en ;
+    rdfs:label "5.1 process Event-B coverage"@en .
+
+xml1:EventB-cut-report a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rodinComponent "DeclarationCutoff.bum" ;
+    ebcov:rodinElement "reportValid" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ scanning" ;
+    ebcov:rationale "The processor must not report as valid a document that depends on what it did not read. The report is enabled only while the processor is still scanning."@en ;
+    rdfs:label "5.1 report valid Event-B coverage"@en .
+
+xml1:EventB-cut-yes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.9" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:StandaloneDocumentDeclaration ;
+    ebcov:rodinComponent "DeclarationCutoff_flag.bum" ;
+    ebcov:rodinElement "missYes" ;
+    ebcov:refines "miss" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "s∈BOOL" ;
+    ebcov:guard "s=TRUE" ;
+    ebcov:action "phase ≔ scanning" ;
+    ebcov:action "unread ≔ FALSE" ;
+    ebcov:rationale "When standalone is yes, the processor must still process entity and attribute-list declarations after an unread parameter entity. The yes individual stays in the documents module."@en ;
+    rdfs:label "5.1 standalone yes Event-B coverage"@en .
+
+xml1:EventB-cut-no a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rodinComponent "DeclarationCutoff_flag.bum" ;
+    ebcov:rodinElement "missNo" ;
+    ebcov:refines "miss" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "s∈BOOL" ;
+    ebcov:guard "s=FALSE" ;
+    ebcov:action "phase ≔ blocked" ;
+    ebcov:action "unread ≔ TRUE" ;
+    ebcov:rationale "Except when standalone is yes, the processor must not process entity declarations or attribute-list declarations encountered after a parameter entity that is not read."@en ;
+    rdfs:label "5.1 standalone no Event-B coverage"@en .
+
+xml1:EventB-cut-process-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rodinComponent "DeclarationCutoff_flag.bum" ;
+    ebcov:rodinElement "process" ;
+    ebcov:refines "process" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ scanning" ;
+    ebcov:rationale "Same guard as the abstract event. After missNo, phase is blocked, so this guard is false."@en ;
+    rdfs:label "5.1 process refinement Event-B coverage"@en .
+
+xml1:EventB-cut-report-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rodinComponent "DeclarationCutoff_flag.bum" ;
+    ebcov:rodinElement "reportValid" ;
+    ebcov:refines "reportValid" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "d∈Document" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ scanning" ;
+    ebcov:rationale "Same guard as the abstract report. A blocked processor does not report the document as valid."@en ;
+    rdfs:label "5.1 report refinement Event-B coverage"@en .
+
+xml1:EventB-cut-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rodinComponent "DeclarationCutoff_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "phase = blocked exactly when unread is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "5.1 gluing invariant"@en .
+
+xml1:EventB-cut-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rodinComponent "DeclarationCutoff_flag.bum" ;
+    ebcov:rodinElement "unread" ;
+    ebcov:rationale "The flag is this machine's view of a parameter entity that was not read while standalone is not yes. It is not a second processor role."@en ;
+    rdfs:label "5.1 unread flag Event-B coverage"@en .
+
+xml1:EventB-cut-role a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ValidatingProcessor ;
+    ebcov:rationale "A validating processor reads the whole DTD and all external parsed entities, and reports validity violations at user option. The role stays OWL. At user option has no determined after-state. This machine is the non-validating cutoff, which the role axioms do not state."@en ;
+    rdfs:label "5.1 validating role Event-B coverage"@en .
+
+xml1:EventB-cut-wfc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:WellFormednessConstraint ;
+    ebcov:rationale "Validating and non-validating processors alike must report well-formedness violations in the entities they read. A well-formedness violation is a fatal error. The stop is the fatal-error machine."@en ;
+    rdfs:label "5.1 well-formedness report Event-B coverage"@en .
+
+xml1:EventB-cut-use a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rationale "Declarations the processor does read are used to normalize attribute values, include internal-entity replacement text, and supply default attribute values. Those uses are the attribute-normalization, entity-treatment, and attribute-default machines. This development only disables processing after an unread parameter entity."@en ;
+    rdfs:label "5.1 use of declarations Event-B coverage"@en .
+
+xml1:EventB-cut-standalone a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:StandaloneValue ;
+    ebcov:rationale "Yes and no are a closed pair. A missing declaration is defined to be no, so the value is part of the declaration. This development takes that value as a parameter and does not copy the two individuals."@en ;
+    rdfs:label "2.9 standalone values Event-B coverage"@en .
+
+xml1:EventB-cut-undefined a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rationale "On an invalid document, what a non-validating processor reports to the application about duplicate identifiers and duplicate declarations is undefined. There is no determined after-state."@en ;
+    rdfs:label "5.1 undefined report Event-B coverage"@en .
+
+xml1:EventB-cut-internal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:InternalSubset ;
+    ebcov:rationale "A processor must read the internal subset. That obligation is not enabled only in some states. This machine starts from declarations the processor is already reading."@en ;
+    rdfs:label "2.8 internal subset Event-B coverage"@en .

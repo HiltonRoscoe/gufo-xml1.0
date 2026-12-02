@@ -1,0 +1,40 @@
+machine ExternalEntityNotice /* Abstract machine for clause 4.4.3. choose either includes an external parsed entity or leaves it unread. inform tells the application that the entity was recognized and not read, and it is enabled only from unread. */
+
+sees XmlExternalNotice
+
+variables
+  phase /* Current notice phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ recognized
+  end
+
+  event choose /* Include the replacement text, or leave the entity unread. v is whether the processor is attempting to validate. The action does not yet use v. */
+  any e p a v
+  where
+  @grd_phase phase=recognized
+  @grd_e e∈Entity
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  @grd_v v∈BOOL
+  then
+  @act_phase phase:∈{included,unread}
+  end
+
+  event inform /* Tell the application that the entity was recognized and not read. Disabled unless the entity was left unread. */
+  any e p a
+  where
+  @grd_phase phase=unread
+  @grd_e e∈Entity
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  then
+  @act_phase phase ≔ informed
+  end
+
+end

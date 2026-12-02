@@ -62,6 +62,19 @@ eventb/fatal-error-coverage.ttl which sentences the fatal-error machine formaliz
 eventb/fatal-error/             Camille text for the fatal-error stop
 eventb/entity-treatment-coverage.ttl which sentences the entity-treatment machine formalizes
 eventb/entity-treatment/        Camille text for the treatment-table substitution
+eventb/end-of-line-coverage.ttl which sentences the end-of-line machine formalizes
+eventb/end-of-line/             Camille text for line-boundary normalization
+eventb/attribute-normalization-coverage.ttl which sentences attribute-value normalization formalizes
+eventb/attribute-normalization/ Camille text for attribute-value normalization
+eventb/conditional-section-coverage.ttl which sentences conditional sections formalize
+eventb/conditional-section/     Camille text for include and ignore
+eventb/attribute-default-coverage.ttl which sentences attribute-default supply formalizes
+eventb/attribute-default/       Camille text for reporting a declared default
+eventb/declaration-cutoff-coverage.ttl which sentences the unread-entity cutoff formalizes
+eventb/declaration-cutoff/      Camille text for the clause 5.1 cutoff
+eventb/external-entity-notice-coverage.ttl which sentences the included-if-validating notice formalizes
+eventb/external-entity-notice/  Camille text for that notice
+eventb/remaining-coverage.ttl   behavioral sentences left in OWL
 skills/ontology-inconsistency-triage/   Inconsistency triage skill
 
 `eventb/` is not imported by the spine. The gate file list does not load it.

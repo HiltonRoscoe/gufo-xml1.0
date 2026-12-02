@@ -1,0 +1,72 @@
+machine ExternalEntityNotice_flag /* Superposition refinement. phase is retained. includedFlag records that the replacement text was included. informedFlag records that the application was told the entity was not read. include and withhold both refine choose. withhold is enabled only when the processor is not validating. */
+
+refines ExternalEntityNotice
+
+sees XmlExternalNotice
+
+variables
+  phase /* Retained from ExternalEntityNotice. */
+  includedFlag /* The replacement text was included. Not a new OWL class. */
+  informedFlag /* The application was told that the entity was recognized and not read. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_included includedFlag∈BOOL
+  @typing_informed informedFlag∈BOOL
+  @glue phase=included⇔includedFlag=TRUE /* Gluing invariant. Included is exactly the inclusion of the replacement text. */
+  @informedGlue phase=informed⇔informedFlag=TRUE /* Gluing invariant. Informed is exactly the notice to the application. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ recognized
+  @init_included includedFlag ≔ FALSE
+  @init_informed informedFlag ≔ FALSE
+  end
+
+  event include /* The replacement text is included. A processor that is validating takes this event. Refines choose. */
+  refines choose
+  any e p a v
+  where
+  @grd_phase phase=recognized
+  @grd_e e∈Entity
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  @grd_v v∈BOOL
+  then
+  @act_phase phase ≔ included
+  @act_included includedFlag ≔ TRUE
+  @act_informed informedFlag ≔ FALSE
+  end
+
+  event withhold /* The processor is not validating and does not include the entity. Refines choose. */
+  refines choose
+  any e p a v
+  where
+  @grd_phase phase=recognized
+  @grd_e e∈Entity
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  @grd_v v∈BOOL
+  @grd_not v=FALSE
+  then
+  @act_phase phase ≔ unread
+  @act_included includedFlag ≔ FALSE
+  @act_informed informedFlag ≔ FALSE
+  end
+
+  event inform /* The only event enabled from unread. The application is told. Refines inform. */
+  refines inform
+  any e p a
+  where
+  @grd_phase phase=unread
+  @grd_e e∈Entity
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  then
+  @act_phase phase ≔ informed
+  @act_included includedFlag ≔ FALSE
+  @act_informed informedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,51 @@
+machine AttributeDefaulting_effect /* Superposition refinement. phase is retained. reported records that the application received the declared default. supply and withhold both refine encounter. */
+
+refines AttributeDefaulting
+
+sees XmlAttributeDefault
+
+variables
+  phase /* Retained from AttributeDefaulting. */
+  reported /* The declared default was reported to the application. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_reported reported∈BOOL
+  @glue phase=supplied⇔reported=TRUE /* Gluing invariant. Supplied is exactly the report of the declared default. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_reported reported ≔ FALSE
+  end
+
+  event supply /* A default value the processor has read. The attribute is reported with that value. Refines encounter. */
+  refines encounter
+  any k element p
+  where
+  @grd_phase phase=pending
+  @grd_k k∈DefaultKind
+  @grd_supplying k∈supplying
+  @grd_element element∈Element
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ supplied
+  @act_reported reported ≔ TRUE
+  end
+
+  event withhold /* A required or implied default. No value is reported. Refines encounter. */
+  refines encounter
+  any k element p
+  where
+  @grd_phase phase=pending
+  @grd_k k∈DefaultKind
+  @grd_withholding k∈withholding
+  @grd_element element∈Element
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ withheld
+  @act_reported reported ≔ FALSE
+  end
+
+end

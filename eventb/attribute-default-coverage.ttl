@@ -1,0 +1,155 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Which parts of XML 1.0 clause 3.3.2 this Event-B development formalizes.
+# Not part of the reasoned ontology. xml# does not import this document
+# or the vocabulary. Rows name OWL IRIs. They do not owl:imports the
+# logical module. The vocabulary on disk is eventb/eventb-coverage.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/xml#attribute-default-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 attribute-default Event-B coverage"@en ;
+    rdfs:comment "Sentences of attribute-default supply considered for Rodin. The development is eventb/attribute-default/. It does not copy the four default individuals."@en .
+
+xml1:EventB-def-kind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:AttributeDefault ;
+    ebcov:rodinComponent "XmlAttributeDefault.buc" ;
+    ebcov:rodinElement "DefaultKind" ;
+    ebcov:rationale "Carrier set of attribute-default kinds. The four individuals are not an Event-B partition."@en ;
+    rdfs:label "3.3.2 default kind Event-B coverage"@en .
+
+xml1:EventB-def-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Element ;
+    ebcov:rodinComponent "XmlAttributeDefault.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "Carrier set of the element that omits the attribute. The kind stays on the spine."@en ;
+    rdfs:label "3.3.2 element Event-B coverage"@en .
+
+xml1:EventB-def-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlAttributeDefault.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "Carrier set of the processor that has read the default. The kind stays on the spine."@en ;
+    rdfs:label "3.3.2 processor Event-B coverage"@en .
+
+xml1:EventB-def-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlAttributeDefault.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "Enumerated machine state pending, supplied, and withheld. Not a gUFO class."@en ;
+    rdfs:label "3.3.2 phase Event-B coverage"@en .
+
+xml1:EventB-def-supplying a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:AttributeDefault ;
+    ebcov:rodinComponent "XmlAttributeDefault.buc" ;
+    ebcov:rodinElement "supplying" ;
+    ebcov:rationale "The subset of defaults that supply a value when the attribute is absent. The axiom does not name the fixed or default-value individuals."@en ;
+    rdfs:label "3.3.2 supplying subset Event-B coverage"@en .
+
+xml1:EventB-def-withholding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:AttributeDefault ;
+    ebcov:rodinComponent "XmlAttributeDefault.buc" ;
+    ebcov:rodinElement "withholding" ;
+    ebcov:rationale "The subset of defaults that do not supply a value. The axiom does not name the required or implied individuals."@en ;
+    rdfs:label "3.3.2 withholding subset Event-B coverage"@en .
+
+xml1:EventB-def-encounter a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:AttributeDefault ;
+    ebcov:rodinComponent "AttributeDefaulting.bum" ;
+    ebcov:rodinElement "encounter" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "k∈DefaultKind" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase:∈{supplied,withheld}" ;
+    ebcov:rationale "An element without a specification for an attribute whose default has been read leaves that attribute reported or still absent. Which outcome the kind selects is the refinement."@en ;
+    rdfs:label "3.3.2 encounter Event-B coverage"@en .
+
+xml1:EventB-def-supply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeDefault ;
+    ebcov:rodinComponent "AttributeDefaulting_effect.bum" ;
+    ebcov:rodinElement "supply" ;
+    ebcov:refines "encounter" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "k∈DefaultKind" ;
+    ebcov:guard "k∈supplying" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ supplied" ;
+    ebcov:action "reported ≔ TRUE" ;
+    ebcov:rationale "When the processor has read a default value and the attribute is absent, it reports the attribute with that declared value."@en ;
+    rdfs:label "3.3.2 supply Event-B coverage"@en .
+
+xml1:EventB-def-withhold a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeDefault ;
+    ebcov:rodinComponent "AttributeDefaulting_effect.bum" ;
+    ebcov:rodinElement "withhold" ;
+    ebcov:refines "encounter" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "k∈DefaultKind" ;
+    ebcov:guard "k∈withholding" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ withheld" ;
+    ebcov:action "reported ≔ FALSE" ;
+    ebcov:rationale "A required or implied default does not report a value for an absent attribute."@en ;
+    rdfs:label "3.3.2 withhold Event-B coverage"@en .
+
+xml1:EventB-def-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeDefault ;
+    ebcov:rodinComponent "AttributeDefaulting_effect.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "phase = supplied exactly when reported is TRUE. The application receives the declared default exactly in that state."@en ;
+    rdfs:label "3.3.2 gluing invariant"@en .
+
+xml1:EventB-def-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Attribute ;
+    ebcov:rodinComponent "AttributeDefaulting_effect.bum" ;
+    ebcov:rodinElement "reported" ;
+    ebcov:rationale "The flag is this machine's view of a default reported to the application. It is not a second attribute class."@en ;
+    rdfs:label "3.3.2 reported flag Event-B coverage"@en .
+
+xml1:EventB-def-four a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:AttributeDefault ;
+    ebcov:rationale "Required, implied, fixed, and a supplied default value are the OWL enumeration. This development does not redeclare them as constants."@en ;
+    rdfs:label "3.3.2 four defaults Event-B coverage"@en .
+
+xml1:EventB-def-vc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ValidityConstraint ;
+    ebcov:rationale "A required attribute must be specified, a fixed attribute must match its default, and a declared default must meet the type's syntax. Each of those is a validity constraint. A validity constraint stays a markup constraint."@en ;
+    rdfs:label "3.3.2 validity constraints Event-B coverage"@en .
+
+xml1:EventB-def-unread a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rationale "Supply runs only for a default declaration the processor has read. Disabling declarations after an unread parameter entity is the declaration-cutoff machine. This development does not restate that cutoff."@en ;
+    rdfs:label "3.3.2 unread default Event-B coverage"@en .

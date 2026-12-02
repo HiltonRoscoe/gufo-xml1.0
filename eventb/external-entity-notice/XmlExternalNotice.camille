@@ -1,0 +1,18 @@
+context XmlExternalNotice /* Shallow context for XML 1.0 clause 4.4.3. Entity, Processor, and Application are the participants. Phase is machine state and is not a gUFO class. The validating role stays OWL and is not a partition here. The nine treatment individuals are not constants. The physical module does not import this file. */
+
+sets
+  Entity /* Individuals of an external parsed entity. The entity taxonomy stays in the physical module. */
+  Processor /* Individuals of xml1:XMLProcessor. The kind stays on the spine. */
+  Application /* Individuals of xml1:Application. The kind stays on the spine. */
+  Phase /* Notice phase. Not an OWL class. */
+
+constants
+  recognized
+  included
+  unread
+  informed
+
+axioms
+  @phases partition(Phase,{recognized},{included},{unread},{informed}) /* The reference is recognized, included, left unread, or reported as unread. */
+
+end

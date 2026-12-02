@@ -1,0 +1,28 @@
+machine AttributeDefaulting /* Abstract machine for clause 3.3.2. encounter sees an element that does not specify an attribute whose default the processor has read, and leaves that attribute either reported or still absent. The kind selects which outcome. */
+
+sees XmlAttributeDefault
+
+variables
+  phase /* Current defaulting phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event encounter /* The attribute is absent and a default declaration has been read. The action does not say whether the kind supplies a value. */
+  any k element p
+  where
+  @grd_phase phase=pending
+  @grd_k k∈DefaultKind
+  @grd_element element∈Element
+  @grd_p p∈Processor
+  then
+  @act_phase phase:∈{supplied,withheld}
+  end
+
+end
