@@ -1,4 +1,4 @@
-machine DeclarationCutoff_flag /* Superposition refinement. phase is retained. unread records that a parameter entity was not read and standalone is not yes. The gluing invariant is phase = blocked exactly when unread is TRUE. process and reportValid keep the guard phase = scanning. */
+machine DeclarationCutoff_flag /* Superposition refinement. phase is retained. unread records that a non-validating processor did not read a parameter entity and standalone is not yes. The gluing invariant is phase = blocked exactly when unread is TRUE. process keeps the guard phase = scanning. */
 
 refines DeclarationCutoff
 
@@ -27,6 +27,7 @@ events
   @grd_phase phase=scanning
   @grd_d d∈Document
   @grd_p p∈Processor
+  @grd_role p∈nonvalidating
   @grd_s s∈BOOL
   @grd_yes s=TRUE
   then
@@ -34,13 +35,14 @@ events
   @act_unread unread ≔ FALSE
   end
 
-  event missNo /* standalone is not yes. Entity and attribute-list declarations after this reference are disabled. Refines miss. */
+  event missNo /* standalone is not yes, and the processor is non-validating. Entity and attribute-list declarations after this reference are disabled. Refines miss. */
   refines miss
   any d p s
   where
   @grd_phase phase=scanning
   @grd_d d∈Document
   @grd_p p∈Processor
+  @grd_role p∈nonvalidating
   @grd_s s∈BOOL
   @grd_no s=FALSE
   then
@@ -56,17 +58,6 @@ events
   @grd_d d∈Document
   @grd_p p∈Processor
   @grd_decl decl∈Declaration
-  then
-  @act_phase phase ≔ scanning
-  end
-
-  event reportValid /* Same guard as the abstract event. A blocked processor must not report the document as valid. */
-  refines reportValid
-  any d p
-  where
-  @grd_phase phase=scanning
-  @grd_d d∈Document
-  @grd_p p∈Processor
   then
   @act_phase phase ≔ scanning
   end

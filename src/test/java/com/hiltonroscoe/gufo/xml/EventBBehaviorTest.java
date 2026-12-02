@@ -180,13 +180,14 @@ class EventBBehaviorTest {
     }
 
     @Test
-    void unreadParameterEntityDisablesLaterDeclarationsAndAValidityReport() throws Exception {
+    void unreadParameterEntityDisablesLaterDeclarations() throws Exception {
         String registry = registry("declaration-cutoff-coverage.ttl");
         assertDoesNotImportTheDomain(registry);
         Set<String> ids = EventBText.check(
                 PROJECTS.get("declaration-cutoff"), registry, "xml1:EventB-cut-");
         assertTrue(ids.contains("xml1:EventB-cut-no"));
-        assertTrue(ids.contains("xml1:EventB-cut-report"));
+        assertFalse(ids.contains("xml1:EventB-cut-report"));
+        assertFalse(ids.contains("xml1:EventB-cut-report-flag"));
         assertTrue(ids.contains("xml1:EventB-cut-undefined"));
         Set<String> seen = walk(
                 PROJECTS.get("declaration-cutoff").resolve("DeclarationCutoff_flag.bum"),
@@ -198,18 +199,23 @@ class EventBBehaviorTest {
         List<String> variables = List.of("phase", "unread");
         Map<String, String> blocked = Map.of("phase", "blocked", "unread", "TRUE");
         assertFalse(enabled(events.get("process"), blocked, variables));
-        assertFalse(enabled(events.get("reportValid"), blocked, variables));
+        assertFalse(events.containsKey("reportValid"));
         assertFalse(enabled(events.get("missNo"), blocked, variables));
         assertTrue(enabled(events.get("process"),
                 Map.of("phase", "scanning", "unread", "FALSE"), variables));
         assertTrue(events.get("missNo").guards.contains("s=FALSE"));
+        assertTrue(events.get("missNo").guards.contains("p∈nonvalidating"));
         assertTrue(events.get("missYes").guards.contains("s=TRUE"));
+        assertTrue(events.get("missYes").guards.contains("p∈nonvalidating"));
         assertEquals("miss", events.get("missNo").refines);
         String context = Files.readString(
                 PROJECTS.get("declaration-cutoff").resolve("XmlDeclarationCutoff.buc"),
                 StandardCharsets.UTF_8);
+        assertTrue(context.contains("nonvalidating"));
         assertFalse(context.contains("org.eventb.core.identifier=\"standaloneYes\""));
         assertFalse(context.contains("org.eventb.core.identifier=\"standaloneNo\""));
+        assertFalse(context.contains("org.eventb.core.identifier=\"NonValidatingProcessor\""));
+        assertFalse(context.contains("org.eventb.core.identifier=\"ValidatingProcessor\""));
     }
 
     @Test
@@ -222,6 +228,9 @@ class EventBBehaviorTest {
         assertTrue(ids.contains("xml1:EventB-ext-inform-flag"));
         assertTrue(ids.contains("xml1:EventB-ext-withhold"));
         assertTrue(ids.contains("xml1:EventB-ext-nine"));
+        assertTrue(ids.contains("xml1:EventB-ext-forbidden"));
+        assertTrue(ids.contains("xml1:EventB-ext-bypassed"));
+        assertTrue(ids.contains("xml1:EventB-ext-parameter"));
         Set<String> seen = walk(
                 PROJECTS.get("external-entity-notice").resolve("ExternalEntityNotice_flag.bum"),
                 List.of("phase", "includedFlag", "informedFlag"),
@@ -245,14 +254,23 @@ class EventBBehaviorTest {
         assertFalse(enabled(events.get("inform"), Map.of(
                 "phase", "included", "includedFlag", "TRUE", "informedFlag", "FALSE"), variables));
         assertTrue(events.get("withhold").guards.contains("v=FALSE"));
+        assertTrue(events.get("withhold").guards.contains("c∈content"));
+        assertTrue(events.get("withhold").guards.contains("k∈externalParsed"));
+        assertTrue(events.get("withhold").guards.contains("treatment(c↦k)=t"));
+        assertTrue(events.get("inform").guards.contains("c∈content"));
+        assertTrue(events.get("inform").guards.contains("k∈externalParsed"));
         assertFalse(events.get("include").guards.contains("v=FALSE"));
         assertEquals("choose", events.get("withhold").refines);
         assertEquals("inform", events.get("inform").refines);
         String context = Files.readString(
                 PROJECTS.get("external-entity-notice").resolve("XmlExternalNotice.buc"),
                 StandardCharsets.UTF_8);
+        assertTrue(context.contains("treatment"));
+        assertFalse(context.contains("org.eventb.core.identifier=\"Entity\""));
         assertFalse(context.contains("org.eventb.core.identifier=\"TreatmentIncluded\""));
         assertFalse(context.contains("org.eventb.core.identifier=\"TreatmentIncludedIfValidating\""));
+        assertFalse(context.contains("org.eventb.core.identifier=\"ContextContent\""));
+        assertFalse(context.contains("org.eventb.core.identifier=\"RefExternalParsedGeneral\""));
     }
 
     @Test

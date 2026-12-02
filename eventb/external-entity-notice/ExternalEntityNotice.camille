@@ -1,24 +1,31 @@
-machine ExternalEntityNotice /* Abstract machine for clause 4.4.3. choose either includes an external parsed entity or leaves it unread. inform tells the application that the entity was recognized and not read, and it is enabled only from unread. */
+machine ExternalEntityNotice /* Abstract machine for clause 4.4.3. The events are a reference in content to an external parsed general entity, the one cell the table marks included if validating. choose includes the replacement text or leaves it unread. inform is enabled only after the reference was left unread. Other cells of the table are not events of this machine. */
 
 sees XmlExternalNotice
 
 variables
-  phase /* Current notice phase. */
+  phase
 
 invariants
-  @typing_phase phase∈Phase
+  @inv_phase phase∈Phase
 
 events
   event INITIALISATION
   then
-  @init_phase phase ≔ recognized
+  @act_phase phase ≔ recognized
   end
 
-  event choose /* Include the replacement text, or leave the entity unread. v is whether the processor is attempting to validate. The action does not yet use v. */
-  any e p a v
+  event choose /* The content reference may be included or left unread. Whether a processor that is not validating may leave it unread is the refinement. */
+  any c k t text p a v
   where
   @grd_phase phase=recognized
-  @grd_e e∈Entity
+  @grd_c c∈ReferenceContext
+  @grd_content c∈content
+  @grd_k k∈ReferenceKind
+  @grd_kind k∈externalParsed
+  @grd_t t∈EntityTreatment
+  @grd_cell treatment(c↦k)=t
+  @grd_treat t∈ifValidating
+  @grd_text text∈ReplacementText
   @grd_p p∈Processor
   @grd_a a∈Application
   @grd_v v∈BOOL
@@ -26,11 +33,17 @@ events
   @act_phase phase:∈{included,unread}
   end
 
-  event inform /* Tell the application that the entity was recognized and not read. Disabled unless the entity was left unread. */
-  any e p a
+  event inform /* Tell the application that the reference was recognized and not read. Enabled only from unread, and only for the same cell. */
+  any c k t p a
   where
   @grd_phase phase=unread
-  @grd_e e∈Entity
+  @grd_c c∈ReferenceContext
+  @grd_content c∈content
+  @grd_k k∈ReferenceKind
+  @grd_kind k∈externalParsed
+  @grd_t t∈EntityTreatment
+  @grd_cell treatment(c↦k)=t
+  @grd_treat t∈ifValidating
   @grd_p p∈Processor
   @grd_a a∈Application
   then

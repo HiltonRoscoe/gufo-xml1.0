@@ -9,8 +9,10 @@ sets
 constants
   scanning
   blocked
+  nonvalidating /* Processors for which the cutoff is enabled. The two roles stay OWL individuals. */
 
 axioms
   @phases partition(Phase,{scanning},{blocked}) /* The processor is either still reading declarations or stopped after an unread parameter entity. */
+  @nonvalidating_type nonvalidating⊆Processor /* The subset a guard needs. xml1:NonValidatingProcessor stays a role. */
 
 end
