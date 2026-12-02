@@ -8,7 +8,7 @@
 # Not part of the reasoned ontology. xml# and xml#physical do not import
 # this document or the vocabulary. Rows name OWL IRIs. They do not
 # owl:imports the physical module, so a consumer of xml#physical does not
-# load them. The vocabulary on disk is eventb/eventb-coverage.ttl.
+# load them. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
 
 <https://hiltonroscoe.com/ns/gufo/xml#physical-eventb-coverage> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;

@@ -40,8 +40,6 @@ class EventBFatalErrorTest {
         project = CamilleProject.generate(ROOT.resolve("eventb/fatal-error"));
     }
     private static final String VOCABULARY = "https://hiltonroscoe.com/ns/gufo/eventb-coverage#";
-    private static final Set<String> STATUSES = Set.of(
-            "context", "machine", "refinement", "recorded", "left-in-owl");
 
     @Test
     void spineDoesNotImportTheEventBVocabulary() throws Exception {
@@ -61,12 +59,7 @@ class EventBFatalErrorTest {
     void coverageRowsMatchTheRodinComponents() throws Exception {
         String registry = Files.readString(
                 ROOT.resolve("eventb/fatal-error-coverage.ttl"), StandardCharsets.UTF_8);
-        String vocabulary = Files.readString(
-                ROOT.resolve("eventb/eventb-coverage.ttl"), StandardCharsets.UTF_8);
-        assertTrue(vocabulary.contains(VOCABULARY));
-        for (String status : STATUSES) {
-            assertTrue(vocabulary.contains(status), status);
-        }
+        assertTrue(registry.contains("owl:imports <" + VOCABULARY + ">"));
         assertFalse(registry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xml#>"));
 
         Set<String> ids = EventBText.check(project, registry, "xml1:EventB-");
