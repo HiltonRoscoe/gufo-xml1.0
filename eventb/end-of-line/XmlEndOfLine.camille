@@ -1,0 +1,15 @@
+context XmlEndOfLine /* Shallow context for XML 1.0 clause 2.11. ParsedEntity is the set of external parsed entities, including the document entity. Processor is the set of xml1:XMLProcessor individuals. Phase is machine state and is not a gUFO class. The character translation is not a string theory. The documents module does not import this file. */
+
+sets
+  ParsedEntity /* Individuals of a parsed entity. The character class stays in the documents module. */
+  Processor /* Individuals of xml1:XMLProcessor. The kind stays on the spine. */
+  Phase /* Normalization phase. Not an OWL class. */
+
+constants
+  raw
+  ready
+
+axioms
+  @phases partition(Phase,{raw},{ready}) /* The entity is either not yet normalized or ready for other processing. */
+
+end

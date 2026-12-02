@@ -1,0 +1,53 @@
+machine ExternalEntityNotice /* Abstract machine for clause 4.4.3. The events are a reference in content to an external parsed general entity, the one cell the table marks included if validating. choose includes the replacement text or leaves it unread. inform is enabled only after the reference was left unread. Other cells of the table are not events of this machine. */
+
+sees XmlExternalNotice
+
+variables
+  phase
+
+invariants
+  @inv_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @act_phase phase ≔ recognized
+  end
+
+  event choose /* The content reference may be included or left unread. Whether a processor that is not validating may leave it unread is the refinement. */
+  any c k t text p a v
+  where
+  @grd_phase phase=recognized
+  @grd_c c∈ReferenceContext
+  @grd_content c∈content
+  @grd_k k∈ReferenceKind
+  @grd_kind k∈externalParsed
+  @grd_t t∈EntityTreatment
+  @grd_cell treatment(c↦k)=t
+  @grd_treat t∈ifValidating
+  @grd_text text∈ReplacementText
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  @grd_v v∈BOOL
+  then
+  @act_phase phase:∈{included,unread}
+  end
+
+  event inform /* Tell the application that the reference was recognized and not read. Enabled only from unread, and only for the same cell. */
+  any c k t p a
+  where
+  @grd_phase phase=unread
+  @grd_c c∈ReferenceContext
+  @grd_content c∈content
+  @grd_k k∈ReferenceKind
+  @grd_kind k∈externalParsed
+  @grd_t t∈EntityTreatment
+  @grd_cell treatment(c↦k)=t
+  @grd_treat t∈ifValidating
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  then
+  @act_phase phase ≔ informed
+  end
+
+end

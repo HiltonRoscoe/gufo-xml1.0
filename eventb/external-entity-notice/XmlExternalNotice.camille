@@ -1,0 +1,29 @@
+context XmlExternalNotice /* Shallow context for the included-if-validating notice in clause 4.4.3. ReferenceContext, ReferenceKind, and EntityTreatment are the classes of xml#physical. treatment is the table as a total function. content, externalParsed, and ifValidating are the subsets a guard needs for the one cell that is a reference in content to an external parsed general entity. The five context individuals, the five kind individuals, the nine treatment individuals, and the twenty-five rule individuals stay in xml#physical. Phase is machine state and is not a gUFO class. The physical module does not import this file. */
+
+sets
+  ReferenceContext /* Individuals of xml1:ReferenceContext. The five context individuals stay in xml#physical. */
+  ReferenceKind /* Individuals of xml1:ReferenceKind. The five kind individuals stay in xml#physical. */
+  EntityTreatment /* Individuals of xml1:EntityTreatment. Not a partition into the nine treatments. */
+  ReplacementText /* Individuals of xml1:EntityReplacementText. Clause 4.5. */
+  Processor /* Individuals of xml1:XMLProcessor. The kind stays on the spine. */
+  Application /* Individuals of xml1:Application. The kind stays on the spine. */
+  Phase /* Notice phase. Not an OWL class. */
+
+constants
+  recognized
+  included
+  unread
+  informed
+  content /* Contexts that are a reference in content. xml1:ContextContent stays an OWL individual. */
+  externalParsed /* Kinds that are an external parsed general entity. xml1:RefExternalParsedGeneral stays an OWL individual. */
+  ifValidating /* The included-if-validating treatment. xml1:TreatmentIncludedIfValidating stays an OWL individual. */
+  treatment /* The treatment table. Its twenty-five cells stay the xml1:TreatmentRule individuals. */
+
+axioms
+  @phases partition(Phase,{recognized},{included},{unread},{informed}) /* The four phases are distinct and exhaust Phase. */
+  @content_type content⊆ReferenceContext
+  @external_type externalParsed⊆ReferenceKind
+  @if_validating_type ifValidating⊆EntityTreatment
+  @treatment_type treatment∈ReferenceContext×ReferenceKind→EntityTreatment /* Every context and kind has one treatment. Which one is not restated here. */
+
+end

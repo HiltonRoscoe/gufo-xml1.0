@@ -1,0 +1,37 @@
+machine EndOfLineNormalization /* Abstract machine for clause 2.11. normalize rewrites line boundaries before any other processing. proceed is that other processing, and it is enabled only once the entity is ready. */
+
+sees XmlEndOfLine
+
+variables
+  phase /* Current normalization phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ raw
+  end
+
+  event normalize /* Translate line boundaries on input, before parsing. Clause 2.11. */
+  any entity p
+  where
+  @grd_phase phase=raw
+  @grd_entity entity∈ParsedEntity
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ ready
+  end
+
+  event proceed /* Other processing. Disabled while the entity is still raw. Not an OWL class. */
+  any entity p
+  where
+  @grd_phase phase=ready
+  @grd_entity entity∈ParsedEntity
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ ready
+  end
+
+end

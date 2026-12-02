@@ -1,0 +1,241 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Behavioral sentences of XML 1.0 that stay in OWL after the machines
+# already on main and the machines added beside this file. Not part of
+# the reasoned ontology. The spine does not import this document or the
+# vocabulary. The vocabulary on disk is eventb/eventb-coverage.ttl.
+# Sentences already discharged, or already recorded on the fatal-error
+# and entity-treatment registries, are not repeated here.
+
+<https://hiltonroscoe.com/ns/gufo/xml#remaining-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 Event-B sentences left in OWL"@en ;
+    rdfs:comment "Behavioral sentences of XML 1.0 that the refinement rule leaves in OWL. There is no Rodin development for this document."@en .
+
+xml1:EventB-owl-1_2-option a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:AtUserOption ;
+    ebcov:rationale "Conforming software may or must behave as described, and if it does, it must let a user enable or disable that behavior. The specification does not fix the after-state."@en ;
+    rdfs:label "1.2 at user option Event-B coverage"@en .
+
+xml1:EventB-owl-1_2-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Match ;
+    ebcov:rationale "Match is identity of strings, membership in a production, or conformity of an element to its declaration. It is a definition, not a before-state and an after-state."@en ;
+    rdfs:label "1.2 match Event-B coverage"@en .
+
+xml1:EventB-owl-1_2-compat a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ForCompatibility ;
+    ebcov:rationale "For compatibility and for interoperability are markers on a feature. A marker does not change a state, and neither marker imports SGML classes."@en ;
+    rdfs:label "1.2 compatibility Event-B coverage"@en .
+
+xml1:EventB-owl-2_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Document ;
+    ebcov:rationale "A document is well-formed when it matches the document production, meets every well-formedness constraint, and every parsed entity it refers to is well-formed. That is a definition of the individual."@en ;
+    rdfs:label "2.1 well-formed document Event-B coverage"@en .
+
+xml1:EventB-owl-2_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Character ;
+    ebcov:rationale "The legal character repertoire is the Unicode scalar values production Char admits. A character class is not a transition."@en ;
+    rdfs:label "2.2 characters Event-B coverage"@en .
+
+xml1:EventB-owl-2_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Name ;
+    ebcov:rationale "Names, tokens, literals, and the other common syntactic constructs are grammar productions. A machine is the wrong tool for a production the documents module already records."@en ;
+    rdfs:label "2.3 grammar Event-B coverage"@en .
+
+xml1:EventB-owl-2_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Markup ;
+    ebcov:rationale "Markup and character data are disjoint kinds of text. The classification does not distinguish a before-state from an after-state."@en ;
+    rdfs:label "2.4 markup Event-B coverage"@en .
+
+xml1:EventB-owl-2_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Comment ;
+    ebcov:rationale "A processor may ignore a comment, so the after-state is not determined. Parameter-entity references are not recognized inside a comment, which is a recognition shape. For compatibility, a comment does not contain two consecutive hyphens."@en ;
+    rdfs:label "2.5 comments Event-B coverage"@en .
+
+xml1:EventB-owl-2_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ProcessingInstruction ;
+    ebcov:rationale "A processing instruction is passed to the application. The instruction is part of the document, and passing it is the normal delivery the fatal-error machine already disables after a fatal error. The reserved target spelled xml is a forbidden name, which is a constraint."@en ;
+    rdfs:label "2.6 processing instruction Event-B coverage"@en .
+
+xml1:EventB-owl-2_7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:CDATASection ;
+    ebcov:rationale "Inside a CDATA section, markup is not recognized. The section is a span of character data. The closer does not occur inside the span."@en ;
+    rdfs:label "2.7 CDATA Event-B coverage"@en .
+
+xml1:EventB-owl-2_8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Prolog ;
+    ebcov:rationale "The prolog precedes the document element, and the document type declaration precedes the first element. That is the order of parts of one static document. The name in the document type declaration matches the root element type, which is a validity constraint. Parameter-entity references in the internal subset occur only where a markup declaration may occur, which is a well-formedness constraint."@en ;
+    rdfs:label "2.8 prolog Event-B coverage"@en .
+
+xml1:EventB-owl-2_10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:WhiteSpaceHandling ;
+    ebcov:rationale "Which white space in element content is insignificant is fixed by the content model, and a validating processor reports it. The validating role stays OWL, and the characters themselves are the delivery the fatal-error machine already guards. A value of xml:space other than default or preserve is an error the processor may report or recover from, which has no determined after-state."@en ;
+    rdfs:label "2.10 white space Event-B coverage"@en .
+
+xml1:EventB-owl-2_12 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.12" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:LanguageIdentification ;
+    ebcov:rationale "xml:lang is an attribute whose value is a language tag. Inheritance along the element tree is the shape of the document. The tag rules are a cited registry, BCP 47."@en ;
+    rdfs:label "2.12 language Event-B coverage"@en .
+
+xml1:EventB-owl-3_0 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Element ;
+    ebcov:rationale "An element is delimited by a start-tag and an end-tag or by an empty-element tag, and the end-tag name matches the start-tag name. The match is a well-formedness constraint. Element validity is a validity constraint. Tags are parts of the element."@en ;
+    rdfs:label "3 element Event-B coverage"@en .
+
+xml1:EventB-owl-3_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ContentModel ;
+    ebcov:rationale "A content model is a tree of particles. Determinism of the model is a regular-language property. The logical module records the tree, and SHACL checks that two particles of one group do not share a position and that an element is not an ancestor of itself."@en ;
+    rdfs:label "3.2 content model Event-B coverage"@en .
+
+xml1:EventB-owl-3_3_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:AttributeType ;
+    ebcov:rationale "String, tokenized, and enumerated attribute kinds are a closed enumeration. The ID, IDREF, entity-name, name-token, notation, and enumeration rules are validity constraints, and a validity constraint stays a markup constraint."@en ;
+    rdfs:label "3.3.1 attribute types Event-B coverage"@en .
+
+xml1:EventB-owl-4_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rationale "General and parameter, internal and external, parsed and unparsed, and the document entity are a taxonomy of storage units. A parsed entity must not refer to itself, and that cycle stays the SHACL check already recorded on the entity-treatment registry."@en ;
+    rdfs:label "4 entity taxonomy Event-B coverage"@en .
+
+xml1:EventB-owl-4_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:EncodingDeclaration ;
+    ebcov:rationale "An encoding declaration that does not match the entity is a fatal error. The stop is the fatal-error machine. The encoding name is a token of the declaration."@en ;
+    rdfs:label "4.3.3 encoding declaration Event-B coverage"@en .
+
+xml1:EventB-owl-4_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rationale "Clause 4.5 builds replacement text by a static construction. The entity-treatment machine sees that text as a parameter and does not rebuild it."@en ;
+    rdfs:label "4.5 replacement text Event-B coverage"@en .
+
+xml1:EventB-owl-4_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:PredefinedEntity ;
+    ebcov:rationale "The five predefined entities are a fixed internal-entity spelling. The required double escaping of lt and amp is part of that spelling, not a transition."@en ;
+    rdfs:label "4.6 predefined entities Event-B coverage"@en .
+
+xml1:EventB-owl-4_7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Notation ;
+    ebcov:rationale "A processor provides the application with the name and external identifier of a notation that is declared and referred to. Those are parts of the declaration. Resolving the identifier into a system identifier is optional and has no determined result. A notation name is unique, which is a validity constraint."@en ;
+    rdfs:label "4.7 notation Event-B coverage"@en .
+
+xml1:EventB-owl-4_8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:DocumentEntity ;
+    ebcov:rationale "The specification does not say how the document entity is located. The document entity has no name. There is no determined after-state."@en ;
+    rdfs:label "4.8 document entity Event-B coverage"@en .
+
+xml1:EventB-owl-5_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ProcessorUse ;
+    ebcov:rationale "The information passed to an application is character data, the logical structure, and, for a validating processor, which white space in element content is insignificant. The role stays OWL, and the delivery is the fatal-error machine. Advice that an application should not rely on behavior a non-validating processor is not required to provide is not a processor transition."@en ;
+    rdfs:label "5.2 processor use Event-B coverage"@en .
+
+xml1:EventB-owl-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:GrammarSymbol ;
+    ebcov:rationale "Section 6 is the grammar notation. Each production is an individual of the grammar-symbol class. A production is not a transition."@en ;
+    rdfs:label "6 notation Event-B coverage"@en .
+
+xml1:EventB-owl-appendix a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "F" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:EncodingAutodetection ;
+    ebcov:rationale "Appendix F is a non-normative procedure for guessing an encoding. External encoding information is a cited priority. Suggested name characters and the claim that XML was designed to be SGML are non-normative. None of them has a determined after-state."@en ;
+    rdfs:label "appendix F Event-B coverage"@en .
+
+xml1:EventB-owl-references a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ReferencedDocument ;
+    ebcov:rationale "A document named in Appendix A is a citation. Citing it does not import its classes, and a citation has no after-state in this ontology."@en ;
+    rdfs:label "appendix A references Event-B coverage"@en .
+
+xml1:EventB-owl-errata a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ERR-S01" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Erratum ;
+    ebcov:rationale "Erratum S01 and erratum E01 are not in force. S01 would narrow a reserved name and is not applied. E01 suggests a note and adds no well-formedness constraint. An erratum that is not in force has no after-state in the grammar."@en ;
+    rdfs:label "errata Event-B coverage"@en .
+
+xml1:EventB-owl-constraints a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:WellFormednessConstraint ;
+    ebcov:rationale "Each well-formedness constraint is a markup constraint whose violation is a fatal error, and each validity constraint is a markup constraint whose violation is an error. The fatal-error registry already records the two constraint classes. The individual constraints stay markup constraints for the same reason, and the fatal-error machine is the stop."@en ;
+    rdfs:label "constraints Event-B coverage"@en .
+
+xml1:EventB-owl-abox a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Parse ;
+    ebcov:rationale "The memo document is one finished example, with one parse that brought about conformance. An example is not a law about every run."@en ;
+    rdfs:label "A-box example Event-B coverage"@en .
+
+xml1:EventB-owl-alignment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Document ;
+    ebcov:rationale "Alignment with SGML records that an XML document is not an SGML document. That is a disjointness, not a transition, and the alignment document stays unloaded by the spine."@en ;
+    rdfs:label "alignment Event-B coverage"@en .
+
+xml1:EventB-owl-shacl a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:WFC_NoRecursion ;
+    ebcov:rationale "An element must not be an ancestor of itself, two content particles of one model group must not share a position, and a parsed entity must not contain a reference to itself. Those shapes stay the SHACL checks. A machine does not search the tree."@en ;
+    rdfs:label "SHACL shapes Event-B coverage"@en .
+
+xml1:EventB-owl-4_4-rest a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:TreatmentNotRecognized ;
+    ebcov:rationale "Not recognized, included in literal, notify, bypassed, included as a parameter entity, and a recoverable error are the treatments the entity-treatment registry already recorded. Included and forbidden are that machine. Included if validating is the external-entity notice. The nine individuals stay the OWL enumeration, and this document does not reopen those rows."@en ;
+    rdfs:label "4.4 remaining treatments Event-B coverage"@en .

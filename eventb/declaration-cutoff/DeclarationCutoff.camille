@@ -1,0 +1,39 @@
+machine DeclarationCutoff /* Abstract machine for clause 5.1. miss is a reference to a parameter entity a non-validating processor does not read. It may leave declaration processing enabled or block it. process is enabled only while the processor is still scanning. What a non-validating processor reports about an invalid document is not an event of this machine. */
+
+sees XmlDeclarationCutoff
+
+variables
+  phase /* Current cutoff phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ scanning
+  end
+
+  event miss /* A parameter entity was recognized and not read by a non-validating processor. Whether later declarations stay enabled is the refinement. A validating processor must read the whole DTD, so this event is not enabled for it. */
+  any d p
+  where
+  @grd_phase phase=scanning
+  @grd_d d∈Document
+  @grd_p p∈Processor
+  @grd_role p∈nonvalidating
+  then
+  @act_phase phase:∈{scanning,blocked}
+  end
+
+  event process /* Process an entity declaration or an attribute-list declaration. Disabled once the processor is blocked. */
+  any d p decl
+  where
+  @grd_phase phase=scanning
+  @grd_d d∈Document
+  @grd_p p∈Processor
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ scanning
+  end
+
+end

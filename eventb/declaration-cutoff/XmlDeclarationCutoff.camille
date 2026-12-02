@@ -1,0 +1,18 @@
+context XmlDeclarationCutoff /* Shallow context for XML 1.0 clause 5.1. Document, Processor, and Declaration are the individuals the cutoff quantifies over. Phase is machine state and is not a gUFO class. The standalone yes and no individuals stay in the documents module. The conformance module does not import this file. */
+
+sets
+  Document /* Individuals of xml1:Document. Well-formedness stays an OWL definition. */
+  Processor /* Individuals of xml1:XMLProcessor. Validating and non-validating stay roles. */
+  Declaration /* Entity declarations and attribute-list declarations the cutoff can disable. */
+  Phase /* Cutoff phase. Not an OWL class. */
+
+constants
+  scanning
+  blocked
+  nonvalidating /* Processors for which the cutoff is enabled. The two roles stay OWL individuals. */
+
+axioms
+  @phases partition(Phase,{scanning},{blocked}) /* The processor is either still reading declarations or stopped after an unread parameter entity. */
+  @nonvalidating_type nonvalidating⊆Processor /* The subset a guard needs. xml1:NonValidatingProcessor stays a role. */
+
+end

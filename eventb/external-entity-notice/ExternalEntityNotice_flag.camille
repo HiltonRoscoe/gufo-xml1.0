@@ -1,0 +1,91 @@
+machine ExternalEntityNotice_flag /* Superposition refinement. phase is retained. includedFlag records that the replacement text of the content reference was included. informedFlag records that the application was told the reference was recognized and not read. The gluing invariants are phase = included exactly when includedFlag is TRUE, and phase = informed exactly when informedFlag is TRUE. */
+
+refines ExternalEntityNotice
+sees XmlExternalNotice
+
+variables
+  phase
+  includedFlag
+  informedFlag
+
+invariants
+  @inv_phase phase∈Phase
+  @inv_included includedFlag∈BOOL
+  @inv_informed informedFlag∈BOOL
+  @glue phase=included⇔includedFlag=TRUE
+  @informedGlue phase=informed⇔informedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @act_phase phase ≔ recognized
+  @act_included includedFlag ≔ FALSE
+  @act_informed informedFlag ≔ FALSE
+  end
+
+  event include /* Include the replacement text of the content reference. Enabled whether or not the processor is validating. A validating processor, which must include it, takes this event. Refines choose. */
+  refines choose
+  any c k t text p a v
+  where
+  @grd_phase phase=recognized
+  @grd_c c∈ReferenceContext
+  @grd_content c∈content
+  @grd_k k∈ReferenceKind
+  @grd_kind k∈externalParsed
+  @grd_t t∈EntityTreatment
+  @grd_cell treatment(c↦k)=t
+  @grd_treat t∈ifValidating
+  @grd_text text∈ReplacementText
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  @grd_v v∈BOOL
+  then
+  @act_phase phase ≔ included
+  @act_included includedFlag ≔ TRUE
+  @act_informed informedFlag ≔ FALSE
+  end
+
+  event withhold /* Leave the content reference unread. Enabled only when the processor is not validating. Refines choose. */
+  refines choose
+  any c k t text p a v
+  where
+  @grd_phase phase=recognized
+  @grd_c c∈ReferenceContext
+  @grd_content c∈content
+  @grd_k k∈ReferenceKind
+  @grd_kind k∈externalParsed
+  @grd_t t∈EntityTreatment
+  @grd_cell treatment(c↦k)=t
+  @grd_treat t∈ifValidating
+  @grd_text text∈ReplacementText
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  @grd_v v∈BOOL
+  @grd_not v=FALSE
+  then
+  @act_phase phase ≔ unread
+  @act_included includedFlag ≔ FALSE
+  @act_informed informedFlag ≔ FALSE
+  end
+
+  event inform /* If the processor does not include the replacement text, it informs the application that it recognized, but did not read, the entity. Refines inform. */
+  refines inform
+  any c k t p a
+  where
+  @grd_phase phase=unread
+  @grd_c c∈ReferenceContext
+  @grd_content c∈content
+  @grd_k k∈ReferenceKind
+  @grd_kind k∈externalParsed
+  @grd_t t∈EntityTreatment
+  @grd_cell treatment(c↦k)=t
+  @grd_treat t∈ifValidating
+  @grd_p p∈Processor
+  @grd_a a∈Application
+  then
+  @act_phase phase ≔ informed
+  @act_included includedFlag ≔ FALSE
+  @act_informed informedFlag ≔ TRUE
+  end
+
+end
