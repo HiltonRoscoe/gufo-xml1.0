@@ -15,12 +15,61 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  # notify can fail the gate workflow after the gate job has succeeded.
+  # Publish only when that job succeeded. A failed gate stays idle.
+  gate-ready:
     if: >
       github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      ((github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure') &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_branch == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      ok: ${{ steps.check.outputs.ok }}
+    steps:
+      - name: Require the gate job
+        id: check
+        env:
+          TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          body=$(mktemp)
+          code=$(curl -sS -o "$body" -w "%{http_code}" \
+            -H "Authorization: Bearer ${TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/jobs?per_page=100")
+          if [ "$code" != "200" ]; then
+            echo "::error::Could not read jobs for gate run ${RUN_ID} (HTTP ${code})."
+            exit 1
+          fi
+          total=$(jq -r '.total_count' "$body")
+          if [ "$total" -gt 100 ]; then
+            echo "::error::Gate run ${RUN_ID} has ${total} jobs; not reading past the first page."
+            exit 1
+          fi
+          conclusion=$(jq -r 'first(.jobs[] | select(.name == "gate / gate") | .conclusion) // ""' "$body")
+          rm -f "$body"
+          if [ "$conclusion" = "success" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "gate / gate succeeded."
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "gate / gate conclusion is '${conclusion}'. Pages stays idle."
+          fi
+
+  publish:
+    needs: gate-ready
+    if: needs.gate-ready.outputs.ok == 'true'
     permissions:
       contents: read
       pages: write
