@@ -1,7 +1,7 @@
 name: release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
 
 permissions:
   # rodin-save calls the reusable job, which requests contents: write.
@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   release:
-    uses: HiltonRoscoe/gufo-ci/.github/workflows/release.yml@v1
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/release.yml@647c78abe0a8614e0241fea4c740fd31b2a17b0d
     secrets:
       gufo-token: ${{ secrets.GUFO_TOKEN }}
   rodin-save:
