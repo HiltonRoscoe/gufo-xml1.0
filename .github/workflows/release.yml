@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   release:
-    uses: HiltonRoscoe/gufo-ci/.github/workflows/release.yml@d7f5eca37cd4bac5a5db4045787d83e4f66cf796
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/release.yml@fa9f7be83245601032fabc1dd08d17223cacbabb
     secrets:
       gufo-token: ${{ secrets.GUFO_TOKEN }}
   rodin-save:
