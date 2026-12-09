@@ -14,12 +14,12 @@ permissions:
 
 jobs:
   gate:
-    uses: HiltonRoscoe/gufo-ci/.github/workflows/gate.yml@v1
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/gate.yml@main
     secrets:
       gufo-token: ${{ secrets.GUFO_TOKEN }}
   notify:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: gate
-    uses: HiltonRoscoe/gufo-ci/.github/workflows/notify.yml@v1
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/notify.yml@main
     secrets:
       gufo-token: ${{ secrets.GUFO_TOKEN }}
