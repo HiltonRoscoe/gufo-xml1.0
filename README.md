@@ -7,6 +7,8 @@ An OWL 2 DL model of the XML 1.0 language. The domain is the recommendation: doc
 W3C Recommendation XML 1.0 (Fifth Edition), 26 November 2008.
 Pinned copies: `references/REC-xml-20081126.xml`, `references/REC-xml-20081126.html`, `references/xml-V10-5e-errata.html`.
 
+`ontology/citations.ttl` records a SHA-256 digest and a repository-relative cache path for the XML and HTML pins. The HTML record also has the dated technical-report URL, which serves those HTML bytes. The XML pin is the evaluation copy. `ontology/clauses.ttl` carries `element()` locators for clauses 1, 1.1, 2, 2.1, and 3. The spine does not import either file. The errata page has no source-copy record.
+
 The in-force text is that recommendation, including the 7 February 2013 repair of two RFC links. Erratum S01 (substantive, 2013-01-09) and erratum E01 (editorial, 2009-09-16) are individuals with `xml1:inForce false`. S01 is not applied to the grammar. Names beginning with the letters x-m-l stay reserved, and the processing-instruction target `xml` stays forbidden.
 
 Namespace: `https://hiltonroscoe.com/ns/gufo/xml#`. Turtle prefix: `xml1`.
@@ -51,7 +53,8 @@ ontology/
   conformance.ttl               Phase 5, and conformance-abox.ttl
   appendices.ttl                Phase 6, and appendices-abox.ttl
   alignment-sgml.ttl            alignsWith only, and alignment-sgml-abox.ttl
-  clauses.ttl                   Leaf manifest
+  clauses.ttl                   Leaf manifest, with locators on a few clauses
+  citations.ttl                 Fifth Edition source copies
   coverage.ttl                  Coverage registry
 cq/                             One competency-question catalog per phase, plus alignment
 tests/shacl/xml-shapes.ttl      Element-parent acyclicity and particle positions
