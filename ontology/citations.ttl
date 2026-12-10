@@ -1,0 +1,55 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cit:  <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Citation record for XML 1.0 Fifth Edition.
+# Not part of the reasoned ontology. The spine does not import this file.
+# The properties are https://hiltonroscoe.com/ns/gufo/citation# and are
+# declared here. This module does not owl:imports that vocabulary: the
+# reasoned spine stays free of citation bookkeeping, and the gate does
+# not fetch the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xml#citations> a owl:Ontology ;
+    dc:title "gUFO-XML citation record"@en ;
+    rdfs:comment "Source copies of XML 1.0 Fifth Edition. The digest is the identity of a pinned file. The HTML canonical URL was checked against the pinned HTML bytes. Not part of the reasoned ontology."@en .
+
+cit:citedEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledBy a owl:ObjectProperty .
+cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:hasSource a owl:ObjectProperty .
+cit:sourceDigest a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:cachePath a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:canonicalUrl a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:anyURI .
+cit:mediaType a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:evaluationCopy a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:boolean .
+
+xml1:fifthEdition
+    cit:citedEdition "Fifth Edition, 26 November 2008" ;
+    cit:modeledBy xml1: ;
+    cit:hasSource xml1:recXml , xml1:recHtml .
+
+xml1:
+    cit:modeledEdition "Fifth Edition, 26 November 2008" .
+
+xml1:recXml
+    cit:sourceDigest "sha256:ec817bdded699a4ae7341c9c52563824947d87edbd7196b1d40207d9c3ebc6fb" ;
+    cit:cachePath "references/REC-xml-20081126.xml" ;
+    cit:mediaType "application/xml" ;
+    cit:evaluationCopy true .
+
+xml1:recHtml
+    cit:sourceDigest "sha256:f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec" ;
+    cit:cachePath "references/REC-xml-20081126.html" ;
+    cit:canonicalUrl "https://www.w3.org/TR/2008/REC-xml-20081126/"^^xsd:anyURI ;
+    cit:mediaType "text/html" ;
+    cit:evaluationCopy false .

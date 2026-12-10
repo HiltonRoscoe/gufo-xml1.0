@@ -7,11 +7,20 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix dc:   <http://purl.org/dc/elements/1.1/> .
+@prefix cit:  <https://hiltonroscoe.com/ns/gufo/citation#> .
 
 
 <https://hiltonroscoe.com/ns/gufo/xml#clauses> a owl:Ontology ;
     dc:title "gUFO-XML clause manifest"@en ;
-    rdfs:comment "Leaf-clause enumeration of XML 1.0 Fifth Edition plus its two errata. Factual numbers and names only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+    rdfs:comment "Leaf-clause enumeration of XML 1.0 Fifth Edition plus its two errata. Factual numbers and names only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Locator annotations use https://hiltonroscoe.com/ns/gufo/citation# and are declared here so this manifest does not import that vocabulary. Not part of the reasoned ontology."@en .
+
+cit:locator a owl:AnnotationProperty ;
+    rdfs:label "locator"@en ;
+    rdfs:comment "element(ncname) or xpath(...) against the evaluation copy. One string. Not part of the reasoned ontology."@en .
+
+cit:locatedIn a owl:AnnotationProperty ;
+    rdfs:label "located in"@en ;
+    rdfs:comment "The source copy with cit:evaluationCopy true. Not part of the reasoned ontology."@en .
 
 xml1:Clause-1 a cov:Clause ;
     cov:clauseNumber "1" ;
@@ -19,7 +28,9 @@ xml1:Clause-1 a cov:Clause ;
     cov:isNormative true ;
     cov:owningPhase "P1" ;
     cov:isLeaf false ;
-    rdfs:label "1 Introduction"@en .
+    rdfs:label "1 Introduction"@en ;
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-intro)" .
 
 xml1:Clause-2 a cov:Clause ;
     cov:parentClause xml1:Clause-1 ;
@@ -28,7 +39,9 @@ xml1:Clause-2 a cov:Clause ;
     cov:isNormative true ;
     cov:owningPhase "P2" ;
     cov:isLeaf false ;
-    rdfs:label "2 Documents"@en .
+    rdfs:label "2 Documents"@en ;
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-documents)" .
 
 xml1:Clause-3 a cov:Clause ;
     cov:parentClause xml1:Clause-1 ;
@@ -37,7 +50,9 @@ xml1:Clause-3 a cov:Clause ;
     cov:isNormative true ;
     cov:owningPhase "P3" ;
     cov:isLeaf false ;
-    rdfs:label "3 Logical Structures"@en .
+    rdfs:label "3 Logical Structures"@en ;
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-logical-struct)" .
 
 xml1:Clause-3_2 a cov:Clause ;
     cov:parentClause xml1:Clause-3 ;
@@ -134,7 +149,9 @@ xml1:Clause-1_1 a cov:Clause ;
     cov:isNormative true ;
     cov:owningPhase "P1" ;
     cov:isLeaf true ;
-    rdfs:label "1.1 Origin and Goals"@en .
+    rdfs:label "1.1 Origin and Goals"@en ;
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-origin-goals)" .
 
 xml1:Clause-1_2 a cov:Clause ;
     cov:parentClause xml1:Clause-1 ;
@@ -161,7 +178,9 @@ xml1:Clause-2_1 a cov:Clause ;
     cov:isNormative true ;
     cov:owningPhase "P2" ;
     cov:isLeaf true ;
-    rdfs:label "2.1 Well-Formed XML Documents"@en .
+    rdfs:label "2.1 Well-Formed XML Documents"@en ;
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-well-formed)" .
 
 xml1:Clause-2_2 a cov:Clause ;
     cov:parentClause xml1:Clause-2 ;
