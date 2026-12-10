@@ -4,6 +4,8 @@ XML 1.0 (Fifth Edition), W3C Recommendation 26 November 2008.
 Pinned copies: `references/REC-xml-20081126.html`, `references/REC-xml-20081126.xml`.
 Errata page: `references/xml-V10-5e-errata.html`.
 
+`ontology/references.ttl` records the digest and cache path of the XML and HTML pins. Sections 1 through 6 in `ontology/clauses.ttl` use `element()` against the XML pin. The section text is not copied into the ontology.
+
 The HTML at the this-version URI carries an in-place editorial note dated 7 February 2013: broken links to RFC 4646 and RFC 4647 were replaced. That note does not change the grammar.
 
 ## What is in force

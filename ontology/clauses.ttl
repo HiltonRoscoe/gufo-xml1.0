@@ -7,11 +7,21 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix dc:   <http://purl.org/dc/elements/1.1/> .
+@prefix cit:  <https://hiltonroscoe.com/ns/gufo/citation#> .
 
 
 <https://hiltonroscoe.com/ns/gufo/xml#clauses> a owl:Ontology ;
     dc:title "gUFO-XML clause manifest"@en ;
-    rdfs:comment "Leaf-clause enumeration of XML 1.0 Fifth Edition plus its two errata. Factual numbers and names only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+    rdfs:comment "Leaf-clause enumeration of XML 1.0 Fifth Edition plus its two errata. Factual numbers and names only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. A few section clauses carry a locator into the XML pin. The section text is not copied."@en .
+
+# Declared here so this manifest does not import the citation vocabulary.
+cit:locator a owl:AnnotationProperty ;
+    rdfs:label "locator"@en ;
+    rdfs:comment "One element() or xpath() string. The located element is not copied into this file."@en .
+
+cit:locatedIn a owl:AnnotationProperty ;
+    rdfs:label "located in"@en ;
+    rdfs:comment "The source-copy individual whose evaluation copy is true."@en .
 
 xml1:Clause-1 a cov:Clause ;
     cov:clauseNumber "1" ;
@@ -1826,3 +1836,30 @@ xml1:Clause-NT_89 a cov:Clause ;
     cov:owningPhase "P5" ;
     cov:isLeaf true ;
     rdfs:label "NT-89 Extender"@en .
+
+# Section locators read from references/REC-xml-20081126.xml div1 ids.
+# Not every leaf. One locator on the section covers the classes that share it.
+
+xml1:Clause-1
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-intro)" .
+
+xml1:Clause-2
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-documents)" .
+
+xml1:Clause-3
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-logical-struct)" .
+
+xml1:Clause-4
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-physical-struct)" .
+
+xml1:Clause-5
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-conformance)" .
+
+xml1:Clause-6
+    cit:locatedIn xml1:recXml ;
+    cit:locator "element(sec-notation)" .
