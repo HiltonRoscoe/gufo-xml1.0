@@ -4,5 +4,5 @@
 # branches. Bumped only via cascade PRs (dep-updated).
 gufo-coverage=19796f63140573fccad9bebe2a8a2bc4ac0a22b3
 gufo-harness=62538d9d680056325ca91d5be71dd191c5b1e3d9
-gufo-markup=424a418244af04f5bcc0f4f54560c5c493710d12
+gufo-markup=a3c15b3a8c965fec1522868f197a4f391aa95cdb
 gufo-sgml=f9d186345f2bae80dbfb743afbcd28c03c8098d6
