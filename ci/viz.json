@@ -1,0 +1,12 @@
+{
+  "title": "gufo-xml1.0",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment-sgml": "alignment-sgml.ttl",
+    "appendices": "appendices.ttl",
+    "conformance": "conformance.ttl",
+    "documents": "documents.ttl",
+    "logical": "logical.ttl",
+    "physical": "physical.ttl"
+  }
+}
