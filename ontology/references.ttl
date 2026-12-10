@@ -1,0 +1,71 @@
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix cit:  <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Citation-record module. Imports the citation vocabulary.
+# The reasoned spine does not import this file.
+# Source bytes stay in references/. This graph records digests and paths.
+# Ontology wording is original. The release stamps CC BY 4.0.
+
+<https://hiltonroscoe.com/ns/gufo/xml#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-XML citation records"@en ;
+    dct:created "2026-12-10"^^xsd:date ;
+    rdfs:comment """
+        Pinned copies of XML 1.0 (Fifth Edition, 26 November 2008).
+        xml1:XML10FifthEdition is the recommendation individual declared in
+        conformance.ttl. The digest is the SHA-256 of the file bytes, with
+        newlines left as stored. The cache path is repository-relative.
+        No recommendation text is copied into this module.
+    """@en .
+
+# Kinds for the citation IRIs this module uses. The import is the shared vocabulary.
+
+cit:hasSource a owl:ObjectProperty ;
+    rdfs:label "has source"@en ;
+    rdfs:comment "Links a publication individual to one source-copy individual. Not functional: the XML pin and the HTML pin are two copies."@en .
+
+cit:sourceDigest a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "source digest"@en ;
+    rdfs:comment "sha256: and 64 lowercase hex digits. Hash the file bytes. Do not normalize newlines."@en ;
+    rdfs:range xsd:string .
+
+cit:cachePath a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "cache path"@en ;
+    rdfs:comment "Repository-relative path with forward slashes and no .. segment."@en ;
+    rdfs:range xsd:string .
+
+cit:canonicalUrl a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "canonical URL"@en ;
+    rdfs:comment "Recorded only when a GET of that URL returns the hashed bytes. A dated W3C TR URL qualifies. An undated latest-version URL does not."@en ;
+    rdfs:range xsd:anyURI .
+
+cit:mediaType a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "media type"@en ;
+    rdfs:comment "application/xml, application/xhtml+xml, text/html, text/plain, or application/pdf."@en ;
+    rdfs:range xsd:string .
+
+cit:evaluationCopy a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "evaluation copy"@en ;
+    rdfs:comment "True on the one copy whose tree locators are evaluated. HTML that is not the evaluation copy stays false."@en ;
+    rdfs:range xsd:boolean .
+
+xml1:XML10FifthEdition
+    cit:hasSource xml1:recXml , xml1:recHtml .
+
+xml1:recXml
+    cit:sourceDigest "sha256:ec817bdded699a4ae7341c9c52563824947d87edbd7196b1d40207d9c3ebc6fb" ;
+    cit:cachePath "references/REC-xml-20081126.xml" ;
+    cit:mediaType "application/xml" ;
+    cit:evaluationCopy true .
+
+xml1:recHtml
+    cit:sourceDigest "sha256:f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec" ;
+    cit:cachePath "references/REC-xml-20081126.html" ;
+    cit:canonicalUrl "https://www.w3.org/TR/2008/REC-xml-20081126/"^^xsd:anyURI ;
+    cit:mediaType "text/html" ;
+    cit:evaluationCopy false .
