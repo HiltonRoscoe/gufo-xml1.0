@@ -1,0 +1,65 @@
+machine DeclarationCutoff_flag /* Superposition refinement. phase is retained. unread records that a non-validating processor did not read a parameter entity and standalone is not yes. The gluing invariant is phase = blocked exactly when unread is TRUE. process keeps the guard phase = scanning. */
+
+refines DeclarationCutoff
+
+sees XmlDeclarationCutoff
+
+variables
+  phase /* Retained from DeclarationCutoff. */
+  unread /* A parameter entity was not read, and the document is not standalone. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_unread unread∈BOOL
+  @glue phase=blocked⇔unread=TRUE /* Gluing invariant. Blocked is exactly the unread parameter entity that disables later declarations. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ scanning
+  @init_unread unread ≔ FALSE
+  end
+
+  event missYes /* standalone yes. Later declarations stay enabled. Refines miss. The yes individual stays in the documents module. */
+  refines miss
+  any d p s
+  where
+  @grd_phase phase=scanning
+  @grd_d d∈Document
+  @grd_p p∈Processor
+  @grd_role p∈nonvalidating
+  @grd_s s∈BOOL
+  @grd_yes s=TRUE
+  then
+  @act_phase phase ≔ scanning
+  @act_unread unread ≔ FALSE
+  end
+
+  event missNo /* standalone is not yes, and the processor is non-validating. Entity and attribute-list declarations after this reference are disabled. Refines miss. */
+  refines miss
+  any d p s
+  where
+  @grd_phase phase=scanning
+  @grd_d d∈Document
+  @grd_p p∈Processor
+  @grd_role p∈nonvalidating
+  @grd_s s∈BOOL
+  @grd_no s=FALSE
+  then
+  @act_phase phase ≔ blocked
+  @act_unread unread ≔ TRUE
+  end
+
+  event process /* Same guard as the abstract event. Disabled when phase = blocked. */
+  refines process
+  any d p decl
+  where
+  @grd_phase phase=scanning
+  @grd_d d∈Document
+  @grd_p p∈Processor
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ scanning
+  end
+
+end

@@ -1,0 +1,63 @@
+machine EntitySubstitution_effect /* Superposition refinement. phase is retained. substituted records that replacement text was included in the current context. fatalError records that a forbidding treatment brought about a fatal error. The gluing invariants tie those flags to the phase. include and forbid both refine resolve. */
+
+refines EntitySubstitution
+
+sees XmlEntityTreatment
+
+variables
+  phase /* Retained from EntitySubstitution. */
+  substituted /* Replacement text has been included in the current context. Not a new OWL class. */
+  fatalError /* A forbidding treatment brought about xml1:FatalError. The situation type stays on the spine. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_substituted substituted∈BOOL
+  @typing_error fatalError∈BOOL
+  @glue phase=stopped⇔fatalError=TRUE /* Gluing invariant. Stopped is exactly a reported fatal error. */
+  @includedGlue phase=included⇔substituted=TRUE /* Gluing invariant. Included is exactly the substitution of replacement text. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_substituted substituted ≔ FALSE
+  @init_error fatalError ≔ FALSE
+  end
+
+  event include /* xml1:TreatmentIncluded. The replacement text parameter enters the current context. Refines resolve. */
+  refines resolve
+  any c k t text p
+  where
+  @grd_phase phase=pending
+  @grd_c c∈ReferenceContext
+  @grd_k k∈ReferenceKind
+  @grd_t t∈EntityTreatment
+  @grd_cell treatment(c↦k)=t
+  @grd_including t∈including
+  @grd_text text∈ReplacementText
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ included
+  @act_substituted substituted ≔ TRUE
+  @act_error fatalError ≔ FALSE
+  end
+
+  event forbid /* xml1:TreatmentForbidden. Brings about a fatal error and does not include the replacement text. Refines resolve. */
+  refines resolve
+  any c k t text p
+  where
+  @grd_phase phase=pending
+  @grd_c c∈ReferenceContext
+  @grd_k k∈ReferenceKind
+  @grd_t t∈EntityTreatment
+  @grd_cell treatment(c↦k)=t
+  @grd_forbidding t∈forbidding
+  @grd_text text∈ReplacementText
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ stopped
+  @act_substituted substituted ≔ FALSE
+  @act_error fatalError ≔ TRUE
+  end
+
+end

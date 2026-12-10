@@ -1,0 +1,20 @@
+context XmlAttributeNormalization /* Shallow context for XML 1.0 clause 3.3.3. AttributeType is the set of declared attribute types. cdata and tokenized are the subsets a guard needs. The attribute-kind individuals stay in the logical module. Phase is machine state and is not a gUFO class. The logical module does not import this file. */
+
+sets
+  AttributeType /* Individuals of an attribute type. The closed kind enumeration stays in the logical module. */
+  Processor /* Individuals of xml1:XMLProcessor. The kind stays on the spine. */
+  Phase /* Normalization phase. Not an OWL class. */
+
+constants
+  literal
+  normalized
+  cdata /* Types for which space collapsing does not apply. xml1:kindCDATA stays an OWL individual. */
+  tokenized /* Types for which spaces are collapsed. The tokenized and enumerated kinds stay OWL individuals. */
+
+axioms
+  @phases partition(Phase,{literal},{normalized}) /* The value is either still literal or already normalized. */
+  @cdata_type cdata⊆AttributeType
+  @tokenized_type tokenized⊆AttributeType
+  @distinct cdata∩tokenized=∅ /* A type is not both CDATA and a type whose spaces collapse. */
+
+end

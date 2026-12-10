@@ -1,0 +1,50 @@
+machine PredefinedRecognition_effect /* Superposition refinement. recognizeDeclared and recognizeUndeclared both recognize the entity. */
+
+refines PredefinedRecognition
+sees XmlPredefinedEntity
+
+variables
+  phase /* Retained from PredefinedRecognition. */
+  known /* The processor recognized the predefined entity. Not a second entity class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_known known∈BOOL
+  @glue phase=recognized⇔known=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* Nothing has been recognized. */
+  then
+  @init_phase phase ≔ unseen
+  @init_known known ≔ FALSE
+  end
+
+  event recognizeDeclared /* Recognize a predefined entity that was declared. Refines recognize. */
+  refines recognize
+  any entity declared p
+  where
+  @grd_phase phase=unseen
+  @grd_entity entity∈Predefined
+  @grd_declared declared∈BOOL
+  @grd_yes declared=TRUE
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ recognized
+  @act_known known ≔ TRUE
+  end
+
+  event recognizeUndeclared /* Recognize a predefined entity that was not declared. Refines recognize. */
+  refines recognize
+  any entity declared p
+  where
+  @grd_phase phase=unseen
+  @grd_entity entity∈Predefined
+  @grd_declared declared∈BOOL
+  @grd_no declared=FALSE
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ recognized
+  @act_known known ≔ TRUE
+  end
+
+end

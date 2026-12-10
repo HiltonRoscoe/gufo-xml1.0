@@ -1,0 +1,99 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 4.4.7 bypass of a general-entity reference in an entity value.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#bypassed-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 bypassed Event-B coverage"@en ;
+    rdfs:comment "Clause 4.4.7 bypass of a general-entity reference in an entity value."@en .
+
+xml1:EventB-byp-ReferenceContext a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ReferenceContext ;
+    ebcov:rodinComponent "XmlBypassed.buc" ;
+    ebcov:rodinElement "ReferenceContext" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ReferenceContext; class: Classification; claim: enumeration. Carrier set of reference contexts. The five individuals are not copied."@en ;
+    rdfs:label "4.4.0 ReferenceContext"@en .
+
+xml1:EventB-byp-Entity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "XmlBypassed.buc" ;
+    ebcov:rodinElement "Entity" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Classification; claim: functional. Carrier set of the entity whose literal stores the unexpanded reference."@en ;
+    rdfs:label "4.0 Entity"@en .
+
+xml1:EventB-byp-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlBypassed.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 Processor"@en .
+
+xml1:EventB-byp-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlBypassed.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "4.4.7 phase"@en .
+
+xml1:EventB-byp-bypass a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "EntityValueBypass.bum" ;
+    ebcov:rodinElement "bypass" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈entityValue" ;
+    ebcov:guard "entity∈Entity" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ bypassed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentBypassed; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Transition; claim: an entity-value context enables the bypass, and afterwards the reference is stored unexpanded. A general-entity reference in an entity-value literal is left as it appeared while that literal is stored."@en ;
+    rdfs:label "4.4.7 bypass"@en .
+
+xml1:EventB-byp-bypass-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "EntityValueBypass_flag.bum" ;
+    ebcov:rodinElement "bypass" ;
+    ebcov:refines "bypass" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈entityValue" ;
+    ebcov:guard "entity∈Entity" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ bypassed" ;
+    ebcov:action "leftAsIs ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentBypassed; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Transition; claim: an entity-value context enables the bypass, and afterwards the reference is stored unexpanded. The concrete step sets the flag as it completes."@en ;
+    rdfs:label "4.4.7 bypass refinement"@en .
+
+xml1:EventB-byp-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "EntityValueBypass_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentBypassed; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Transition; claim: phase = bypassed exactly when leftAsIs is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "4.4.7 gluing invariant"@en .
+
+xml1:EventB-byp-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "EntityValueBypass_flag.bum" ;
+    ebcov:rodinElement "leftAsIs" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentBypassed; carrier: https://hiltonroscoe.com/ns/gufo/xml#Entity; class: Transition; claim: leftAsIs records the after-state. The flag is this machine's view of a reference left unexpanded. It is not a second entity class."@en ;
+    rdfs:label "4.4.7 flag"@en .

@@ -1,0 +1,34 @@
+machine ValidatingRead_flag /* Superposition refinement. readComplete records that the DTD and the external parsed entities have been read. */
+
+refines ValidatingRead
+sees XmlValidatingRead
+
+variables
+  phase /* Retained from the abstract machine. */
+  readComplete /* The whole DTD and the referenced external parsed entities have been read. Not a second document class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag readComplete∈BOOL
+  @glue phase=read⇔readComplete=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* The flag is false until the step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag readComplete ≔ FALSE
+  end
+
+  event readAll /* Record that the read is complete. Refines readAll. */
+  refines readAll
+  any processor d
+  where
+  @grd_0 phase=pending
+  @grd_1 processor∈ValidatingProcessor
+  @grd_2 d∈Document
+  then
+  @act_phase phase ≔ read
+  @act_flag readComplete ≔ TRUE
+  end
+
+end

@@ -50,12 +50,8 @@ SELECT ?p WHERE { ?p xml1:partOf xml1:memoSeq }
 
 xml1:CQ-empty-is-not-element-content a xml1:CompetencyQuestion ;
     rdfs:label "empty-is-not-element-content"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xml1:EmptyContent rdfs:subClassOf xml1:ElementContent }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "disjoint: xml1:EmptyContent owl:disjointWith xml1:ElementContent" ;
+    xml1:expectedAnswer "disjoint" .
 
 xml1:CQ-br-is-empty a xml1:CompetencyQuestion ;
     rdfs:label "br-is-empty"@en ;
@@ -75,17 +71,10 @@ ASK WHERE { xml1:pEl xml1:hasParent xml1:memoEl }
 
 xml1:CQ-child-is-not-root a xml1:CompetencyQuestion ;
     rdfs:label "child-is-not-root"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xml1:pEl a xml1:RootElement }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "inconsistency probe: xml1:pEl a xml1:RootElement" ;
+    xml1:expectedAnswer "inconsistent" .
 
 xml1:CQ-attribute-is-not-its-declaration a xml1:CompetencyQuestion ;
     rdfs:label "attribute-is-not-its-declaration"@en ;
-    xml1:sparqlQuery """
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xml1:Attribute rdfs:subClassOf xml1:AttributeDefinition }
-""" ;
-    xml1:expectedAnswer "0" .
+    xml1:sparqlQuery "disjoint: xml1:Attribute owl:disjointWith xml1:AttributeDefinition" ;
+    xml1:expectedAnswer "disjoint" .

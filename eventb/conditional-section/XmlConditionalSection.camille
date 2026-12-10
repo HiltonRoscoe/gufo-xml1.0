@@ -1,0 +1,23 @@
+context XmlConditionalSection /* Shallow context for XML 1.0 clause 3.4. Keyword is the set of conditional-section keywords, and the enclosing keyword is the same set. including and ignoring are the subsets a guard needs. The INCLUDE and IGNORE individuals are not constants. Phase is machine state and is not a gUFO class. The logical module does not import this file. */
+
+sets
+  Keyword /* Individuals of a conditional-section keyword. The two spellings stay in the logical module. */
+  Processor /* Individuals of xml1:XMLProcessor. The kind stays on the spine. */
+  Phase /* Section phase. Not an OWL class. */
+
+constants
+  pending
+  included
+  ignored
+  including /* Keywords that process the section as part of the DTD, when the enclosing section does too. */
+  ignoring /* Keywords that leave the section out of the DTD. */
+  top /* No enclosing conditional section. Not an OWL individual. */
+
+axioms
+  @phases partition(Phase,{pending},{included},{ignored}) /* A section is pending, part of the DTD, or ignored. */
+  @including_type including⊆Keyword
+  @ignoring_type ignoring⊆Keyword
+  @distinct including∩ignoring=∅ /* A keyword does not both include the section and ignore it. */
+  @top_in top∈including /* A section that is not inside another conditional section is not inside an ignore. */
+
+end

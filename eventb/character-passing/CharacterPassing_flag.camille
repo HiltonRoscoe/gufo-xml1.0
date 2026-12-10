@@ -1,0 +1,37 @@
+machine CharacterPassing_flag /* Superposition refinement. delivered records that the application has received the characters. */
+
+refines CharacterPassing
+sees XmlCharacterPassing
+
+variables
+  phase /* Retained from the abstract machine. */
+  delivered /* The application has received the non-markup characters. Not a second character class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag delivered∈BOOL
+  @glue phase=passed⇔delivered=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* The flag is false until the step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag delivered ≔ FALSE
+  end
+
+  event pass /* Record the delivery. The fatal-error guard is unchanged. Refines pass. */
+  refines pass
+  any character a p fatal
+  where
+  @grd_0 phase=pending
+  @grd_1 character∈Character
+  @grd_2 a∈Application
+  @grd_3 p∈Processor
+  @grd_4 fatal∈BOOL
+  @grd_5 fatal=FALSE
+  then
+  @act_phase phase ≔ passed
+  @act_flag delivered ≔ TRUE
+  end
+
+end

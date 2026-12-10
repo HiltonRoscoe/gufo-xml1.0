@@ -1,0 +1,19 @@
+context XmlParameterEntity /* Shallow context for clause 4.4.8. dtd is machine state for the DTD row. v stands for a validating processor without naming the role, which the physical closure does not import. */
+
+sets
+  ReferenceContext /* Individuals of xml1:ReferenceContext. */
+  ReplacementText /* Individuals of xml1:EntityReplacementText. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* Parameter-entity phase. Not an OWL class. */
+
+constants
+  pending
+  enlarged
+  omitted
+  dtd
+
+axioms
+  @phases partition(Phase,{pending},{enlarged},{omitted}) /* A DTD parameter-entity reference is pending, enlarged, or omitted. */
+  @dtd_type dtd⊆ReferenceContext /* The DTD row. The five context individuals stay in the physical module. */
+
+end

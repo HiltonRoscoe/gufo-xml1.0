@@ -1,0 +1,26 @@
+machine EntityBinding /* Abstract machine for clause 4.2. declare leaves the first declaration of an entity binding. */
+
+sees XmlEntityBinding
+
+variables
+  phase /* Whether the first declaration is binding. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No declaration is binding yet. */
+  then
+  @init_phase phase ≔ unbound
+  end
+
+  event declare /* Accept a declaration of an entity. The first one encountered is binding. */
+  any decl p
+  where
+  @grd_0 decl∈EntityDeclaration
+  @grd_1 p∈Processor
+  then
+  @act_phase phase ≔ bound
+  end
+
+end

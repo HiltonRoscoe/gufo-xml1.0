@@ -1,0 +1,101 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 2.10 delivery of characters that are not markup.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#character-passing-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 character-passing Event-B coverage"@en ;
+    rdfs:comment "Clause 2.10 delivery of characters that are not markup."@en .
+
+xml1:EventB-chr-Character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Character ;
+    ebcov:rodinComponent "XmlCharacterPassing.buc" ;
+    ebcov:rodinElement "Character" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Character; class: Classification; claim: enumeration. Carrier set of the characters that are passed. The character repertoire stays a class."@en ;
+    rdfs:label "2.2 Character"@en .
+
+xml1:EventB-chr-Application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "XmlCharacterPassing.buc" ;
+    ebcov:rodinElement "Application" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Classification; claim: functional. Carrier set of the application that receives the characters."@en ;
+    rdfs:label "1.0 Application"@en .
+
+xml1:EventB-chr-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlCharacterPassing.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 Processor"@en .
+
+xml1:EventB-chr-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlCharacterPassing.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "2.10 phase"@en .
+
+xml1:EventB-chr-pass a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "CharacterPassing.bum" ;
+    ebcov:rodinElement "pass" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "character∈Character" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "fatal∈BOOL" ;
+    ebcov:guard "fatal=FALSE" ;
+    ebcov:action "phase ≔ passed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Character; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: enabled only while no fatal error has been reported, and afterwards the application has the non-markup characters. The processor passes every character that is not markup to the application. Clause 1.2 disables that delivery after a fatal error. The fatal-error class is not the subject of this row."@en ;
+    rdfs:label "2.10 pass"@en .
+
+xml1:EventB-chr-pass-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "CharacterPassing_flag.bum" ;
+    ebcov:rodinElement "pass" ;
+    ebcov:refines "pass" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "character∈Character" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "fatal∈BOOL" ;
+    ebcov:guard "fatal=FALSE" ;
+    ebcov:action "phase ≔ passed" ;
+    ebcov:action "delivered ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Character; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: enabled only while no fatal error has been reported, and afterwards the application has the non-markup characters. The concrete step sets the flag as it completes."@en ;
+    rdfs:label "2.10 pass refinement"@en .
+
+xml1:EventB-chr-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "CharacterPassing_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Character; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: phase = passed exactly when delivered is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "2.10 gluing invariant"@en .
+
+xml1:EventB-chr-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "CharacterPassing_flag.bum" ;
+    ebcov:rodinElement "delivered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#Character; carrier: https://hiltonroscoe.com/ns/gufo/xml#Application; class: Transition; claim: delivered records the after-state. The flag is this machine's view of character delivery. It is not a second character class."@en ;
+    rdfs:label "2.10 flag"@en .

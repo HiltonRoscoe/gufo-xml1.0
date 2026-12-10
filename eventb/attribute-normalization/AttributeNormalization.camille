@@ -1,0 +1,37 @@
+machine AttributeNormalization /* Abstract machine for clause 3.3.3. normalize rewrites the literal before the value is passed to the application or checked for validity. pass is that hand-off, enabled only after normalization. The abstract event does not yet say whether spaces collapse. */
+
+sees XmlAttributeNormalization
+
+variables
+  phase /* Current normalization phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ literal
+  end
+
+  event normalize /* Normalize the literal. Which types also collapse spaces is the refinement. */
+  any t p
+  where
+  @grd_phase phase=literal
+  @grd_t t∈AttributeType
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ normalized
+  end
+
+  event pass /* Pass the value to the application, or check it for validity. Disabled while the value is still literal. */
+  any t p
+  where
+  @grd_phase phase=normalized
+  @grd_t t∈AttributeType
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ normalized
+  end
+
+end

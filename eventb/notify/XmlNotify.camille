@@ -1,0 +1,17 @@
+context XmlNotify /* Shallow context for clause 4.4.6. The unparsed entity and its notation stay distinct carriers. The validating role is not in the physical import closure and is not a carrier. */
+
+sets
+  UnparsedEntity /* Individuals of xml1:UnparsedEntity. */
+  Notation /* Individuals of xml1:Notation. Distinct from the entity. */
+  Application /* Individuals of xml1:Application. The kind stays on the spine. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* Notice phase. Not an OWL class. */
+
+constants
+  pending
+  informed
+
+axioms
+  @phases partition(Phase,{pending},{informed}) /* The two phases are distinct and exhaust Phase. */
+
+end

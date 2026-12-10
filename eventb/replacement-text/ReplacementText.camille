@@ -1,0 +1,28 @@
+machine ReplacementText /* Abstract machine for clause 4.5. construct builds replacement text from a literal entity value. */
+
+sees XmlReplacementText
+
+variables
+  phase /* Current construction phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* The literal has not been built into replacement text. */
+  then
+  @init_phase phase ≔ literal
+  end
+
+  event construct /* Build replacement text. Internal and external entities take different results. */
+  any entity form p
+  where
+  @grd_phase phase=literal
+  @grd_entity entity∈Entity
+  @grd_form form∈EntityForm
+  @grd_p p∈Processor
+  then
+  @act_phase phase:∈{expanded,stripped}
+  end
+
+end

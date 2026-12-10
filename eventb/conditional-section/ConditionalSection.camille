@@ -1,0 +1,28 @@
+machine ConditionalSection /* Abstract machine for clause 3.4. process reads one section and leaves it either part of the DTD or ignored. The keyword and the enclosing keyword select which outcome. The abstract event does not yet say which. */
+
+sees XmlConditionalSection
+
+variables
+  phase /* Current section phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event process /* Process one conditional section. k is its keyword. outer is the keyword of the section that encloses it. */
+  any k outer p
+  where
+  @grd_phase phase=pending
+  @grd_k k∈Keyword
+  @grd_outer outer∈Keyword
+  @grd_p p∈Processor
+  then
+  @act_phase phase:∈{included,ignored}
+  end
+
+end

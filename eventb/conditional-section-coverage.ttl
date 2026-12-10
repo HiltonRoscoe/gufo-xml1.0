@@ -1,0 +1,180 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Which parts of XML 1.0 clause 3.4 this Event-B development formalizes.
+# Not part of the reasoned ontology. xml# does not import this document
+# or the vocabulary. Rows name OWL IRIs. They do not owl:imports the
+# logical module. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#conditional-section-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 conditional-section Event-B coverage"@en ;
+    rdfs:comment "Sentences of conditional-section processing considered for Rodin. The development is eventb/conditional-section/."@en .
+
+xml1:EventB-cond-keyword a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ConditionalSection ;
+    ebcov:rodinComponent "XmlConditionalSection.buc" ;
+    ebcov:rodinElement "Keyword" ;
+    ebcov:rationale "Carrier set of conditional-section keywords, used both for the section and for the section that encloses it. The two spellings are not constants."@en ;
+    rdfs:label "3.4 keyword Event-B coverage"@en .
+
+xml1:EventB-cond-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlConditionalSection.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "Carrier set of the processor that includes or ignores the section. The kind stays on the spine."@en ;
+    rdfs:label "3.4 processor Event-B coverage"@en .
+
+xml1:EventB-cond-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlConditionalSection.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "Enumerated machine state pending, included, and ignored. Not a gUFO class."@en ;
+    rdfs:label "3.4 phase Event-B coverage"@en .
+
+xml1:EventB-cond-including a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:IncludeSection ;
+    ebcov:rodinComponent "XmlConditionalSection.buc" ;
+    ebcov:rodinElement "including" ;
+    ebcov:rationale "The subset of keywords that process the section as part of the DTD. The axiom does not name the include section class's individuals."@en ;
+    rdfs:label "3.4 including subset Event-B coverage"@en .
+
+xml1:EventB-cond-ignoring a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:IgnoreSection ;
+    ebcov:rodinComponent "XmlConditionalSection.buc" ;
+    ebcov:rodinElement "ignoring" ;
+    ebcov:rationale "The subset of keywords that leave the section out of the DTD. The axiom does not name the ignore section class's individuals."@en ;
+    rdfs:label "3.4 ignoring subset Event-B coverage"@en .
+
+xml1:EventB-cond-top a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlConditionalSection.buc" ;
+    ebcov:rodinElement "top" ;
+    ebcov:rationale "A section that is not inside another conditional section is not inside an ignore. top stands for that absent enclosure. It is not an OWL individual."@en ;
+    rdfs:label "3.4 top Event-B coverage"@en .
+
+xml1:EventB-cond-process a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:ConditionalSection ;
+    ebcov:rodinComponent "ConditionalSection.bum" ;
+    ebcov:rodinElement "process" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "k∈Keyword" ;
+    ebcov:guard "outer∈Keyword" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase:∈{included,ignored}" ;
+    ebcov:rationale "Processing one section leaves it part of the DTD or ignored. Which outcome the keywords select is the refinement."@en ;
+    rdfs:label "3.4 process Event-B coverage"@en .
+
+xml1:EventB-cond-include a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:IncludeSection ;
+    ebcov:rodinComponent "ConditionalSection_effect.bum" ;
+    ebcov:rodinElement "include" ;
+    ebcov:refines "process" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "k∈Keyword" ;
+    ebcov:guard "k∈including" ;
+    ebcov:guard "outer∈Keyword" ;
+    ebcov:guard "outer∈including" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ included" ;
+    ebcov:action "inDtd ≔ TRUE" ;
+    ebcov:rationale "If the keyword includes the section and the enclosing keyword includes it too, the contents must be processed as part of the DTD."@en ;
+    rdfs:label "3.4 include Event-B coverage"@en .
+
+xml1:EventB-cond-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:IgnoreSection ;
+    ebcov:rodinComponent "ConditionalSection_effect.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:refines "process" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "k∈Keyword" ;
+    ebcov:guard "k∈ignoring" ;
+    ebcov:guard "outer∈Keyword" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ ignored" ;
+    ebcov:action "inDtd ≔ FALSE" ;
+    ebcov:rationale "If the keyword ignores the section, the contents must not be processed as part of the DTD."@en ;
+    rdfs:label "3.4 ignore Event-B coverage"@en .
+
+xml1:EventB-cond-nested a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:IncludeSection ;
+    ebcov:rodinComponent "ConditionalSection_effect.bum" ;
+    ebcov:rodinElement "ignoreNested" ;
+    ebcov:refines "process" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "k∈Keyword" ;
+    ebcov:guard "k∈including" ;
+    ebcov:guard "outer∈Keyword" ;
+    ebcov:guard "outer∈ignoring" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ ignored" ;
+    ebcov:action "inDtd ≔ FALSE" ;
+    ebcov:rationale "An include keyword inside an ignore keyword is ignored, together with the outer section."@en ;
+    rdfs:label "3.4 nested ignore Event-B coverage"@en .
+
+xml1:EventB-cond-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:IncludeSection ;
+    ebcov:rodinComponent "ConditionalSection_effect.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "phase = included exactly when inDtd is TRUE. An ignored section and a pending section both leave the flag false."@en ;
+    rdfs:label "3.4 gluing invariant"@en .
+
+xml1:EventB-cond-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:DTD ;
+    ebcov:rodinComponent "ConditionalSection_effect.bum" ;
+    ebcov:rodinElement "inDtd" ;
+    ebcov:rationale "The flag is this machine's view of declarations taken into the DTD. It is not a second DTD class."@en ;
+    rdfs:label "3.4 inDtd flag Event-B coverage"@en .
+
+xml1:EventB-cond-grammar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:IgnoreSection ;
+    ebcov:rationale "An ignored section is parsed by ignoring characters after the opening bracket, except nested section delimiters, until the matching end. That scan is the ignore production. This machine does not search the character string. Parameter-entity references are not recognized during that scan, which is the same shape."@en ;
+    rdfs:label "3.4 ignore grammar Event-B coverage"@en .
+
+xml1:EventB-cond-nesting a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ValidityConstraint ;
+    ebcov:rationale "Proper conditional-section and parameter-entity nesting is a validity constraint: the brackets of one section are not split across two replacement texts. A validity constraint stays a markup constraint."@en ;
+    rdfs:label "3.4 nesting constraint Event-B coverage"@en .
+
+xml1:EventB-cond-pe a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ParameterEntityReference ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ParameterEntityReference; class: Classification; claim: functional. When the keyword is a parameter-entity reference, the entity is replaced by its content before the processor decides. That replacement is the entity-treatment substitution, and the leading and trailing space is the parameter-entity machine. This development does not restate either."@en ;
+    rdfs:label "3.4 keyword replacement Event-B coverage"@en .
+
+xml1:EventB-cond-place a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ExternalSubset ;
+    ebcov:rationale "A conditional section occurs in the external subset, not in the internal subset. That is where the section sits, not a before-state and an after-state."@en ;
+    rdfs:label "3.4 external subset Event-B coverage"@en .

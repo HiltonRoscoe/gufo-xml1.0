@@ -1,0 +1,29 @@
+machine IncludedInLiteral /* Abstract machine for clause 4.4.5. include places replacement text in a literal context. */
+
+sees XmlIncludedInLiteral
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No step has happened. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event include /* Include replacement text in a literal. A quote in that text does not terminate the literal. */
+  any c text p
+  where
+  @grd_0 phase=pending
+  @grd_1 c∈ReferenceContext
+  @grd_2 c∈literalContext
+  @grd_3 text∈ReplacementText
+  @grd_4 p∈Processor
+  then
+  @act_phase phase ≔ included
+  end
+
+end

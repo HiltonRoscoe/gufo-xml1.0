@@ -57,7 +57,8 @@ xml1:SpecificationDocument a owl:Class , gufo:SubKind ;
     rdfs:label "Specification document"@en ;
     skos:definition "A document that states this recommendation or an erratum to it. gUFO has no UFO-C social categories, so the class specializes gufo:Object."@en ;
     cov:clauseNumber "1.0" ;
-    rdfs:comment "Not its own Kind. A SubKind of the one publication Kind."@en .
+    rdfs:comment "Not its own Kind. A SubKind of the one publication Kind."@en ;
+    a [ owl:complementOf gufo:Kind ] .
 
 xml1:Recommendation a owl:Class , gufo:SubKind ;
     rdfs:subClassOf xml1:SpecificationDocument , markup:Recommendation ;
@@ -78,7 +79,7 @@ xml1:amends a owl:ObjectProperty ;
     rdfs:domain xml1:Erratum ;
     rdfs:range xml1:Recommendation .
 
-xml1:inForce a owl:DatatypeProperty ;
+xml1:inForce a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "in force"@en ;
     skos:definition "True when the erratum has been adopted into the normative text. Both Fifth Edition errata are false."@en ;
     rdfs:domain xml1:Erratum ;

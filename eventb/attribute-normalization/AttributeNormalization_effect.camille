@@ -1,0 +1,66 @@
+machine AttributeNormalization_effect /* Superposition refinement. phase is retained. done records that normalization has happened. spacesCollapsed records the further space processing that a non-CDATA type requires. collapse and keep both refine normalize. pass keeps the guard phase = normalized. */
+
+refines AttributeNormalization
+
+sees XmlAttributeNormalization
+
+variables
+  phase /* Retained from AttributeNormalization. */
+  done /* The value has been normalized. Not a new OWL class. */
+  spacesCollapsed /* Leading and trailing spaces were discarded and runs of spaces collapsed. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @typing_spaces spacesCollapsed∈BOOL
+  @glue phase=normalized⇔done=TRUE /* Gluing invariant. A normalized value is exactly one that may be passed on. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ literal
+  @init_done done ≔ FALSE
+  @init_spaces spacesCollapsed ≔ FALSE
+  end
+
+  event collapse /* A non-CDATA type. Spaces are collapsed as the value is normalized. Refines normalize. */
+  refines normalize
+  any t p
+  where
+  @grd_phase phase=literal
+  @grd_t t∈AttributeType
+  @grd_tokenized t∈tokenized
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ normalized
+  @act_done done ≔ TRUE
+  @act_spaces spacesCollapsed ≔ TRUE
+  end
+
+  event keep /* A CDATA type. The normalized value keeps its spaces. Refines normalize. */
+  refines normalize
+  any t p
+  where
+  @grd_phase phase=literal
+  @grd_t t∈AttributeType
+  @grd_cdata t∈cdata
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ normalized
+  @act_done done ≔ TRUE
+  @act_spaces spacesCollapsed ≔ FALSE
+  end
+
+  event pass /* Same guard as the abstract hand-off. Disabled while phase = literal. */
+  refines pass
+  any t p
+  where
+  @grd_phase phase=normalized
+  @grd_t t∈AttributeType
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ normalized
+  @act_done done ≔ TRUE
+  end
+
+end

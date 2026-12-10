@@ -1,0 +1,30 @@
+machine EncodingAcceptance /* Abstract machine for clauses 2.2 and 4.3.3. accept reads an entity whose encoding is UTF-8 or UTF-16. */
+
+sees XmlEncodingAcceptance
+
+variables
+  phase /* Whether a required encoding has been read. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* The entity has not been read. */
+  then
+  @init_phase phase ≔ unread
+  end
+
+  event accept /* Read an entity in a required encoding. A byte-order mark is a parameter. */
+  any entity enc sig p
+  where
+  @grd_phase phase=unread
+  @grd_entity entity∈Entity
+  @grd_enc enc∈Encoding
+  @grd_required enc∈required
+  @grd_sig sig∈BOOL
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ read
+  end
+
+end

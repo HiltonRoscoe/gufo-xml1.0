@@ -1,0 +1,22 @@
+context XmlAttributeDefault /* Shallow context for XML 1.0 clause 3.3.2. DefaultKind is the set of attribute-default kinds. supplying and withholding are the subsets a guard needs. The four default individuals stay in the logical module. Phase is machine state and is not a gUFO class. The logical module does not import this file. */
+
+sets
+  DefaultKind /* Individuals of xml1:AttributeDefault. Not a partition into the four defaults. */
+  Element /* Individuals of xml1:Element. The kind stays on the spine. */
+  Processor /* Individuals of xml1:XMLProcessor. The kind stays on the spine. */
+  Phase /* Defaulting phase. Not an OWL class. */
+
+constants
+  pending
+  supplied
+  withheld
+  supplying /* Defaults the processor reports when the attribute is absent. */
+  withholding /* Defaults that do not supply a value. */
+
+axioms
+  @phases partition(Phase,{pending},{supplied},{withheld}) /* An absent attribute is pending, supplied to the application, or left absent. */
+  @supplying_type supplying⊆DefaultKind
+  @withholding_type withholding⊆DefaultKind
+  @distinct supplying∩withholding=∅ /* A default does not both supply a value and withhold one. */
+
+end

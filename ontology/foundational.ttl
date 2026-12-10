@@ -198,6 +198,7 @@ xml1:Element a owl:Class , gufo:Kind ;
     rdfs:label "Element"@en ;
     skos:definition "A node of the logical tree, delimited by a start-tag and an end-tag or by an empty-element tag, and classified by exactly one element type. Tags are not omitted."@en ;
     cov:clauseNumber "3.0" ;
+    owl:disjointWith gufo:Event ;
     rdfs:comment "Generic candidate. Not a subclass of an SGML element. Omitted tags, CONCUR, and rank are not available."@en .
 
 xml1:RootElement a owl:Class , gufo:SubKind ;

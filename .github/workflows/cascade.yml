@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   bump:
-    uses: HiltonRoscoe/gufo-ci/.github/workflows/cascade.yml@v1
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/cascade.yml@main
     with:
       dep: ${{ github.event.client_payload.repo }}
       sha: ${{ github.event.client_payload.sha }}

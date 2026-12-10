@@ -1,0 +1,29 @@
+machine EntityValueBypass /* Abstract machine for clause 4.4.7. bypass stores the reference as part of the entity value and does not expand it. */
+
+sees XmlBypassed
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No step has happened. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event bypass /* Store a general-entity reference inside an entity-value literal without expanding it. */
+  any c entity p
+  where
+  @grd_0 phase=pending
+  @grd_1 c∈ReferenceContext
+  @grd_2 c∈entityValue
+  @grd_3 entity∈Entity
+  @grd_4 p∈Processor
+  then
+  @act_phase phase ≔ bypassed
+  end
+
+end

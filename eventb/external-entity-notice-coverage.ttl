@@ -1,0 +1,315 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Which parts of XML 1.0 clause 4.4.3 this Event-B development formalizes.
+# Not part of the reasoned ontology. xml# and xml#physical do not import
+# this document or the vocabulary. Rows name OWL IRIs. They do not
+# owl:imports the physical module. The vocabulary is
+# https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#external-entity-notice-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 external-entity notice Event-B coverage"@en ;
+    rdfs:comment "Sentences of the included-if-validating notice considered for Rodin. The development is eventb/external-entity-notice/. The events are the one table cell that is a reference in content to an external parsed general entity. Other cells stay recorded or left in OWL."@en .
+
+xml1:EventB-ext-context a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ReferenceContext ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "ReferenceContext" ;
+    ebcov:rationale "Carrier set of the reference context. The five context individuals stay in xml#physical."@en ;
+    rdfs:label "4.4.3 reference context Event-B coverage"@en .
+
+xml1:EventB-ext-kind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ReferenceKind ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "ReferenceKind" ;
+    ebcov:rationale "Carrier set of the reference kind. The five kind individuals stay in xml#physical."@en ;
+    rdfs:label "4.4.3 reference kind Event-B coverage"@en .
+
+xml1:EventB-ext-treatment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:EntityTreatment ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "EntityTreatment" ;
+    ebcov:rationale "Carrier set of the treatment. Not a partition into the nine treatments."@en ;
+    rdfs:label "4.4.3 treatment Event-B coverage"@en .
+
+xml1:EventB-ext-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "ReplacementText" ;
+    ebcov:rationale "Carrier set of the replacement text that is included. Clause 4.5 stays a parameter."@en ;
+    rdfs:label "4.4.3 replacement text Event-B coverage"@en .
+
+xml1:EventB-ext-content a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ContextContent ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "content" ;
+    ebcov:rationale "The subset of reference contexts that are a reference in content. The axiom does not name xml1:ContextContent."@en ;
+    rdfs:label "4.4.3 content subset Event-B coverage"@en .
+
+xml1:EventB-ext-kind-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:RefExternalParsedGeneral ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "externalParsed" ;
+    ebcov:rationale "The subset of reference kinds that are an external parsed general entity. The axiom does not name xml1:RefExternalParsedGeneral."@en ;
+    rdfs:label "4.4.3 external parsed subset Event-B coverage"@en .
+
+xml1:EventB-ext-if a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:TreatmentIncludedIfValidating ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "ifValidating" ;
+    ebcov:rationale "The subset of treatments that are included if validating. The axiom does not name xml1:TreatmentIncludedIfValidating."@en ;
+    rdfs:label "4.4.3 included-if-validating subset Event-B coverage"@en .
+
+xml1:EventB-ext-fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:TreatmentRule ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "treatment" ;
+    ebcov:rationale "The treatment table as a total function from context and kind to treatment. The twenty-five cells stay the xml1:TreatmentRule individuals and are not axioms of this context."@en ;
+    rdfs:label "4.4.3 treatment table Event-B coverage"@en .
+
+xml1:EventB-ext-entity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ExternalEntity ;
+    ebcov:rationale "Included If Validating is one cell of the table, a reference in content to an external parsed general entity. This development does not apply that cell to the whole set of entities. The entity taxonomy stays in the physical module."@en ;
+    rdfs:label "4.4.3 entity Event-B coverage"@en .
+
+xml1:EventB-ext-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "Carrier set of the processor. The validating role stays OWL and is not a partition of this context."@en ;
+    rdfs:label "4.4.3 processor Event-B coverage"@en .
+
+xml1:EventB-ext-application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "Application" ;
+    ebcov:rationale "Carrier set of the application that is told the entity was not read. The kind stays on the spine."@en ;
+    rdfs:label "4.4.3 application Event-B coverage"@en .
+
+xml1:EventB-ext-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlExternalNotice.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "Enumerated machine state recognized, included, unread, and informed. Not a gUFO class."@en ;
+    rdfs:label "4.4.3 phase Event-B coverage"@en .
+
+xml1:EventB-ext-choose a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:TreatmentIncludedIfValidating ;
+    ebcov:rodinComponent "ExternalEntityNotice.bum" ;
+    ebcov:rodinElement "choose" ;
+    ebcov:guard "phase=recognized" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈content" ;
+    ebcov:guard "k∈ReferenceKind" ;
+    ebcov:guard "k∈externalParsed" ;
+    ebcov:guard "t∈EntityTreatment" ;
+    ebcov:guard "treatment(c↦k)=t" ;
+    ebcov:guard "t∈ifValidating" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "v∈BOOL" ;
+    ebcov:action "phase:∈{included,unread}" ;
+    ebcov:rationale "A reference in content to an external parsed general entity, the cell the table marks included if validating, is included or left unread. Whether a processor that is not validating may leave it unread is the refinement."@en ;
+    rdfs:label "4.4.3 choose Event-B coverage"@en .
+
+xml1:EventB-ext-inform a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:TreatmentIncludedIfValidating ;
+    ebcov:rodinComponent "ExternalEntityNotice.bum" ;
+    ebcov:rodinElement "inform" ;
+    ebcov:guard "phase=unread" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈content" ;
+    ebcov:guard "k∈ReferenceKind" ;
+    ebcov:guard "k∈externalParsed" ;
+    ebcov:guard "t∈EntityTreatment" ;
+    ebcov:guard "treatment(c↦k)=t" ;
+    ebcov:guard "t∈ifValidating" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:action "phase ≔ informed" ;
+    ebcov:rationale "The notice is enabled only after that content reference was left unread. The assignment tells the application that the entity was recognized and not read. A parameter entity is not this cell."@en ;
+    rdfs:label "4.4.3 inform Event-B coverage"@en .
+
+xml1:EventB-ext-include a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:TreatmentIncludedIfValidating ;
+    ebcov:rodinComponent "ExternalEntityNotice_flag.bum" ;
+    ebcov:rodinElement "include" ;
+    ebcov:refines "choose" ;
+    ebcov:guard "phase=recognized" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈content" ;
+    ebcov:guard "k∈ReferenceKind" ;
+    ebcov:guard "k∈externalParsed" ;
+    ebcov:guard "t∈EntityTreatment" ;
+    ebcov:guard "treatment(c↦k)=t" ;
+    ebcov:guard "t∈ifValidating" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "v∈BOOL" ;
+    ebcov:action "phase ≔ included" ;
+    ebcov:action "includedFlag ≔ TRUE" ;
+    ebcov:action "informedFlag ≔ FALSE" ;
+    ebcov:rationale "Including the replacement text of the content reference is enabled whether or not the processor is validating. A validating processor, which must include the entity, takes this event."@en ;
+    rdfs:label "4.4.3 include Event-B coverage"@en .
+
+xml1:EventB-ext-withhold a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:NonValidatingProcessor ;
+    ebcov:rodinComponent "ExternalEntityNotice_flag.bum" ;
+    ebcov:rodinElement "withhold" ;
+    ebcov:refines "choose" ;
+    ebcov:guard "phase=recognized" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈content" ;
+    ebcov:guard "k∈ReferenceKind" ;
+    ebcov:guard "k∈externalParsed" ;
+    ebcov:guard "t∈EntityTreatment" ;
+    ebcov:guard "treatment(c↦k)=t" ;
+    ebcov:guard "t∈ifValidating" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:guard "v∈BOOL" ;
+    ebcov:guard "v=FALSE" ;
+    ebcov:action "phase ≔ unread" ;
+    ebcov:action "includedFlag ≔ FALSE" ;
+    ebcov:action "informedFlag ≔ FALSE" ;
+    ebcov:rationale "Leaving the content reference unread is enabled only when the processor is not validating. The role stays OWL. The guard is this machine's view of that role, not a copy of the role individual."@en ;
+    rdfs:label "4.4.3 withhold Event-B coverage"@en .
+
+xml1:EventB-ext-inform-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:TreatmentIncludedIfValidating ;
+    ebcov:rodinComponent "ExternalEntityNotice_flag.bum" ;
+    ebcov:rodinElement "inform" ;
+    ebcov:refines "inform" ;
+    ebcov:guard "phase=unread" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈content" ;
+    ebcov:guard "k∈ReferenceKind" ;
+    ebcov:guard "k∈externalParsed" ;
+    ebcov:guard "t∈EntityTreatment" ;
+    ebcov:guard "treatment(c↦k)=t" ;
+    ebcov:guard "t∈ifValidating" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "a∈Application" ;
+    ebcov:action "phase ≔ informed" ;
+    ebcov:action "includedFlag ≔ FALSE" ;
+    ebcov:action "informedFlag ≔ TRUE" ;
+    ebcov:rationale "If a non-validating processor does not include the replacement text, it informs the application that it recognized, but did not read, the entity. No other event is enabled from unread."@en ;
+    rdfs:label "4.4.3 inform refinement Event-B coverage"@en .
+
+xml1:EventB-ext-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:TreatmentIncludedIfValidating ;
+    ebcov:rodinComponent "ExternalEntityNotice_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "phase = included exactly when includedFlag is TRUE. The replacement text is a parameter of the content reference."@en ;
+    rdfs:label "4.4.3 inclusion gluing invariant"@en .
+
+xml1:EventB-ext-informed-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "ExternalEntityNotice_flag.bum" ;
+    ebcov:rodinElement "informedGlue" ;
+    ebcov:rationale "phase = informed exactly when informedFlag is TRUE. The application has been told exactly in that state."@en ;
+    rdfs:label "4.4.3 notice gluing invariant"@en .
+
+xml1:EventB-ext-included-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "ExternalEntityNotice_flag.bum" ;
+    ebcov:rodinElement "includedFlag" ;
+    ebcov:rationale "The flag is this machine's view of replacement text included for an external entity. It is not a second replacement-text class."@en ;
+    rdfs:label "4.4.3 included flag Event-B coverage"@en .
+
+xml1:EventB-ext-informed-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Application ;
+    ebcov:rodinComponent "ExternalEntityNotice_flag.bum" ;
+    ebcov:rodinElement "informedFlag" ;
+    ebcov:rationale "The flag is this machine's view of the notice. It is not a second application class."@en ;
+    rdfs:label "4.4.3 informed flag Event-B coverage"@en .
+
+xml1:EventB-ext-role a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ValidatingProcessor ;
+    ebcov:rationale "A processor that is attempting to validate must include the replacement text. The role stays OWL. This development does not redeclare it. The withhold guard is false when the processor is validating."@en ;
+    rdfs:label "4.4.3 validating role Event-B coverage"@en .
+
+xml1:EventB-ext-nine a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:EntityTreatment ;
+    ebcov:rationale "The nine treatment individuals stay the OWL enumeration. This development sees the table as a total function and does not copy the individuals or the twenty-five cells."@en ;
+    rdfs:label "4.4.3 nine treatments Event-B coverage"@en .
+
+xml1:EventB-ext-table a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:TreatmentIncluded ;
+    ebcov:rationale "Inclusion of replacement text in the current context, for a cell the table marks included, is the entity-treatment machine. This development is only the content reference to an external parsed general entity."@en ;
+    rdfs:label "4.4.2 inclusion Event-B coverage"@en .
+
+xml1:EventB-ext-forbidden a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:TreatmentForbidden ;
+    ebcov:rationale "An external parsed general entity is forbidden in an attribute value, where it occurs as an attribute value, and in the DTD. Those cells are a fatal error. The stop is the entity-treatment machine. This notice does not apply to them."@en ;
+    rdfs:label "4.4.4 forbidden external entity Event-B coverage"@en .
+
+xml1:EventB-ext-bypassed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:TreatmentBypassed ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#TreatmentBypassed; class: Classification; claim: disjoint from the content notice. An external parsed general entity is bypassed in an entity value. That bypass is the bypassed machine. Clause 4.4.7 does not require informing the application, so this notice does not apply."@en ;
+    rdfs:label "4.4.7 bypassed external entity Event-B coverage"@en .
+
+xml1:EventB-ext-parameter a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:TreatmentIncludedAsPE ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedAsPE; class: Classification; claim: disjoint from the content notice. A parameter entity included in the DTD is the parameter-entity machine. Clause 4.4.8 does not require informing the application, so this notice does not apply."@en ;
+    rdfs:label "4.4.8 parameter entity Event-B coverage"@en .

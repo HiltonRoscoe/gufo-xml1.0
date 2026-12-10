@@ -1,0 +1,106 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 4.4.5 inclusion of replacement text inside a literal.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#included-in-literal-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 included-in-literal Event-B coverage"@en ;
+    rdfs:comment "Clause 4.4.5 inclusion of replacement text inside a literal."@en .
+
+xml1:EventB-lit-ReferenceContext a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:ReferenceContext ;
+    ebcov:rodinComponent "XmlIncludedInLiteral.buc" ;
+    ebcov:rodinElement "ReferenceContext" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ReferenceContext; class: Classification; claim: enumeration. Carrier set of reference contexts. The five individuals stay in the physical module and are not copied."@en ;
+    rdfs:label "4.4.0 ReferenceContext"@en .
+
+xml1:EventB-lit-ReplacementText a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "XmlIncludedInLiteral.buc" ;
+    ebcov:rodinElement "ReplacementText" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Classification; claim: functional. Carrier set of replacement text. The construction of that text is a separate machine."@en ;
+    rdfs:label "4.5 ReplacementText"@en .
+
+xml1:EventB-lit-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlIncludedInLiteral.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor. The kind stays on the spine."@en ;
+    rdfs:label "1.0 Processor"@en .
+
+xml1:EventB-lit-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlIncludedInLiteral.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "4.4.5 phase"@en .
+
+xml1:EventB-lit-include a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "IncludedInLiteral.bum" ;
+    ebcov:rodinElement "include" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈literalContext" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ included" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedInLiteral; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: a literal context enables inclusion, and afterwards the replacement text is included with quotes kept as data. An entity reference in an attribute value, or a parameter-entity reference in a literal entity value, is processed in place. A quote inside that replacement text stays ordinary data."@en ;
+    rdfs:label "4.4.5 include"@en .
+
+xml1:EventB-lit-include-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "IncludedInLiteral_flag.bum" ;
+    ebcov:rodinElement "include" ;
+    ebcov:refines "include" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "c∈ReferenceContext" ;
+    ebcov:guard "c∈literalContext" ;
+    ebcov:guard "text∈ReplacementText" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ included" ;
+    ebcov:action "quotesAreData ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedInLiteral; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: a literal context enables inclusion, and afterwards the replacement text is included with quotes kept as data. The concrete step sets the flag as it completes."@en ;
+    rdfs:label "4.4.5 include refinement"@en .
+
+xml1:EventB-lit-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "IncludedInLiteral_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedInLiteral; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: phase = included exactly when quotesAreData is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "4.4.5 gluing invariant"@en .
+
+xml1:EventB-lit-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EntityReplacementText ;
+    ebcov:rodinComponent "IncludedInLiteral_flag.bum" ;
+    ebcov:rodinElement "quotesAreData" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#TreatmentIncludedInLiteral; carrier: https://hiltonroscoe.com/ns/gufo/xml#EntityReplacementText; class: Transition; claim: quotesAreData records the after-state. The flag is this machine's view of a quote kept as data. It is not a second character class."@en ;
+    rdfs:label "4.4.5 flag"@en .
+
+xml1:EventB-lit-individuals a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:ReferenceContext ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#ReferenceContext; class: Classification; claim: enumeration. The five context individuals and the nine treatments stay the physical enumeration. This context adds no member."@en ;
+    rdfs:label "4.4.0 contexts left in OWL"@en .

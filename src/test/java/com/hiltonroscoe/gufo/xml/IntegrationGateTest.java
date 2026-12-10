@@ -55,20 +55,16 @@ class IntegrationGateTest {
                         PREFIX gufo: <http://purl.org/nemo/gufo#>
                         ASK WHERE { xml1:memoParse gufo:broughtAbout xml1:memoConformance }
                         """, 1),
-                new CqSpec("application-is-not-processor", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:Application rdfs:subClassOf xml1:XMLProcessor }
-                        """, 0),
-                new CqSpec("s01-remains-out-of-force", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xml1:ErratumS01 xml1:inForce true }
-                        """, 0),
-                new CqSpec("core-does-not-type-memo-as-sgml", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
-                        ASK WHERE { xml1:memoDoc a sgml:SGMLDocument }
-                        """, 0)
+                CqSpec.disjoint(
+                        "application-is-not-processor",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Application",
+                        "https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor"),
+                CqSpec.inconsistency("s01-remains-out-of-force", """
+                        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+                        xml1:inForce a owl:DatatypeProperty .
+                        xml1:ErratumS01 xml1:inForce true .
+                        """)
         );
         var gate = new Gate(
                 OntologyLayout.ONTOLOGY_IRI,

@@ -1,0 +1,22 @@
+name: eventb
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  # The reusable rodin job requests contents: write. GitHub rejects the
+  # call before that job exists when the caller grants only read.
+  contents: write
+
+concurrency:
+  group: eventb-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eventb:
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/eventb.yml@main
+    secrets:
+      gufo-token: ${{ secrets.GUFO_TOKEN }}

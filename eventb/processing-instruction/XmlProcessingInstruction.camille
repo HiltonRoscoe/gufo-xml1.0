@@ -1,0 +1,16 @@
+context XmlProcessingInstruction /* Shallow context for clause 2.6. The instruction and the application stay distinct. The documents module does not import this file. */
+
+sets
+  ProcessingInstruction /* Individuals of xml1:ProcessingInstruction. */
+  Application /* Individuals of xml1:Application. */
+  Processor /* Individuals of xml1:XMLProcessor. */
+  Phase /* Delivery phase. Not an OWL class. */
+
+constants
+  pending
+  passed
+
+axioms
+  @phases partition(Phase,{pending},{passed}) /* The two phases are distinct and exhaust Phase. */
+
+end

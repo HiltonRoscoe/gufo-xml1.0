@@ -1,0 +1,30 @@
+machine CharacterPassing /* Abstract machine for clause 2.10. pass delivers non-markup characters, and only while no fatal error has been reported. */
+
+sees XmlCharacterPassing
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No step has happened. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event pass /* Pass every non-markup character to the application. Disabled once a fatal error has been reported. */
+  any character a p fatal
+  where
+  @grd_0 phase=pending
+  @grd_1 character∈Character
+  @grd_2 a∈Application
+  @grd_3 p∈Processor
+  @grd_4 fatal∈BOOL
+  @grd_5 fatal=FALSE
+  then
+  @act_phase phase ≔ passed
+  end
+
+end

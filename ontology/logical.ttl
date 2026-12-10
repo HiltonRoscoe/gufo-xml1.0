@@ -22,6 +22,8 @@
         An attribute in a start-tag does not require a declaration.
     """@en .
 
+xml1:NonRootElement owl:disjointWith xml1:RootElement .
+
 xml1:StartTag a owl:Class , gufo:SubKind ;
     rdfs:subClassOf xml1:Markup ;
     rdfs:label "Start-tag"@en ;
@@ -216,6 +218,7 @@ xml1:AttributeDefinition a owl:Class , gufo:SubKind ;
         owl:onClass xml1:AttributeDefault
     ] ;
     rdfs:label "Attribute definition"@en ;
+    owl:disjointWith xml1:Attribute ;
     skos:definition "A declaration of one attribute name, its declared kind, and its default. It is not the attribute that inheres in an element."@en ;
     cov:clauseNumber "3.3.0" ;
     xml1:tokenName "AttDef" .

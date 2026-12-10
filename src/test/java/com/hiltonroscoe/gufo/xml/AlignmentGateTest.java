@@ -44,29 +44,23 @@ class AlignmentGateTest {
                         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
                         ASK WHERE { xml1:Element markup:alignsWith sgml:Element }
                         """, 1),
-                new CqSpec("memo-is-not-an-sgml-document", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
-                        ASK WHERE { xml1:memoDoc a sgml:SGMLDocument }
-                        """, 0),
-                new CqSpec("document-is-not-subclass-of-sgml-document", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:Document rdfs:subClassOf sgml:SGMLDocument }
-                        """, 0),
-                new CqSpec("element-is-not-subclass-of-sgml-element", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:Element rdfs:subClassOf sgml:Element }
-                        """, 0),
-                new CqSpec("no-sgml-declaration-on-the-document", """
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:Document rdfs:subClassOf sgml:SGMLDeclaration }
-                        """, 0)
+                CqSpec.inconsistency("memo-is-not-an-sgml-document", """
+                        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        @prefix sgml: <https://hiltonroscoe.com/ns/gufo/sgml#> .
+                        xml1:memoDoc a sgml:SGMLDocument .
+                        """),
+                CqSpec.disjoint(
+                        "document-is-not-subclass-of-sgml-document",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Document",
+                        "https://hiltonroscoe.com/ns/gufo/sgml#SGMLDocument"),
+                CqSpec.disjoint(
+                        "element-is-not-subclass-of-sgml-element",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Element",
+                        "https://hiltonroscoe.com/ns/gufo/sgml#Element"),
+                CqSpec.disjoint(
+                        "no-sgml-declaration-on-the-document",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Document",
+                        "https://hiltonroscoe.com/ns/gufo/sgml#SGMLDeclaration")
         );
         var support = new ArrayList<>(OntologyLayout.support("foundational-abox"));
         support.add(new SupportOntology("https://hiltonroscoe.com/ns/gufo/sgml#", SGML));

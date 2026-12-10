@@ -1,0 +1,28 @@
+machine AttributeListMerge /* Abstract machine for clause 3.3. merge combines a further attribute-list declaration into the declarations already read for that element type. */
+
+sees XmlAttributeListMerge
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No step has happened. */
+  then
+  @init_phase phase ≔ one
+  end
+
+  event merge /* Merge another attribute-list declaration for an element type that already has one. */
+  any list element p
+  where
+  @grd_0 phase=one
+  @grd_1 list∈AttributeListDeclaration
+  @grd_2 element∈Element
+  @grd_3 p∈Processor
+  then
+  @act_phase phase ≔ merged
+  end
+
+end

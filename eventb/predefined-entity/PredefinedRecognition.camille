@@ -1,0 +1,28 @@
+machine PredefinedRecognition /* Abstract machine for clause 4.6. recognize accepts a predefined entity whether or not it was declared. */
+
+sees XmlPredefinedEntity
+
+variables
+  phase /* Whether the predefined entity has been recognized. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* The entity has not been recognized. */
+  then
+  @init_phase phase ≔ unseen
+  end
+
+  event recognize /* Recognize one predefined entity. Declaration is a parameter and not a guard. */
+  any entity declared p
+  where
+  @grd_phase phase=unseen
+  @grd_entity entity∈Predefined
+  @grd_declared declared∈BOOL
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ recognized
+  end
+
+end

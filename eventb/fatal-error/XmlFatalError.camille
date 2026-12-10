@@ -1,0 +1,16 @@
+context XmlFatalError /* Shallow carrier sets for the XML 1.0 fatal-error stop. Document is the set of xml1:Document individuals. Processor is the set of xml1:XMLProcessor individuals. Application is the set of xml1:Application individuals. Phase is machine state and is not a gUFO class. No subclass axioms are copied. The spine does not import this file. */
+
+sets
+  Document /* Individuals of xml1:Document. Clause 2.1. */
+  Processor /* Individuals of xml1:XMLProcessor. Clause 1.0. */
+  Application /* Individuals of xml1:Application. Clause 1.0. */
+  Phase /* Processing phase. Not an OWL class. */
+
+constants
+  normal
+  stopped
+
+axioms
+  @phases partition(Phase,{normal},{stopped}) /* The two phases are distinct and exhaust Phase. */
+
+end

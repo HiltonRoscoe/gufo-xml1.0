@@ -1,0 +1,196 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Which parts of XML 1.0 clause 3.3.3 this Event-B development formalizes.
+# Not part of the reasoned ontology. xml# does not import this document
+# or the vocabulary. Rows name OWL IRIs. They do not owl:imports the
+# logical module. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#attribute-normalization-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 attribute-normalization Event-B coverage"@en ;
+    rdfs:comment "Sentences of attribute-value normalization considered for Rodin. The development is eventb/attribute-normalization/."@en .
+
+xml1:EventB-avn-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:AttributeType ;
+    ebcov:rodinComponent "XmlAttributeNormalization.buc" ;
+    ebcov:rodinElement "AttributeType" ;
+    ebcov:rationale "Carrier set of attribute types. The closed kind enumeration stays in the logical module."@en ;
+    rdfs:label "3.3.3 attribute type Event-B coverage"@en .
+
+xml1:EventB-avn-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlAttributeNormalization.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "Carrier set of the processor that normalizes the value. The kind stays on the spine."@en ;
+    rdfs:label "3.3.3 processor Event-B coverage"@en .
+
+xml1:EventB-avn-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlAttributeNormalization.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "Enumerated machine state literal and normalized. Not a gUFO class."@en ;
+    rdfs:label "3.3.3 phase Event-B coverage"@en .
+
+xml1:EventB-avn-cdata a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:StringAttributeKind ;
+    ebcov:rodinComponent "XmlAttributeNormalization.buc" ;
+    ebcov:rodinElement "cdata" ;
+    ebcov:rationale "The subset of types that keep their spaces. The axiom does not name the CDATA individual."@en ;
+    rdfs:label "3.3.3 cdata subset Event-B coverage"@en .
+
+xml1:EventB-avn-tokenized a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:TokenizedAttributeKind ;
+    ebcov:rodinComponent "XmlAttributeNormalization.buc" ;
+    ebcov:rodinElement "tokenized" ;
+    ebcov:rationale "The subset of types whose spaces collapse. The axiom does not name the tokenized or enumerated individuals."@en ;
+    rdfs:label "3.3.3 tokenized subset Event-B coverage"@en .
+
+xml1:EventB-avn-normalize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:AttributeValueNormalization ;
+    ebcov:rodinComponent "AttributeNormalization.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "t∈AttributeType" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:rationale "The processor normalizes the literal before the value is passed to the application or checked for validity. Whether spaces collapse is the refinement."@en ;
+    rdfs:label "3.3.3 normalize Event-B coverage"@en .
+
+xml1:EventB-avn-pass a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:AttributeValueNormalization ;
+    ebcov:rodinComponent "AttributeNormalization.bum" ;
+    ebcov:rodinElement "pass" ;
+    ebcov:guard "phase=normalized" ;
+    ebcov:guard "t∈AttributeType" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:rationale "The hand-off to the application, or the validity check, is enabled only after normalization. The assignment leaves the phase normalized. The law is the guard."@en ;
+    rdfs:label "3.3.3 pass Event-B coverage"@en .
+
+xml1:EventB-avn-collapse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeValueNormalization ;
+    ebcov:rodinComponent "AttributeNormalization_effect.bum" ;
+    ebcov:rodinElement "collapse" ;
+    ebcov:refines "normalize" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "t∈AttributeType" ;
+    ebcov:guard "t∈tokenized" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:action "spacesCollapsed ≔ TRUE" ;
+    ebcov:rationale "If the attribute type is not CDATA, the processor discards leading and trailing spaces and collapses runs of spaces."@en ;
+    rdfs:label "3.3.3 collapse Event-B coverage"@en .
+
+xml1:EventB-avn-keep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:StringAttributeKind ;
+    ebcov:rodinComponent "AttributeNormalization_effect.bum" ;
+    ebcov:rodinElement "keep" ;
+    ebcov:refines "normalize" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "t∈AttributeType" ;
+    ebcov:guard "t∈cdata" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:action "spacesCollapsed ≔ FALSE" ;
+    ebcov:rationale "A CDATA type is normalized and its spaces are kept."@en ;
+    rdfs:label "3.3.3 keep Event-B coverage"@en .
+
+xml1:EventB-avn-pass-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeValueNormalization ;
+    ebcov:rodinComponent "AttributeNormalization_effect.bum" ;
+    ebcov:rodinElement "pass" ;
+    ebcov:refines "pass" ;
+    ebcov:guard "phase=normalized" ;
+    ebcov:guard "t∈AttributeType" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "Same guard as the abstract hand-off. While phase is literal, this guard is false."@en ;
+    rdfs:label "3.3.3 pass refinement Event-B coverage"@en .
+
+xml1:EventB-avn-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeValueNormalization ;
+    ebcov:rodinComponent "AttributeNormalization_effect.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "phase = normalized exactly when done is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "3.3.3 gluing invariant"@en .
+
+xml1:EventB-avn-done a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeValueNormalization ;
+    ebcov:rodinComponent "AttributeNormalization_effect.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "The flag is this machine's view of a value that has been normalized. It is not a second attribute-value class."@en ;
+    rdfs:label "3.3.3 done flag Event-B coverage"@en .
+
+xml1:EventB-avn-spaces a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeValueNormalization ;
+    ebcov:rodinComponent "AttributeNormalization_effect.bum" ;
+    ebcov:rodinElement "spacesCollapsed" ;
+    ebcov:rationale "The flag is this machine's view of the further space processing a non-CDATA type requires. The type that selected it is the event parameter, not a second enumeration."@en ;
+    rdfs:label "3.3.3 spaces flag Event-B coverage"@en .
+
+xml1:EventB-avn-steps a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:AttributeValueNormalization ;
+    ebcov:rationale "Appending a character reference, recursively processing an entity reference, and replacing a white-space character with a space build one normalized value. Entity recursion stays the SHACL cycle check and the entity-treatment substitution. This machine does not iterate characters."@en ;
+    rdfs:label "3.3.3 algorithm steps Event-B coverage"@en .
+
+xml1:EventB-avn-kinds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:AttributeType ;
+    ebcov:rationale "The string, tokenized, and enumerated kinds are a closed enumeration. This development does not redeclare the individuals."@en ;
+    rdfs:label "3.3.1 kinds Event-B coverage"@en .
+
+xml1:EventB-avn-should a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:AttributeValueNormalization ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#AttributeValueNormalization; class: Undetermined; claim: unresolved. An attribute whose declaration has not been read should be treated as CDATA. A processor that does otherwise still conforms, so the edition names no single after-state. The validating role is outside the logical closure and is not a carrier of this row."@en ;
+    rdfs:label "3.3.3 undeclared CDATA Event-B coverage"@en .
+
+xml1:EventB-avn-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:Error ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Error; class: Undetermined; claim: unresolved. A reference to an entity whose declaration has not been read is an error. The processor may report it and may recover, so the edition names no single after-state."@en ;
+    rdfs:label "3.3.3 undeclared entity Event-B coverage"@en .
+
+xml1:EventB-avn-line a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:EndOfLineHandling ;
+    ebcov:rationale "Line breaks must already have been normalized on input. That sequencing is the end-of-line machine. This development starts from that text."@en ;
+    rdfs:label "3.3.3 line breaks Event-B coverage"@en .

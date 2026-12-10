@@ -1,0 +1,53 @@
+machine EncodingAcceptance_flag /* Superposition refinement. accept reads a required encoding. distinguish uses a byte-order mark and still reads. */
+
+refines EncodingAcceptance
+sees XmlEncodingAcceptance
+
+variables
+  phase /* Retained from EncodingAcceptance. */
+  accepted /* The entity was read in UTF-8 or UTF-16. Not a second entity class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_accepted accepted∈BOOL
+  @glue phase=read⇔accepted=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION /* Nothing has been read. */
+  then
+  @init_phase phase ≔ unread
+  @init_accepted accepted ≔ FALSE
+  end
+
+  event accept /* Read UTF-8 or UTF-16. Refines accept. */
+  refines accept
+  any entity enc sig p
+  where
+  @grd_phase phase=unread
+  @grd_entity entity∈Entity
+  @grd_enc enc∈Encoding
+  @grd_required enc∈required
+  @grd_sig sig∈BOOL
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ read
+  @act_accepted accepted ≔ TRUE
+  end
+
+  event distinguish /* Use a byte-order mark while reading a required encoding. Refines accept. */
+  refines accept
+  any entity enc sig p
+  where
+  @grd_phase phase=unread
+  @grd_entity entity∈Entity
+  @grd_enc enc∈Encoding
+  @grd_required enc∈required
+  @grd_sig sig∈BOOL
+  @grd_mark sig=TRUE
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ read
+  @act_accepted accepted ≔ TRUE
+  end
+
+end

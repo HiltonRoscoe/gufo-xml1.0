@@ -1,0 +1,27 @@
+machine AttributeBinding /* Abstract machine for clause 3.3. declare leaves the first definition of an attribute binding. */
+
+sees XmlAttributeBinding
+
+variables
+  phase /* Whether the first declaration is binding. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* No declaration is binding yet. */
+  then
+  @init_phase phase ≔ unbound
+  end
+
+  event declare /* Accept a definition of an attribute. The first one is the binding definition. */
+  any attribute element p
+  where
+  @grd_0 attribute∈Attribute
+  @grd_1 element∈Element
+  @grd_2 p∈Processor
+  then
+  @act_phase phase ≔ bound
+  end
+
+end

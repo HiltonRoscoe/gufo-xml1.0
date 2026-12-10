@@ -1,0 +1,128 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Which parts of XML 1.0 clause 2.11 this Event-B development formalizes.
+# Not part of the reasoned ontology. xml# does not import this document
+# or the vocabulary. Rows name OWL IRIs. They do not owl:imports the
+# documents module. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#end-of-line-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 end-of-line Event-B coverage"@en ;
+    rdfs:comment "Sentences of the end-of-line normalization considered for Rodin. The development is eventb/end-of-line/."@en .
+
+xml1:EventB-eol-entity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Entity ;
+    ebcov:rodinComponent "XmlEndOfLine.buc" ;
+    ebcov:rodinElement "ParsedEntity" ;
+    ebcov:rationale "Carrier set of the external parsed entities whose line boundaries are normalized, including the document entity. The entity taxonomy stays in the physical module."@en ;
+    rdfs:label "2.11 parsed entity Event-B coverage"@en .
+
+xml1:EventB-eol-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlEndOfLine.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "Carrier set of the processor that normalizes line boundaries. The kind stays on the spine."@en ;
+    rdfs:label "2.11 processor Event-B coverage"@en .
+
+xml1:EventB-eol-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEndOfLine.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "Enumerated machine state raw and ready. Not a gUFO class."@en ;
+    rdfs:label "2.11 phase Event-B coverage"@en .
+
+xml1:EventB-eol-normalize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:EndOfLineHandling ;
+    ebcov:rodinComponent "EndOfLineNormalization.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:guard "phase=raw" ;
+    ebcov:guard "entity∈ParsedEntity" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ ready" ;
+    ebcov:rationale "The processor normalizes line boundaries on input, before other processing. The rule class stays in the documents module."@en ;
+    rdfs:label "2.11 normalize Event-B coverage"@en .
+
+xml1:EventB-eol-proceed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:Parse ;
+    ebcov:rodinComponent "EndOfLineNormalization.bum" ;
+    ebcov:rodinElement "proceed" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "entity∈ParsedEntity" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ ready" ;
+    ebcov:rationale "Other processing is enabled only after normalization. The assignment leaves the phase ready. The law is the guard."@en ;
+    rdfs:label "2.11 proceed Event-B coverage"@en .
+
+xml1:EventB-eol-normalize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EndOfLineHandling ;
+    ebcov:rodinComponent "EndOfLineNormalization_flag.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:refines "normalize" ;
+    ebcov:guard "phase=raw" ;
+    ebcov:guard "entity∈ParsedEntity" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ ready" ;
+    ebcov:action "normalized ≔ TRUE" ;
+    ebcov:rationale "The concrete normalization records that line boundaries have been rewritten."@en ;
+    rdfs:label "2.11 normalize refinement Event-B coverage"@en .
+
+xml1:EventB-eol-proceed-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:Parse ;
+    ebcov:rodinComponent "EndOfLineNormalization_flag.bum" ;
+    ebcov:rodinElement "proceed" ;
+    ebcov:refines "proceed" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "entity∈ParsedEntity" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ ready" ;
+    ebcov:rationale "Same guard as the abstract event. While phase is raw, this guard is false."@en ;
+    rdfs:label "2.11 proceed refinement Event-B coverage"@en .
+
+xml1:EventB-eol-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EndOfLineHandling ;
+    ebcov:rodinComponent "EndOfLineNormalization_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "phase = ready exactly when normalized is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "2.11 gluing invariant"@en .
+
+xml1:EventB-eol-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:EndOfLineHandling ;
+    ebcov:rodinComponent "EndOfLineNormalization_flag.bum" ;
+    ebcov:rodinElement "normalized" ;
+    ebcov:rationale "The flag is this machine's view of a completed line-boundary normalization. It is not a second character class."@en ;
+    rdfs:label "2.11 normalized flag Event-B coverage"@en .
+
+xml1:EventB-eol-characters a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Character ;
+    ebcov:rationale "A carriage return followed by a line feed becomes one line feed, and a bare carriage return becomes a line feed. That is a function on characters. Character stays an abstract individual, and this development has no string theory."@en ;
+    rdfs:label "2.11 character translation Event-B coverage"@en .
+
+xml1:EventB-eol-parse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xml1:Parse ;
+    ebcov:rationale "The parse stays the one event type on the spine. proceed is other processing enabled by the guard. It is not a second parse machine."@en ;
+    rdfs:label "2.11 parse Event-B coverage"@en .

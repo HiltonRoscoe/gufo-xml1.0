@@ -1,0 +1,106 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 4.6 recognition of the predefined entities.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#predefined-entity-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 predefined-entity Event-B coverage"@en ;
+    rdfs:comment "Clause 4.6 recognition of the predefined entities."@en .
+
+xml1:EventB-pre-Predefined a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:PredefinedEntity ;
+    ebcov:rodinComponent "XmlPredefinedEntity.buc" ;
+    ebcov:rodinElement "Predefined" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; class: Classification; claim: enumeration. Carrier set of the five predefined entities. The individuals amp, lt, gt, apos, and quot stay in the physical module."@en ;
+    rdfs:label "4.6 predefined entity"@en .
+
+xml1:EventB-pre-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlPredefinedEntity.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 processor"@en .
+
+xml1:EventB-pre-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlPredefinedEntity.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state unseen and recognized. Not a gUFO class."@en ;
+    rdfs:label "4.6 phase"@en .
+
+xml1:EventB-pre-recognize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:PredefinedEntity ;
+    ebcov:rodinComponent "PredefinedRecognition.bum" ;
+    ebcov:rodinElement "recognize" ;
+    ebcov:guard "phase=unseen" ;
+    ebcov:guard "entity∈Predefined" ;
+    ebcov:guard "declared∈BOOL" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ recognized" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; carrier: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; class: Transition; claim: recognition is enabled whether or not the entity was declared, and afterwards the entity is recognized. Every processor recognizes amp, lt, gt, apos, and quot."@en ;
+    rdfs:label "4.6 recognize"@en .
+
+xml1:EventB-pre-declared a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:PredefinedEntity ;
+    ebcov:rodinComponent "PredefinedRecognition_effect.bum" ;
+    ebcov:rodinElement "recognizeDeclared" ;
+    ebcov:refines "recognize" ;
+    ebcov:guard "phase=unseen" ;
+    ebcov:guard "entity∈Predefined" ;
+    ebcov:guard "declared∈BOOL" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "declared=TRUE" ;
+    ebcov:action "phase ≔ recognized" ;
+    ebcov:action "known ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; carrier: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; class: Transition; claim: a declared predefined entity is recognized. Declaration does not disable recognition."@en ;
+    rdfs:label "4.6 declared"@en .
+
+xml1:EventB-pre-undeclared a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:PredefinedEntity ;
+    ebcov:rodinComponent "PredefinedRecognition_effect.bum" ;
+    ebcov:rodinElement "recognizeUndeclared" ;
+    ebcov:refines "recognize" ;
+    ebcov:guard "phase=unseen" ;
+    ebcov:guard "entity∈Predefined" ;
+    ebcov:guard "declared∈BOOL" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "declared=FALSE" ;
+    ebcov:action "phase ≔ recognized" ;
+    ebcov:action "known ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; carrier: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; class: Transition; claim: an undeclared predefined entity is recognized. The same recognition holds when no declaration was read."@en ;
+    rdfs:label "4.6 undeclared"@en .
+
+xml1:EventB-pre-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:PredefinedEntity ;
+    ebcov:rodinComponent "PredefinedRecognition_effect.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; carrier: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; class: Transition; claim: phase = recognized exactly when known is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "4.6 gluing invariant"@en .
+
+xml1:EventB-pre-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:PredefinedEntity ;
+    ebcov:rodinComponent "PredefinedRecognition_effect.bum" ;
+    ebcov:rodinElement "known" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; carrier: https://hiltonroscoe.com/ns/gufo/xml#PredefinedEntity; class: Transition; claim: known records recognition. The flag is this machine's view of recognition. It is not a second entity class."@en ;
+    rdfs:label "4.6 flag"@en .

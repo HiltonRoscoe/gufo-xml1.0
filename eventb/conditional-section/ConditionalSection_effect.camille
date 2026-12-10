@@ -1,0 +1,67 @@
+machine ConditionalSection_effect /* Superposition refinement. phase is retained. inDtd records that the section's declarations are part of the DTD. include, ignore, and ignoreNested all refine process. An include keyword inside an ignore keyword is ignored. */
+
+refines ConditionalSection
+
+sees XmlConditionalSection
+
+variables
+  phase /* Retained from ConditionalSection. */
+  inDtd /* The section has been processed as part of the DTD. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_dtd inDtd∈BOOL
+  @glue phase=included⇔inDtd=TRUE /* Gluing invariant. Part of the DTD is exactly an included section. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_dtd inDtd ≔ FALSE
+  end
+
+  event include /* Both the section and its enclosure include. The contents become part of the DTD. Refines process. */
+  refines process
+  any k outer p
+  where
+  @grd_phase phase=pending
+  @grd_k k∈Keyword
+  @grd_including k∈including
+  @grd_outer outer∈Keyword
+  @grd_enclosing outer∈including
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ included
+  @act_dtd inDtd ≔ TRUE
+  end
+
+  event ignore /* The section's own keyword ignores it. The contents are not processed as declarations. Refines process. */
+  refines process
+  any k outer p
+  where
+  @grd_phase phase=pending
+  @grd_k k∈Keyword
+  @grd_ignoring k∈ignoring
+  @grd_outer outer∈Keyword
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ ignored
+  @act_dtd inDtd ≔ FALSE
+  end
+
+  event ignoreNested /* An include keyword inside an ignore keyword. Both are ignored. Refines process. */
+  refines process
+  any k outer p
+  where
+  @grd_phase phase=pending
+  @grd_k k∈Keyword
+  @grd_including k∈including
+  @grd_outer outer∈Keyword
+  @grd_enclosing outer∈ignoring
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ ignored
+  @act_dtd inDtd ≔ FALSE
+  end
+
+end

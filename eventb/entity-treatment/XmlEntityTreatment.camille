@@ -1,0 +1,26 @@
+context XmlEntityTreatment /* Shallow context for the entity-treatment substitution in xml#physical. ReferenceContext, ReferenceKind, EntityTreatment, and ReplacementText are the classes of that module. treatment is the table as a total function. including and forbidding are the subsets a guard needs. The nine treatment individuals are not constants, and the twenty-five rule individuals are not axioms. Phase is machine state and is not a gUFO class. The physical module does not import this file. */
+
+sets
+  ReferenceContext /* Individuals of xml1:ReferenceContext. The five context individuals stay in xml#physical. */
+  ReferenceKind /* Individuals of xml1:ReferenceKind. The five kind individuals stay in xml#physical. */
+  EntityTreatment /* Individuals of xml1:EntityTreatment. Not a partition into the nine treatments. */
+  ReplacementText /* Individuals of xml1:EntityReplacementText. Clause 4.5. */
+  Processor /* Individuals of xml1:XMLProcessor. The kind stays on the spine. */
+  Phase /* Substitution phase. Not an OWL class. */
+
+constants
+  pending
+  included
+  stopped
+  including /* Treatments that include replacement text. Membership of the nine individuals stays in xml#physical. */
+  forbidding /* Treatments that report a fatal error. xml1:TreatmentForbidden stays an OWL individual. */
+  treatment /* The treatment table. Its twenty-five cells stay the xml1:TreatmentRule individuals. */
+
+axioms
+  @phases partition(Phase,{pending},{included},{stopped}) /* The three phases are distinct and exhaust Phase. */
+  @including_type including⊆EntityTreatment
+  @forbidding_type forbidding⊆EntityTreatment
+  @distinct including∩forbidding=∅ /* A treatment does not both include replacement text and report a fatal error. */
+  @treatment_type treatment∈ReferenceContext×ReferenceKind→EntityTreatment /* Every context and kind has one treatment. Which one is not restated here. */
+
+end

@@ -1,0 +1,104 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Clause 3.3 merge of more than one attribute-list declaration for one element type.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xml#attribute-list-merge-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML 1.0 attribute-list merge Event-B coverage"@en ;
+    rdfs:comment "Clause 3.3 merge of more than one attribute-list declaration for one element type."@en .
+
+xml1:EventB-alm-AttributeListDeclaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:AttributeListDeclaration ;
+    ebcov:rodinComponent "XmlAttributeListMerge.buc" ;
+    ebcov:rodinElement "AttributeListDeclaration" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#AttributeListDeclaration; class: Classification; claim: functional. Carrier set of an attribute-list declaration. The class is not reclassified as an event type."@en ;
+    rdfs:label "3.3.0 AttributeListDeclaration"@en .
+
+xml1:EventB-alm-Element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:Element ;
+    ebcov:rodinComponent "XmlAttributeListMerge.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#Element; class: Classification; claim: functional. Carrier set of the element type whose lists are merged."@en ;
+    rdfs:label "3.0 Element"@en .
+
+xml1:EventB-alm-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "context" ;
+    ebcov:subject xml1:XMLProcessor ;
+    ebcov:rodinComponent "XmlAttributeListMerge.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#XMLProcessor; class: Classification; claim: functional. Carrier set of the processor."@en ;
+    rdfs:label "1.0 Processor"@en .
+
+xml1:EventB-alm-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlAttributeListMerge.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: functional. Enumerated machine state. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "3.3.0 phase"@en .
+
+xml1:EventB-alm-merge a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "machine" ;
+    ebcov:subject xml1:AttributeListDeclaration ;
+    ebcov:rodinComponent "AttributeListMerge.bum" ;
+    ebcov:rodinElement "merge" ;
+    ebcov:guard "phase=one" ;
+    ebcov:guard "list∈AttributeListDeclaration" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ merged" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#AttributeListDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xml#AttributeListDeclaration; class: Transition; claim: a further attribute-list declaration for an element type that already has one enables the merge, and afterwards the lists are combined. When more than one attribute-list declaration is provided for one element type, their contents are merged."@en ;
+    rdfs:label "3.3.0 merge"@en .
+
+xml1:EventB-alm-merge-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeListDeclaration ;
+    ebcov:rodinComponent "AttributeListMerge_flag.bum" ;
+    ebcov:rodinElement "merge" ;
+    ebcov:refines "merge" ;
+    ebcov:guard "phase=one" ;
+    ebcov:guard "list∈AttributeListDeclaration" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ merged" ;
+    ebcov:action "combined ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#AttributeListDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xml#AttributeListDeclaration; class: Transition; claim: a further attribute-list declaration for an element type that already has one enables the merge, and afterwards the lists are combined. The concrete step sets the flag as it completes."@en ;
+    rdfs:label "3.3.0 merge refinement"@en .
+
+xml1:EventB-alm-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeListDeclaration ;
+    ebcov:rodinComponent "AttributeListMerge_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#AttributeListDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xml#AttributeListDeclaration; class: Transition; claim: phase = merged exactly when combined is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "3.3.0 gluing invariant"@en .
+
+xml1:EventB-alm-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xml1:AttributeListDeclaration ;
+    ebcov:rodinComponent "AttributeListMerge_flag.bum" ;
+    ebcov:rodinElement "combined" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xml#AttributeListDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xml#AttributeListDeclaration; class: Transition; claim: combined records the after-state. The flag is this machine's view of the merge. It is not a second declaration class."@en ;
+    rdfs:label "3.3.0 flag"@en .
+
+xml1:EventB-alm-warn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.0" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xml1:AttributeListDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xml#AttributeListDeclaration; class: Undetermined; claim: unresolved. At user option the processor may warn when attributes are declared for an element type that is not declared, or when more than one attribute-list declaration is provided. The edition does not choose the warning."@en ;
+    rdfs:label "3.3 optional warnings"@en .
